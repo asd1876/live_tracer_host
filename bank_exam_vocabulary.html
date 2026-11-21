@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Exam Vocabulary × Written Topics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef;--card:#fff;--ink:#1d2433;--muted:#667085;--line:#e4e0d6;
+  --accent:#0f5e57;--accent2:#e8f2f0;--hl:#fff1b8;
+  --g1:#1d4ed8;--g1b:#e7eefc; /* banking */
+  --g2:#9a3412;--g2b:#fdeee6; /* macro */
+  --g3:#6d28d9;--g3b:#f0e9fd; /* tech */
+  --g4:#15803d;--g4b:#e6f5ea; /* climate/energy */
+  --g5:#b45309;--g5b:#fdf3e2; /* geopolitics/trade */
+  --g6:#be185d;--g6b:#fce8f1; /* inclusion */
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Hind Siliguri",system-ui,sans-serif;font-size:15px;line-height:1.5}
+.bn{font-family:"Hind Siliguri",Inter,sans-serif}
+header{padding:28px 20px 18px;max-width:1180px;margin:0 auto}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,4vw,36px);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font-size:22px;font-family:Fraunces,serif;color:var(--accent)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(246,244,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;padding:7px 14px;border-radius:8px;font:inherit;font-weight:500;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--accent);color:#fff}
+input[type=search],select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=search]{flex:1 1 220px;min-width:180px}
+select{max-width:330px;flex:1 1 220px}
+label.chk{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.reset{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer;color:var(--muted)}
+.letters{max-width:1180px;margin:0 auto;padding:0 20px 10px;display:flex;flex-wrap:wrap;gap:4px}
+.letters button{border:1px solid var(--line);background:var(--card);border-radius:7px;width:30px;height:28px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.letters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.letters button:disabled{opacity:.3;cursor:default}
+main{max-width:1180px;margin:0 auto;padding:16px 20px 60px}
+.count{color:var(--muted);font-size:14px;margin:0 0 12px}
+.active-topic{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.active-topic h3{margin:0 0 4px;font-size:16px}
+.active-topic p{margin:0;font-size:13.5px;color:var(--muted)}
+.active-topic a{color:var(--accent);cursor:pointer;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px}
+.card-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.w{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.multi{font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--accent);background:var(--accent2);padding:3px 8px;border-radius:99px}
+.mean{color:#344054;font-size:15px;margin-top:-4px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:0;font:inherit;font-size:12px;padding:3px 9px;border-radius:99px;cursor:pointer;font-weight:500;text-align:left}
+.chip:hover{filter:brightness(.95)}
+ol.ex{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+ol.ex li{font-size:14px;color:#273142}
+mark{background:var(--hl);padding:0 2px;border-radius:3px;color:inherit;font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.tcard h3{margin:0;font-size:15.5px;line-height:1.35}
+.tnum{display:inline-flex;width:26px;height:26px;border-radius:7px;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;margin-right:8px;flex-shrink:0}
+.thead{display:flex;align-items:flex-start}
+.tmeta{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wlist{display:flex;flex-wrap:wrap;gap:4px;max-height:168px;overflow:auto;padding-right:4px}
+.wl{border:1px solid var(--line);background:#fbfaf7;border-radius:6px;padding:2px 7px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.wl.m{border-color:#b9d8d3;background:var(--accent2)}
+.wl:hover{border-color:var(--accent)}
+.tbtn{align-self:flex-start;border:0;background:var(--accent);color:#fff;border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.rel{font-size:12.5px;color:var(--muted)}
+.rel button{border:0;background:none;color:var(--accent);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;padding:0 2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.empty{text-align:center;color:var(--muted);padding:50px 0}
+.more{display:block;margin:20px auto 0;border:1px solid var(--line);background:var(--card);padding:10px 18px;border-radius:10px;font:inherit;cursor:pointer}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+@media (max-width:560px){.grid,.tgrid{grid-template-columns:1fr}.stat{min-width:0;flex:1 1 40%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bank Exam Vocabulary × Written Topics</h1>
+  <p class="sub bn">কোন word কোন written টপিকে ভালো মানায় — বাংলা অর্থ ও প্রতিটি word-এর জন্য ৩টি exam-style উদাহরণসহ। সার্চ করুন, টপিক বা অক্ষর দিয়ে ফিল্টার করুন।</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="bar"><div class="bar-in">
+  <div class="tabs" role="tablist">
+    <button id="tabW" class="on" type="button">Words</button>
+    <button id="tabT" type="button">Topics</button>
+  </div>
+  <input type="search" id="q" placeholder="Search word, বাংলা অর্থ, or example…" autocomplete="off">
+  <select id="topic"><option value="">All topics</option></select>
+  <label class="chk"><input type="checkbox" id="multi"> Multi-topic only</label>
+  <button class="reset" id="reset" type="button">Reset</button>
+</div>
+<div class="letters" id="letters"></div>
+</div>
+
+<main>
+  <div id="wordsView">
+    <div id="activeTopic"></div>
+    <p class="count" id="count"></p>
+    <div class="legend" id="legend"></div>
+    <div class="grid" id="grid"></div>
+    <button class="more" id="more" type="button" hidden>Show more</button>
+  </div>
+  <div id="topicsView" hidden>
+    <p class="count">31টি টপিক — প্রতিটি টপিকে কোন কোন word ব্যবহার করা যায়। সবুজ-ছায়া word গুলো একাধিক টপিকে ব্যবহারযোগ্য।</p>
+    <div class="legend" id="legend2"></div>
+    <div class="tgrid" id="tgrid"></div>
+    <p class="note">Note: Topic 4 ও 21 (NPL) এবং 13 ও 25 (Women &amp; Financial Inclusion) প্রায় একই বিষয়, তাই এদের word তালিকা একসাথে মিলিয়ে দেওয়া হয়েছে। কিছু word মূল তালিকায় ভিন্ন বানানে ছিল (যেমন obstuse → obtuse, soberity → sobriety, preemptory → peremptory, paten → patent, indiscrete → indiscreet); সঠিক রূপটি বাংলা অর্থের পাশে দেওয়া আছে।</p>
+  </div>
+</main>
+
+<script>
+const TOPICS={
+1:"Geopolitical Tensions (Iran-Israel-USA): Ripple Effects on Bangladesh’s Economy",
+2:"LDC Graduation: Unlocking Potential and Navigating the Path Ahead",
+3:"Smart Transformation of the Rural Economy: Farmer Cards",
+4:"Non-Performing Loans (NPLs): Socio-Economic Impact and Remedial Measures",
+5:"The Fifth Industrial Revolution (5IR): Human-Machine Synergy",
+6:"Cybersecurity in Banking: Safeguarding Digital Assets",
+7:"Transition to a Cashless Bangladesh",
+8:"The Impact of the Gulf Crisis on the Agricultural Sector",
+9:"Energy Security in Bangladesh",
+10:"The Fourth Industrial Revolution (4IR) in the Banking Sector",
+11:"Family Cards: Shifting Focus from Individuals to Households",
+12:"The New Government of Bangladesh: Key Challenges and Solutions",
+13:"Women in Financial Inclusion: Empowering the Unbanked",
+14:"Circular Economy: A Sustainable Paradigm Shift",
+15:"Energy Crisis and Banking Fragility",
+16:"Artificial Intelligence (AI): Innovation vs Ethical Risks",
+17:"Monorail Integration in Urban Transit",
+18:"The Impact of Global Warming on Bangladesh",
+19:"Bangladesh’s Journey Toward a Green Economy",
+20:"Bank Mergers: Prospects, Risks, and Implications",
+21:"Non-Performing Loans (NPLs): Socio-Economic Impact and Recovery Strategies",
+22:"Monetary Policy and Inflation Control",
+23:"Foreign Exchange Reserve Management: Devaluation and Crawling Peg",
+24:"Corporate Governance in Banking: Accountability and Transparency",
+25:"Women Empowerment through Financial Inclusion",
+26:"Export Diversification: Reducing Over-dependence on RMG",
+27:"Blue Economy: Potential of Marine Resources",
+28:"Remittance Inflow vs Informal Channels",
+29:"Offshore Banking in Bangladesh",
+30:"Fiscal Policy and Revenue Mobilization: Low Tax-to-GDP Ratio",
+31:"Bangladesh in the Nuclear Era"};
+const GROUP={4:1,6:1,10:1,20:1,21:1,24:1,29:1, 22:2,23:2,30:2,15:2,12:2, 5:3,16:3,7:3, 9:4,14:4,18:4,19:4,27:4,31:4,17:4, 1:5,2:5,8:5,26:5,28:5, 3:6,11:6,13:6,25:6};
+const GNAME={1:"Banking & Finance",2:"Macro & Fiscal",3:"Technology",4:"Climate, Energy & Infrastructure",5:"Geopolitics & Trade",6:"Inclusion & Social"};
+const RELATED={1:[8,9,15,23,28],2:[26,30],3:[11,8,13],4:[21,24,20],5:[10,16],6:[10,7,16],7:[6,10,13],8:[1,3,18],9:[15,19,31],10:[5,6,16],11:[3,13],12:[24,30,22],13:[25,3,7],14:[19,18],15:[9,4,22],16:[5,10,6],17:[9,19],18:[19,14,3],19:[14,18,9],20:[24,4],21:[4,24],22:[23,30],23:[22,28,26],24:[20,4],25:[13,11],26:[2,23],27:[19,18],28:[23,13],29:[23,24],30:[22,12],31:[9,19]};
+
+let DATA=[],state={q:"",topic:"",multi:false,letter:"",view:"w",limit:60};
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const gc=t=>`var(--g${GROUP[t]})`, gb=t=>`var(--g${GROUP[t]}b)`;
+const chip=t=>`<button class="chip" data-t="${t}" style="background:${gb(t)};color:${gc(t)}" title="${esc(TOPICS[t])}">${t}. ${esc(short(t))}</button>`;
+function short(t){return TOPICS[t].split(/[:(]/)[0].trim()}
+function legend(){return Object.entries(GNAME).map(([g,n])=>`<span><i style="background:var(--g${g})"></i>${n}</span>`).join("")}
+
+function stemRe(w){
+  const base=w.length>6?w.slice(0,w.length-2):w.length>4?w.slice(0,w.length-1):w;
+  return new RegExp("\\b("+base.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[a-z]*)","gi");
+}
+function hl(text,w,q){
+  let s=esc(text).replace(stemRe(w),"<mark>$1</mark>");
+  return s;
+}
+
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  return DATA.filter(d=>{
+    if(state.topic&&!d.t.includes(+state.topic))return false;
+    if(state.multi&&d.t.length<2)return false;
+    if(state.letter&&d.w[0]!==state.letter)return false;
+    if(q&&!(d.w.includes(q)||d.bn.includes(q)||d.ex.some(e=>e.toLowerCase().includes(q))))return false;
+    return true;
+  }).sort((a,b)=>{
+    if(state.q){const q=state.q.toLowerCase();const sa=a.w.startsWith(q)?0:a.w.includes(q)?1:2,sb=b.w.startsWith(q)?0:b.w.includes(q)?1:2;if(sa!==sb)return sa-sb}
+    return 0;
+  });
+}
+
+function renderWords(){
+  const list=filtered();
+  $("count").textContent=`${list.length} of ${DATA.length} words shown`;
+  const at=$("activeTopic");
+  if(state.topic){
+    const t=+state.topic;
+    at.innerHTML=`<div class="active-topic" style="border-left-color:${gc(t)}"><h3>${t}. ${esc(TOPICS[t])}</h3><p>${list.length} words fit this topic. Related topics: ${RELATED[t].map(r=>`<a data-t="${r}">${r}. ${esc(short(r))}</a>`).join(", ")}</p></div>`;
+  } else at.innerHTML="";
+  const show=list.slice(0,state.limit);
+  $("grid").innerHTML=show.length?show.map(d=>`
+    <article class="card">
+      <div class="card-h"><span class="w">${esc(d.w)}</span>${d.t.length>1?`<span class="multi">${d.t.length} topics</span>`:""}</div>
+      <div class="mean bn">${esc(d.bn)}</div>
+      <div class="chips">${d.t.map(chip).join("")}</div>
+      <ol class="ex">${d.ex.map(e=>`<li>${hl(e,d.w)}</li>`).join("")}</ol>
+    </article>`).join(""):`<div class="empty">No words match. Try clearing a filter.</div>`;
+  $("more").hidden=list.length<=state.limit;
+  $("more").textContent=`Show more (${list.length-state.limit} left)`;
+}
+
+function renderTopics(){
+  $("tgrid").innerHTML=Object.keys(TOPICS).map(Number).map(t=>{
+    const ws=DATA.filter(d=>d.t.includes(t));
+    const m=ws.filter(d=>d.t.length>1).length;
+    return `<div class="tcard" style="border-top:4px solid ${gc(t)}">
+      <div class="thead"><span class="tnum" style="background:${gb(t)};color:${gc(t)}">${t}</span><h3>${esc(TOPICS[t])}</h3></div>
+      <div class="tmeta"><span>${ws.length} words · ${m} multi-topic</span><span>${GNAME[GROUP[t]]}</span></div>
+      <div class="wlist">${ws.map(d=>`<button class="wl ${d.t.length>1?"m":""}" data-w="${d.w}">${d.w}</button>`).join("")}</div>
+      <div class="rel">Also borrow from: ${RELATED[t].map(r=>`<button data-t="${r}">${r}</button>`).join(" ")}</div>
+      <button class="tbtn" data-t="${t}">Open with examples →</button>
+    </div>`}).join("");
+}
+
+function render(){
+  $("wordsView").hidden=state.view!=="w";$("topicsView").hidden=state.view!=="t";
+  $("tabW").classList.toggle("on",state.view==="w");$("tabT").classList.toggle("on",state.view==="t");
+  document.querySelectorAll(".letters button").forEach(b=>b.classList.toggle("on",b.dataset.l===state.letter));
+  if(state.view==="w")renderWords();
+}
+function setTopic(t){state.topic=String(t);$("topic").value=state.topic;state.view="w";state.limit=60;render();window.scrollTo({top:0,behavior:"smooth"})}
+function openWord(w){state.q=w;$("q").value=w;state.topic="";$("topic").value="";state.letter="";state.multi=false;$("multi").checked=false;state.view="w";render();window.scrollTo({top:0,behavior:"smooth"})}
+
+function init(raw){
+  DATA=raw.map(r=>({w:r[0],bn:r[1],t:r[2],ex:r[3]}));
+  const multi=DATA.filter(d=>d.t.length>1).length;
+  $("stats").innerHTML=`<div class="stat"><b>${DATA.length}</b><span>words, none skipped</span></div><div class="stat"><b>31</b><span>written topics</span></div><div class="stat"><b>${multi}</b><span>multi-topic words</span></div><div class="stat"><b>${DATA.length*3}</b><span>example sentences</span></div>`;
+  $("topic").innerHTML+=Object.entries(TOPICS).map(([k,v])=>`<option value="${k}">${k}. ${esc(v)} (${DATA.filter(d=>d.t.includes(+k)).length})</option>`).join("");
+  const has=new Set(DATA.map(d=>d.w[0]));
+  $("letters").innerHTML=`<button data-l="" class="on" style="width:auto;padding:0 10px">All</button>`+"abcdefghijklmnopqrstuvwxyz".split("").map(l=>`<button data-l="${l}" ${has.has(l)?"":"disabled"}>${l.toUpperCase()}</button>`).join("");
+  $("legend").innerHTML=legend();$("legend2").innerHTML=legend();
+  renderTopics();render();
+}
+
+$("q").addEventListener("input",e=>{state.q=e.target.value;state.limit=60;render()});
+$("topic").addEventListener("change",e=>{state.topic=e.target.value;state.limit=60;render()});
+$("multi").addEventListener("change",e=>{state.multi=e.target.checked;state.limit=60;render()});
+$("reset").addEventListener("click",()=>{state={...state,q:"",topic:"",multi:false,letter:"",limit:60};$("q").value="";$("topic").value="";$("multi").checked=false;render()});
+$("tabW").addEventListener("click",()=>{state.view="w";render()});
+$("tabT").addEventListener("click",()=>{state.view="t";render()});
+$("letters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;state.letter=b.dataset.l;state.limit=60;state.view="w";render()});
+$("more").addEventListener("click",()=>{state.limit+=90;renderWords()});
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-t]");if(t&&!t.closest(".letters")){setTopic(t.dataset.t);return}
+  const w=e.target.closest("[data-w]");if(w)openWord(w.dataset.w);
+});
+
+init([
+["abash", "লজ্জিত করা", [12, 24], ["The audit report abashed directors who had approved loans to their relatives.", "Defaulters were not abashed even after their names were published.", "The new government should abash corrupt officials through transparent trials."]],
+["abate", "কমা/হ্রাস পাওয়া", [9, 15, 22], ["Inflation began to abate after Bangladesh Bank tightened the policy rate.", "The energy crisis shows no sign of abating as LNG prices remain high.", "Load-shedding may abate once new power plants come online."]],
+["abdicate", "দায়িত্ব ত্যাগ করা", [12, 24], ["Boards cannot abdicate their responsibility for monitoring large loans.", "A regulator that abdicates its duty invites a banking crisis.", "The state must not abdicate its role in protecting depositors."]],
+["aberration", "স্বাভাবিকতা থেকে বিচ্যুতি", [22, 23], ["The sudden spike in the exchange rate was an aberration, not a trend.", "Double-digit food inflation should be treated as an aberration to be corrected.", "The fall in remittance last month was a seasonal aberration."]],
+["abhor", "ঘৃণা করা", [6, 24], ["Depositors abhor banks that fail to protect their personal data.", "Honest bankers abhor the culture of politically connected lending.", "Investors abhor policy uncertainty more than high taxes."]],
+["abject", "শোচনীয়/চরম দুর্দশাগ্রস্ত", [3, 11, 18], ["Family cards aim to lift households out of abject poverty.", "Climate migrants often live in abject conditions in Dhaka slums.", "Abject failure in loan recovery has crippled several state-owned banks."]],
+["abnegate", "ত্যাগ করা/অস্বীকার করা", [12, 24], ["Leaders must abnegate personal gain for the sake of public trust.", "A banker who abnegates ethics endangers the whole institution.", "Policymakers cannot abnegate responsibility for the reserve crisis."]],
+["abortive", "ব্যর্থ/নিষ্ফল", [4, 20, 21], ["Earlier merger attempts proved abortive due to weak due diligence.", "Abortive recovery drives have only emboldened wilful defaulters.", "An abortive reform effort damages the credibility of the government."]],
+["abridge", "সংক্ষিপ্ত করা", [7, 12], ["Digital payments abridge the time needed to transfer money.", "The new law should not abridge depositors' rights.", "Bureaucratic layers must be abridged to speed up project approval."]],
+["absolute", "সম্পূর্ণ/চরম", [4, 21, 22, 23], ["Reserves fell to their lowest level in absolute terms in a decade.", "NPLs in absolute terms crossed three lakh crore taka.", "No central bank has absolute control over imported inflation."]],
+["absolve", "দায়মুক্ত করা", [4, 21, 24], ["Loan rescheduling should not absolve wilful defaulters of responsibility.", "The board cannot absolve itself of blame for the scam.", "Courts must not absolve those who siphoned money abroad."]],
+["abstinent", "সংযমী/বিরত", [22, 30], ["An abstinent fiscal stance helps monetary policy curb inflation.", "Households become abstinent in spending when prices soar.", "The government must be abstinent from excessive bank borrowing."]],
+["abstract", "বিমূর্ত", [5, 16], ["The idea of human-machine synergy is no longer abstract in 5IR.", "AI ethics must move from abstract principles to binding rules.", "Financial inclusion is meaningless if it stays an abstract goal."]],
+["abstruse", "দুর্বোধ্য", [6, 16, 22], ["Many bank customers find cybersecurity terms abstruse.", "Monetary policy statements should avoid abstruse jargon.", "AI algorithms often make abstruse decisions that need explanation."]],
+["abysmal", "অত্যন্ত খারাপ", [4, 21, 30], ["Bangladesh's tax-to-GDP ratio remains abysmal at under eight percent.", "Abysmal loan recovery has eroded the capital of state banks.", "Rural internet speed is still abysmal for digital banking."]],
+["accolade", "প্রশংসা/সম্মাননা", [13, 19, 25], ["Bangladesh has won international accolades for its green garment factories.", "Mobile financial services earned accolades for including the unbanked.", "The bank received an accolade for sustainable finance."]],
+["accost", "গায়ে পড়ে কথা বলা/চড়াও হওয়া", [6, 28], ["Fraudsters accost customers with fake calls asking for OTPs.", "Hundi agents accost migrant workers at airports abroad.", "Recovery agents must not accost borrowers in a humiliating way."]],
+["acerbic", "তিক্ত/কটু", [12, 24], ["The opposition made acerbic remarks about the new budget.", "Economists offered acerbic criticism of repeated loan write-offs.", "An acerbic audit report exposed governance failures in the bank."]],
+["acquiesce", "নীরবে মেনে নেওয়া", [23, 24], ["Boards often acquiesce to pressure from influential borrowers.", "Bangladesh had to acquiesce to IMF conditions on the exchange rate.", "Regulators should not acquiesce in the evergreening of loans."]],
+["acrid", "তীব্র/ঝাঁঝালো", [9, 14, 18], ["Acrid smoke from brick kilns pollutes Dhaka's air.", "Burning plastic waste releases acrid fumes; a circular economy can prevent it.", "Coal plants leave an acrid legacy for nearby villages."]],
+["acrimonious", "তিক্ত (বিতর্ক)", [1, 12, 20], ["The merger talks became acrimonious over asset valuation.", "Acrimonious politics delays economic reforms.", "The acrimonious standoff between Iran and Israel unsettles oil markets."]],
+["acumen", "বিচক্ষণতা", [20, 24, 26], ["Board members must have financial acumen, not just political loyalty.", "Business acumen is vital for diversifying exports beyond RMG.", "Strong managerial acumen can make bank mergers successful."]],
+["acute", "তীব্র/প্রকট", [9, 15, 23], ["Bangladesh faces an acute shortage of gas for industries.", "The dollar crisis became acute in 2022-23.", "Acute liquidity stress has hit several Shariah-based banks."]],
+["adamant", "অনমনীয়/দৃঢ়", [12, 22, 23], ["The central bank remains adamant on keeping the policy rate high.", "The IMF was adamant about a market-based exchange rate.", "The new government is adamant about recovering laundered money."]],
+["address", "মোকাবিলা করা/সমাধান করা", [4, 12, 18, 21], ["The government must address the NPL crisis with urgency.", "Policymakers need to address climate vulnerabilities in the coastal belt.", "Farmer cards address the problem of subsidy leakage."]],
+["adherent", "অনুসারী/সমর্থক", [14, 19], ["Bangladesh is an adherent of the Paris Climate Agreement.", "Adherents of circular economy promote recycling and reuse.", "Banks should be adherents of Basel III norms."]],
+["admonish", "সতর্ক করা/ভর্ৎসনা করা", [4, 21, 24], ["Bangladesh Bank admonished banks for hiding classified loans.", "The IMF admonished the government over its low revenue collection.", "Auditors admonished the board for weak internal controls."]],
+["adroit", "দক্ষ/নিপুণ", [1, 23, 26], ["Adroit diplomacy can shield Bangladesh from Middle East conflicts.", "Adroit reserve management prevented a balance-of-payments crisis.", "Exporters must be adroit in finding new markets."]],
+["adulation", "অতি প্রশংসা/তোষামোদ", [12, 16], ["Public adulation for AI should not hide its ethical risks.", "Leaders often receive adulation that blinds them to criticism.", "Mega-projects drew adulation, yet their costs were inflated."]],
+["adulterate", "ভেজাল মেশানো", [3, 8], ["Rising food prices tempt traders to adulterate food items.", "Fertilizer adulterated with cheap filler harms crop yield.", "Data must never be adulterated in official statistics."]],
+["dexterous", "দক্ষ", [5, 10], ["5IR needs workers dexterous in handling collaborative robots.", "Dexterous use of data analytics improves credit scoring.", "Bangladeshi workers are dexterous but need upskilling."]],
+["gauche", "আনাড়ি/অভদ্র", [12, 24], ["The gauche handling of the crisis worsened public confidence.", "A gauche response to a data breach can ruin a bank's reputation.", "Gauche diplomacy can damage export relations."]],
+["adverse", "প্রতিকূল", [1, 8, 18], ["The Middle East conflict has an adverse impact on remittance and oil prices.", "Adverse weather damaged the Aman crop this year.", "Global warming has adverse effects on coastal agriculture."]],
+["aesthetic", "নান্দনিক", [17, 19], ["The monorail design must balance aesthetic appeal and cost.", "Green buildings combine aesthetic beauty with energy efficiency.", "Urban planning in Dhaka has ignored aesthetic values."]],
+["affable", "অমায়িক/সদালাপী", [13, 25], ["Affable bank staff can encourage rural women to open accounts.", "An affable customer service culture builds trust in digital banking.", "Agent banking succeeds where agents are affable and local."]],
+["affectation", "কৃত্রিমতা/ভান", [19, 24], ["Green banking must not be mere affectation; it needs real lending.", "The board's concern for governance was an affectation.", "Corporate social responsibility is often an affectation for publicity."]],
+["affinity", "ঘনিষ্ঠতা/আকর্ষণ", [10, 13, 25], ["Young people show a strong affinity for mobile banking apps.", "Women have an affinity for savings-based microfinance products.", "Bangladesh shares a cultural affinity with Gulf labour markets."]],
+["affluent", "ধনী/সচ্ছল", [11, 30], ["Affluent citizens must pay their fair share of tax.", "Affluent urban households benefit more from fuel subsidies.", "Offshore banking can attract affluent non-resident Bangladeshis."]],
+["agenda", "কর্মসূচি/বিষয়সূচি", [2, 12, 19], ["Banking reform should top the new government's agenda.", "Smooth LDC graduation must be a national agenda.", "The green growth agenda needs dedicated finance."]],
+["agrarian", "কৃষিভিত্তিক", [3, 8], ["Bangladesh is transforming from an agrarian to an industrial economy.", "Farmer cards can modernize the agrarian economy.", "The Gulf crisis raised fertilizer costs for agrarian households."]],
+["aggregate", "সমষ্টি/মোট", [22, 30], ["Aggregate demand must be controlled to tame inflation.", "Aggregate NPLs rose despite repeated rescheduling.", "Aggregate remittance inflows hit a record high this year."]],
+["congregate", "সমবেত হওয়া", [11, 17], ["Thousands of commuters congregate at Dhaka stations every morning.", "Migrant workers congregate in Gulf cities, sending money home.", "Farmers congregate at union digital centres to collect subsidies."]],
+["segregate", "পৃথক করা", [4, 6, 14, 21], ["A circular economy requires households to segregate waste.", "Banks should segregate wilful defaulters from genuine ones.", "Sensitive customer data must be segregated from public servers."]],
+["integrate", "একীভূত করা", [10, 13, 17, 25], ["The monorail must integrate with metro rail and bus networks.", "Banks must integrate AI into credit assessment.", "Financial services can integrate women into the formal economy."]],
+["agnostic", "অজ্ঞেয়বাদী/নিরপেক্ষ", [7, 10], ["A technology-agnostic payment system lets all wallets interoperate.", "Regulators should stay platform-agnostic in fintech licensing.", "Investors are agnostic about politics if policy is stable."]],
+["alacrity", "তৎপরতা/উৎসাহ", [7, 12], ["Young people adopted QR payments with alacrity.", "The government responded with alacrity to the flood.", "Banks must act with alacrity when a cyberattack is detected."]],
+["allege", "অভিযোগ করা", [4, 21, 24, 28], ["Auditors allege that loans were disbursed without collateral.", "Reports allege that billions were laundered through hundi.", "Depositors allege that the bank delayed their withdrawals."]],
+["alleviate", "লাঘব করা", [3, 9, 11], ["Family cards can alleviate the burden of high food prices.", "Solar irrigation can alleviate farmers' diesel costs.", "Renewables can alleviate Bangladesh's energy import burden."]],
+["allocate", "বরাদ্দ করা", [9, 19, 30], ["The budget must allocate more to health and education.", "Banks should allocate a share of credit to green projects.", "Gas should be allocated first to fertilizer and power plants."]],
+["alloy", "মিশ্র ধাতু/মিশ্রণ", [5, 14], ["5IR blends human creativity and machine precision like an alloy.", "Recycling metal alloys is key to a circular economy.", "Good policy is an alloy of growth and equity."]],
+["allusion", "ইঙ্গিত/উল্লেখ", [1, 12], ["The speech made an allusion to past corruption scandals.", "The minister's allusion to the Gulf crisis worried exporters.", "There was no allusion to banking reform in the budget."]],
+["aloof", "উদাসীন/দূরে থাকা", [1, 13, 25], ["Bangladesh tries to stay aloof from Middle East rivalries.", "Rural women have long remained aloof from formal banking.", "Regulators cannot remain aloof while banks collapse."]],
+["altruism", "পরার্থপরতা", [11, 13, 25], ["Microfinance began with altruism but must stay sustainable.", "Remittance reflects the altruism of migrants towards their families.", "Corporate altruism should complement, not replace, state welfare."]],
+["ambience", "পরিবেশ/আবহ", [12, 29], ["A stable political ambience attracts foreign investors.", "A business-friendly ambience is needed for offshore banking.", "The monorail can improve the urban ambience of Dhaka."]],
+["ambiguous", "অস্পষ্ট/দ্ব্যর্থক", [4, 16, 21, 29], ["AI regulations remain ambiguous in Bangladesh.", "Ambiguous loan classification rules hid the real NPL size.", "Offshore banking laws were ambiguous until recently."]],
+["ambivalent", "দ্বিধাগ্রস্ত", [20, 31], ["Depositors are ambivalent about forced bank mergers.", "Public opinion is ambivalent about nuclear power.", "Investors remain ambivalent about the crawling peg."]],
+["ameliorate", "উন্নত করা/প্রশমিত করা", [11, 18], ["Social safety nets can ameliorate the plight of the poor.", "Mangrove restoration can ameliorate cyclone damage.", "Better governance will ameliorate the banking sector's health."]],
+["amenable", "সম্মত/সাড়া দিতে প্রস্তুত", [4, 20, 21], ["Weak banks are not always amenable to mergers.", "Genuine borrowers are amenable to restructuring.", "The IMF was amenable to a phased exchange rate reform."]],
+["amenity", "সুবিধা/সুযোগ", [3, 17], ["The monorail will add a modern amenity to city life.", "Rural areas lack basic banking amenities.", "Smart villages need digital amenities for farmers."]],
+["amiable", "সদয়/মিশুক", [1, 13, 25], ["Amiable relations with the Gulf states protect our workers.", "Amiable agents help women open accounts.", "An amiable settlement between bank and borrower aids recovery."]],
+["amicable", "সৌহার্দ্যপূর্ণ", [4, 20, 21], ["The merger was settled through amicable negotiation.", "Alternative dispute resolution allows amicable loan recovery.", "Bangladesh seeks amicable trade ties with all nations."]],
+["amnesty", "সাধারণ ক্ষমা", [28, 30], ["Repeated tax amnesty for black money undermines honest taxpayers.", "Amnesty for undisclosed income has yielded little revenue.", "An amnesty for illegal migrants in the Gulf can boost remittance."]],
+["moral", "নৈতিক", [4, 16, 21, 24], ["AI raises moral questions about bias and accountability.", "Bailouts create moral hazard in the banking sector.", "Bankers have a moral duty to protect depositors' money."]],
+["amoral", "নীতিবোধহীন", [16, 24], ["An algorithm is amoral; humans must set its ethical limits.", "Amoral lending practices produced a mountain of bad loans.", "Amoral profit-seeking harms the environment."]],
+["amorous", "প্রণয়াসক্ত", [16], ["Romance scams exploit amorous feelings to steal money online.", "Fraudsters use amorous messages to obtain bank details.", "AI chatbots can imitate amorous talk, raising ethical concerns."]],
+["amorphous", "অনির্দিষ্ট আকারের/অস্পষ্ট", [5, 14], ["5IR remains an amorphous concept for many policymakers.", "Without a roadmap, the circular economy agenda stays amorphous.", "The blue economy policy is still amorphous."]],
+["anachronism", "কালবৈষম্য/সেকেলে বিষয়", [7, 10], ["Paper-based banking is an anachronism in the digital age.", "Manual ledgers are an anachronism in 4IR banking.", "A fixed exchange rate became an anachronism."]],
+["analogy", "সাদৃশ্য/উপমা", [20, 22], ["By analogy, a merger is like a marriage that needs compatibility.", "An analogy with Sri Lanka warns against reserve depletion.", "Economists draw an analogy between NPLs and a slow poison."]],
+["anarchy", "নৈরাজ্য", [4, 12, 21, 24], ["Lack of governance created anarchy in some private banks.", "Market anarchy pushed up the price of essentials.", "Political anarchy discourages investment."]],
+["monarchy", "রাজতন্ত্র", [1, 28], ["Gulf monarchies host millions of Bangladeshi workers.", "Saudi monarchy policies affect our remittance flow.", "Family-controlled banks behave like a monarchy."]],
+["anecdote", "গল্প/ঘটনা", [4, 13, 21, 25], ["Anecdotes of women entrepreneurs show the power of microcredit.", "Anecdotal evidence suggests hundi is rising again.", "Data, not anecdotes, should guide monetary policy."]],
+["anguish", "যন্ত্রণা/মর্মবেদনা", [4, 18, 21], ["Floods cause anguish to millions of farmers every year.", "Depositors felt anguish when their bank froze withdrawals.", "Inflation brings anguish to fixed-income families."]],
+["animosity", "শত্রুতা", [1, 12], ["Iran-Israel animosity threatens global oil supply.", "Political animosity delays national consensus on reform.", "Animosity between shareholders paralyzed the bank's board."]],
+["anomaly", "অসংগতি", [6, 24], ["AI systems can detect anomalies in transactions to stop fraud.", "Auditors found anomalies in the bank's loan files.", "The trade data anomaly hid capital flight."]],
+["antecedent", "পূর্ববর্তী ঘটনা/পূর্বসূরি", [5, 10], ["4IR is the antecedent of the 5IR.", "Know-your-customer checks verify a borrower's antecedents.", "The current crisis has antecedents in weak governance."]],
+["antipathy", "বিরাগ/বিতৃষ্ণা", [6, 7], ["Elderly people show antipathy towards cashless payments.", "Public antipathy to hidden bank charges is growing.", "Antipathy to tax collectors fuels evasion."]],
+["antithesis", "বিপরীত/বৈপরীত্য", [14, 24], ["A throwaway culture is the antithesis of a circular economy.", "Crony lending is the antithesis of good governance.", "Hoarding is the antithesis of a healthy market."]],
+["apartheid", "বর্ণবৈষম্য নীতি", [13, 25], ["Excluding women from credit is a form of financial apartheid.", "A digital apartheid between urban and rural citizens must end.", "Climate apartheid lets the rich escape while the poor suffer."]],
+["apathy", "উদাসীনতা", [4, 12, 21, 30], ["Regulatory apathy allowed defaulters to grow powerful.", "Taxpayer apathy keeps revenue low.", "Public apathy towards climate change is dangerous."]],
+["aphorism", "সূত্রবাক্য/নীতিবাক্য", [22, 24], ["\"Prevention is better than cure\" is a sound aphorism for bank supervision.", "The aphorism \"cash is king\" is fading in a cashless era.", "Leaders should act, not repeat aphorisms."]],
+["apocalypse", "প্রলয়/মহাবিপর্যয়", [1, 18, 31], ["Unchecked warming could bring an ecological apocalypse.", "A nuclear war in the Middle East would be an apocalypse.", "Doomsayers predict an AI apocalypse."]],
+["apocryphal", "অপ্রমাণিত/সন্দেহজনক", [16, 23], ["Claims of a quick reserve recovery seem apocryphal.", "Apocryphal stories about AI replacing all jobs spread fear.", "Some success stories of loan recovery are apocryphal."]],
+["apotheosis", "চূড়ান্ত রূপ/দেবত্বারোপ", [5, 19], ["5IR is the apotheosis of human-machine collaboration.", "The Padma Bridge was the apotheosis of national self-reliance.", "Smart Bangladesh is the apotheosis of Digital Bangladesh."]],
+["appease", "তুষ্ট করা", [4, 12, 21], ["Rescheduling loans to appease influential borrowers is dangerous.", "Subsidies are used to appease voters before elections.", "Bangladesh cannot appease every major power."]],
+["appreciate", "মূল্য বৃদ্ধি পাওয়া/কদর করা", [23, 26], ["If the taka appreciates, exporters lose competitiveness.", "The dollar appreciated sharply against the taka in 2022.", "Investors appreciate policy predictability."]],
+["depreciate", "অবমূল্যায়িত হওয়া", [22, 23], ["The taka depreciated by nearly 30 percent within two years.", "A depreciating currency fuels imported inflation.", "Machinery depreciates in value over time."]],
+["apprehensive", "শঙ্কিত", [6, 16, 20], ["Employees are apprehensive about job losses after mergers.", "Customers are apprehensive about cyber fraud.", "Workers are apprehensive that AI will replace them."]],
+["misapprehension", "ভুল ধারণা", [7, 16], ["There is a misapprehension that digital payments are unsafe.", "AI is not magic; that is a common misapprehension.", "Many hold a misapprehension that NPLs only hurt banks."]],
+["approbation", "অনুমোদন/প্রশংসা", [12, 20], ["The merger needs regulatory approbation.", "The budget received public approbation for social spending.", "Green bonds won international approbation."]],
+["appropriate", "যথাযথ/আত্মসাৎ করা", [4, 21, 22, 24], ["Appropriate monetary tools are needed to fight inflation.", "Some directors appropriated depositors' funds.", "An appropriate legal framework can speed up loan recovery."]],
+["aptitude", "প্রবণতা/যোগ্যতা", [5, 10], ["Young Bangladeshis show high aptitude for IT.", "Banks need staff with aptitude for data science.", "Women entrepreneurs have shown an aptitude for small business."]],
+["misappropriate", "আত্মসাৎ করা", [4, 21, 24], ["Directors misappropriated thousands of crores from the bank.", "Misappropriated funds often end up abroad.", "Strict audits prevent officials from misappropriating subsidy money."]],
+["expropriate", "বাজেয়াপ্ত/অধিগ্রহণ করা", [1, 4, 21], ["The state may expropriate the assets of wilful defaulters.", "Land for the monorail project must be expropriated fairly.", "Sanctions allow powers to expropriate foreign reserves."]],
+["arbiter", "সালিস/মধ্যস্থতাকারী", [20, 24], ["The central bank acts as the final arbiter in bank mergers.", "Courts are the arbiter in loan disputes.", "The market should be the arbiter of the exchange rate."]],
+["arbitrate", "সালিস করা", [4, 20, 21], ["An independent body can arbitrate disputes between banks and borrowers.", "The regulator arbitrates conflicts in merger valuation.", "Bangladesh can help arbitrate peace in the region."]],
+["arbitrary", "খেয়ালখুশিমতো", [23, 24, 30], ["An arbitrary exchange rate created a black market for dollars.", "Arbitrary loan approvals bred bad debt.", "Arbitrary tax assessments discourage business."]],
+["arcane", "রহস্যময়/দুর্বোধ্য", [6, 29], ["Offshore banking rules seem arcane to ordinary people.", "Cyber threats use arcane techniques like zero-day exploits.", "Arcane procedures discourage farmers from taking loans."]],
+["archaic", "প্রাচীন/সেকেলে", [10, 30], ["Archaic laws hinder digital banking.", "An archaic tax system relies too heavily on indirect taxes.", "Archaic irrigation methods waste water."]],
+["archetype", "আদর্শ নমুনা", [13, 19, 25], ["Grameen Bank is an archetype of microfinance.", "Rooppur is the archetype of Bangladesh's nuclear ambition.", "The RMG sector is the archetype of export-led growth."]],
+["ardent", "উৎসাহী/প্রবল", [13, 19, 25], ["Bangladesh is an ardent advocate of climate justice.", "Ardent supporters of fintech see a cashless future.", "Women's groups are ardent campaigners for financial inclusion."]],
+["arduous", "কঠিন/শ্রমসাধ্য", [2, 4, 21], ["LDC graduation will be an arduous journey for exporters.", "Recovering laundered money is an arduous task.", "Building energy security is arduous but essential."]],
+["aristocratic", "অভিজাত", [11, 30], ["Tax policy should not protect an aristocratic elite.", "Banking was once an aristocratic privilege; MFS made it universal.", "Aristocratic families control several private banks."]],
+["artful", "চতুর/কৌশলী", [6, 28], ["Artful hackers bypass weak bank firewalls.", "Hundi operators are artful in evading surveillance.", "Artful defaulters exploit legal loopholes."]],
+["artifice", "কৌশল/ছলনা", [4, 6, 21], ["Phishing is an artifice to steal passwords.", "Evergreening is an artifice to hide bad loans.", "Window-dressing balance sheets is an accounting artifice."]],
+["ascendancy", "প্রাধান্য/আধিপত্য", [1, 16], ["The US seeks to maintain its ascendancy in the Middle East.", "AI is gaining ascendancy in every sector.", "Digital wallets are in the ascendancy over cash."]],
+["ascetic", "কৃচ্ছ্রসাধক", [22, 30], ["An ascetic budget is necessary during high inflation.", "The government must adopt an ascetic attitude to unnecessary spending.", "Ascetic consumption fits a circular economy."]],
+["assiduous", "অধ্যবসায়ী/পরিশ্রমী", [4, 13, 21, 25], ["Assiduous follow-up can improve loan recovery.", "Rural women are assiduous in repaying microloans.", "Assiduous monitoring is key to cybersecurity."]],
+["assimilate", "আত্তীকরণ করা/মিশে যাওয়া", [5, 10], ["Banks must assimilate new technologies quickly.", "Workers need training to assimilate 5IR skills.", "Merged banks need time to assimilate different cultures."]],
+["assuage", "প্রশমিত করা", [20, 22], ["The governor tried to assuage depositors' fears about mergers.", "Price controls cannot fully assuage inflationary pressure.", "Food aid assuages the suffering of flood victims."]],
+["astute", "বিচক্ষণ", [1, 23], ["Astute reserve management protects against external shocks.", "Astute diplomacy kept Bangladesh neutral in Gulf conflicts.", "Astute investors diversify across markets."]],
+["attrition", "ক্ষয়/হ্রাস", [20, 26], ["Bank mergers often lead to staff attrition.", "Attrition in reserves forced import controls.", "Market share attrition in RMG calls for diversification."]],
+["audacity", "দুঃসাহস/ধৃষ্টতা", [4, 21, 31], ["Building a nuclear plant showed Bangladesh's audacity.", "Wilful defaulters have the audacity to seek fresh loans.", "The audacity of hackers is growing."]],
+["augment", "বৃদ্ধি করা", [9, 23, 30], ["The government must augment revenue through tax reform.", "Remittance can augment foreign exchange reserves.", "Rooppur will augment national power generation."]],
+["auspicious", "শুভ/অনুকূল", [2, 31], ["LDC graduation is an auspicious milestone for Bangladesh.", "The start of Rooppur marks an auspicious moment.", "The time is auspicious for a green transition."]],
+["austere", "কঠোর/মিতব্যয়ী", [22, 30], ["Austere fiscal measures can curb inflation.", "The IMF demanded austere spending cuts.", "An austere lifestyle reduces waste."]],
+["autocratic", "স্বৈরতান্ত্রিক", [12, 24], ["Autocratic governance weakened institutions.", "An autocratic chairman can dominate a bank's board.", "Autocratic regimes often hide economic data."]],
+["autonomous", "স্বায়ত্তশাসিত", [16, 22, 24], ["Bangladesh Bank needs to be truly autonomous.", "Autonomous AI systems require ethical oversight.", "An autonomous anti-corruption commission is vital."]],
+["avarice", "লোভ/অর্থলিপ্সা", [4, 21, 24], ["The avarice of a few looted the banking sector.", "Avarice drives money laundering.", "Unchecked avarice destroys the environment."]],
+["avow", "প্রকাশ্যে স্বীকার করা", [12, 19], ["The new government avowed to reform the banking sector.", "Bangladesh avows its commitment to net zero.", "The bank avowed zero tolerance for fraud."]],
+["avuncular", "স্নেহশীল (চাচার মতো)", [13, 25], ["An avuncular branch manager encouraged women to save.", "Avuncular advice is no substitute for financial literacy.", "The governor spoke in an avuncular tone."]],
+["awry", "বিপথে/ভুলভাবে", [15, 20], ["Poorly planned mergers can go awry.", "Energy plans went awry as LNG prices surged.", "Reform efforts went awry due to political pressure."]],
+["axiom", "স্বতঃসিদ্ধ সত্য", [22, 24], ["It is an axiom that trust is the foundation of banking.", "High inflation hurts the poor most; that is an economic axiom.", "Good governance is an axiom of sustainable growth."]],
+["banal", "গতানুগতিক/মামুলি", [12, 24], ["Banal promises cannot solve the NPL crisis.", "The budget speech was full of banal slogans.", "Banal reforms will not attract investors."]],
+["bane", "অভিশাপ/সর্বনাশের কারণ", [4, 21, 24], ["NPLs are the bane of Bangladesh's banking sector.", "Corruption is the bane of development.", "Plastic waste is the bane of urban drainage."]],
+["bastion", "দুর্গ/সুরক্ষার কেন্দ্র", [6, 24], ["A bank should be a bastion of data security.", "The central bank is the bastion of monetary stability.", "The Sundarbans are a natural bastion against cyclones."]],
+["beget", "জন্ম দেওয়া/সৃষ্টি করা", [4, 21, 22], ["Bad loans beget more bad loans.", "Inflation begets wage demands and more inflation.", "Corruption begets public distrust."]],
+["belabor", "বারবার বলে বিরক্ত করা", [12, 24], ["There is no need to belabor the point that NPLs are harmful.", "Analysts belabor old problems without offering solutions.", "The minister belabored past achievements."]],
+["beleaguer", "বিপর্যস্ত করা", [4, 15, 20, 21], ["Beleaguered banks are struggling with liquidity shortages.", "The energy crisis beleaguered the industrial sector.", "Weak banks beleaguered by NPLs need mergers."]],
+["belie", "মিথ্যা প্রমাণ করা", [4, 21, 30], ["High growth figures belie the poor quality of jobs.", "Reported NPL data belie the actual stress in banks.", "Rising remittance belies the hardship of migrant workers."]],
+["belittle", "ছোট করা/খাটো করা", [13, 18, 25], ["We must not belittle the role of women in the economy.", "Some belittle climate risks as exaggerations.", "Belittling cyber threats is dangerous."]],
+["belligerent", "যুদ্ধরত/আগ্রাসী", [1, 8], ["Belligerent rhetoric between Iran and Israel raised oil prices.", "Belligerent states disrupted Gulf shipping routes.", "Belligerent defaulters threaten bank officials."]],
+["bemused", "বিভ্রান্ত", [7, 23], ["Importers were bemused by multiple exchange rates.", "Elderly customers are bemused by digital banking apps.", "Investors were bemused by sudden policy shifts."]],
+["benefactor", "উপকারী/দাতা", [11, 28], ["Migrant workers are the real benefactors of the economy.", "The state should be the benefactor of the poorest households.", "Development partners act as benefactors for climate adaptation."]],
+["beneficiary", "সুবিধাভোগী", [3, 11], ["Family cards ensure aid reaches the right beneficiary.", "Farmers are the main beneficiaries of farmer cards.", "Women are key beneficiaries of digital financial services."]],
+["benevolent", "দয়ালু/হিতৈষী", [11, 13, 25], ["A benevolent state protects vulnerable households.", "Microcredit began as a benevolent initiative.", "AI must be designed to be benevolent."]],
+["benign", "ক্ষতিহীন/অনুকূল", [16, 22], ["A benign global oil price helps control inflation.", "Not all AI applications are benign.", "Benign macroeconomic conditions favor investment."]],
+["malignant", "মারাত্মক/ক্ষতিকর", [4, 21, 24], ["NPLs have spread like a malignant tumour.", "Corruption is a malignant force in the economy.", "Malignant software can paralyze bank systems."]],
+["malign", "বদনাম করা/ক্ষতিকর", [6, 16], ["Malign actors use AI to create deepfakes.", "Opponents malign the reform as anti-poor.", "Malign influence of tycoons weakens regulators."]],
+["malevolent", "বিদ্বেষপরায়ণ", [1, 6], ["Malevolent hackers targeted Bangladesh Bank's reserves in 2016.", "Malevolent use of AI threatens democracy.", "Malevolent powers fuel conflict in the Middle East."]],
+["malefactor", "অপরাধী/দুষ্কৃতকারী", [4, 6, 21], ["Malefactors who looted banks must face trial.", "Cyber malefactors operate across borders.", "Tax malefactors hide money offshore."]],
+["bequest", "উইল করে দেওয়া সম্পত্তি/উত্তরাধিকার", [18, 19], ["A healthy environment is our bequest to future generations.", "The previous regime's bequest was a mountain of debt.", "Banks offer bequest planning services."]],
+["bequeath", "উত্তরাধিকারে রেখে যাওয়া", [14, 18], ["We must not bequeath a polluted planet to our children.", "Past governments bequeathed a weak banking sector.", "A circular economy bequeaths resources to the future."]],
+["bereaved", "শোকগ্রস্ত", [1, 18], ["Bereaved families of cyclone victims need support.", "Bereaved families of migrant workers deserve compensation.", "War leaves millions bereaved in the Middle East."]],
+["beset", "ঘিরে ধরা/জর্জরিত করা", [4, 15, 21], ["The banking sector is beset with NPLs and liquidity crises.", "Bangladesh is beset by climate hazards.", "Exporters are beset by high costs."]],
+["blasphemy", "ধর্মনিন্দা", [16], ["AI-generated blasphemy can trigger social unrest.", "Online blasphemy rumours have caused violence.", "Content moderation must handle blasphemy carefully."]],
+["blatant", "নির্লজ্জ/স্পষ্ট", [4, 21, 24], ["The loan scam was a blatant violation of banking rules.", "Blatant political interference ruined some banks.", "Blatant tax evasion goes unpunished."]],
+["blight", "ক্ষতিকর প্রভাব/রোগ", [3, 4, 18, 21], ["NPLs are a blight on the economy.", "Salinity is a blight on coastal farmland.", "Crop blight can destroy farmers' income."]],
+["blithe", "উদাসীন/নিশ্চিন্ত", [6, 18], ["Blithe disregard for cybersecurity invites attacks.", "We cannot be blithe about rising sea levels.", "Banks showed blithe indifference to risk."]],
+["bourgeois", "মধ্যবিত্ত/বুর্জোয়া", [22, 30], ["The bourgeois class is hit hardest by inflation.", "A growing bourgeoisie drives demand for digital banking.", "Tax burdens fall heavily on the urban bourgeoisie."]],
+["bovine", "গবাদিপশু সংক্রান্ত", [3, 8], ["Bovine farming is a key rural livelihood.", "Rising feed costs hurt bovine farmers.", "Farmer cards can support bovine vaccination programs."]],
+["canine", "কুকুর সংক্রান্ত", [17], ["Canine units help secure metro and monorail stations.", "Stray canine population is an urban challenge.", "Canine teams detect explosives at airports."]],
+["feline", "বিড়াল সংক্রান্ত", [16], ["AI image tools easily identify feline features.", "The trader moved with feline agility in volatile markets.", "Feline diseases matter for urban pet owners."]],
+["equine", "ঘোড়া সংক্রান্ত", [3], ["Equine transport is still used in remote char areas.", "Equine power was replaced by machines in agriculture.", "Equine farming is negligible in Bangladesh."]],
+["piscine", "মাছ সংক্রান্ত", [3, 27], ["Piscine resources are central to the blue economy.", "Bangladesh's piscine exports, especially shrimp, earn foreign currency.", "Warming seas threaten piscine biodiversity."]],
+["porcine", "শূকর সংক্রান্ত", [3], ["Porcine farming exists among some indigenous communities.", "Porcine diseases can spread across borders.", "Porcine products are a small part of rural trade."]],
+["ursine", "ভালুক সংক্রান্ত", [22], ["An ursine (bearish) market reflects investor pessimism.", "Ursine trends dominated the stock market amid uncertainty.", "Ursine sentiment rose as the Gulf crisis deepened."]],
+["brevity", "সংক্ষিপ্ততা", [24], ["Brevity is the soul of a good written answer.", "Policy statements need clarity and brevity.", "The brevity of the boom surprised investors."]],
+["broach", "প্রসঙ্গ উত্থাপন করা", [1, 29], ["The finance minister broached the idea of offshore banking.", "Bangladesh broached the issue of workers' safety with Gulf states.", "Banks hesitate to broach loan write-offs publicly."]],
+["bucolic", "গ্রাম্য/পল্লী সংক্রান্ত", [3], ["Bucolic villages are now connected through digital services.", "Farmer cards bring technology to bucolic life.", "The bucolic charm of rural Bangladesh is changing."]],
+["bureaucracy", "আমলাতন্ত্র", [12, 30], ["Excessive bureaucracy delays project implementation.", "Red-tape bureaucracy discourages foreign investment.", "Digital governance can reduce bureaucracy."]],
+["burgeon", "দ্রুত বৃদ্ধি পাওয়া", [7, 27], ["Mobile financial services have burgeoned in Bangladesh.", "The blue economy can burgeon with proper investment.", "NPLs burgeoned after repeated rescheduling."]],
+["burlesque", "হাস্যকর অনুকরণ/প্রহসন", [12, 24], ["The board meeting turned into a burlesque of governance.", "Repeated loan rescheduling has become a burlesque.", "The election was criticized as a burlesque."]],
+["cacophony", "কর্কশ শব্দ/বিশৃঙ্খলা", [12, 17], ["The monorail could reduce Dhaka's traffic cacophony.", "A cacophony of conflicting policies confused investors.", "Social media creates a cacophony of misinformation."]],
+["cadence", "ছন্দ/গতি", [7, 22], ["The cadence of policy rate hikes must be predictable.", "Digital payments change the cadence of daily commerce.", "Reform needs a steady cadence."]],
+["cajole", "প্রলোভন দেখানো/মন ভোলানো", [28, 30], ["The government tries to cajole migrants into using formal channels.", "Incentives can cajole taxpayers into compliance.", "Fraudsters cajole victims into revealing PINs."]],
+["callow", "অনভিজ্ঞ", [6, 24], ["Callow directors cannot oversee complex banking risks.", "Callow users fall prey to phishing.", "A callow regulator is easily captured."]],
+["candor", "খোলামেলা মনোভাব/স্পষ্টবাদিতা", [12, 24], ["The governor admitted the depth of the crisis with candor.", "Candor in financial reporting builds trust.", "The new government needs candor about economic data."]],
+["capitalism", "পুঁজিবাদ", [14, 24], ["Crony capitalism has weakened Bangladesh's banks.", "A circular economy reforms linear capitalism.", "Green capitalism seeks profit with sustainability."]],
+["capitulate", "আত্মসমর্পণ করা", [1, 4, 21], ["The regulator must not capitulate to defaulters.", "Bangladesh refused to capitulate to pressure from powerful states.", "Weak banks capitulated to liquidity stress."]],
+["recapitulate", "সংক্ষেপে পুনরাবৃত্তি করা", [24], ["Let me recapitulate the main causes of NPLs.", "The conclusion should recapitulate key recommendations.", "The governor recapitulated the monetary policy stance."]],
+["capricious", "খামখেয়ালি", [1, 22, 23], ["Capricious exchange rate policy hurt exporters.", "Capricious oil prices destabilize budgets.", "Capricious weather damages harvests."]],
+["caricature", "ব্যঙ্গচিত্র/বিকৃত রূপ", [12, 16], ["Deepfake caricatures threaten political leaders.", "The audit made a caricature of governance.", "The reform was reduced to a caricature of its original intent."]],
+["castigate", "কঠোর সমালোচনা করা", [4, 21, 24], ["The parliamentary committee castigated banks for poor governance.", "Economists castigated the government for repeated loan write-offs.", "The IMF castigated Bangladesh's tax system."]],
+["catalyst", "অনুঘটক", [10, 13, 19, 25], ["Fintech is a catalyst for financial inclusion.", "Green finance can be a catalyst for sustainable growth.", "The Padma Bridge acted as a catalyst for regional development."]],
+["categorical", "সুস্পষ্ট/নিঃশর্ত", [4, 21, 24], ["The governor gave a categorical warning to defaulters.", "There was a categorical denial of a reserve crisis.", "Categorical rules reduce discretion and corruption."]],
+["catharsis", "মানসিক মুক্তি/পরিশুদ্ধি", [12, 20], ["The banking reform could be a catharsis for the economy.", "Mergers may offer catharsis for weak banks.", "Political change brought a catharsis of public anger."]],
+["catholic", "সর্বজনীন/উদার", [10, 13, 25], ["Banks need a catholic approach to serve all customers.", "A catholic taste for technology helps innovation.", "Financial inclusion must be catholic in its reach."]],
+["caustic", "তীব্র/কটু", [12, 24], ["The report made caustic remarks on bank boards.", "Caustic chemical waste pollutes rivers.", "Caustic criticism should lead to reform."]],
+["celibacy", "ব্রহ্মচর্য/অবিবাহিত থাকা", [13, 25], ["Celibacy is a personal choice, not a barrier to credit.", "Monastic celibacy appears in religious traditions.", "Social norms around celibacy affect women's mobility."]],
+["censure", "নিন্দা/ভর্ৎসনা", [4, 21, 24], ["The board faced censure for approving fake loans.", "Bangladesh Bank issued a censure to errant banks.", "International censure followed human rights abuses."]],
+["cerebral", "বুদ্ধিবৃত্তিক/মস্তিষ্ক সংক্রান্ত", [5, 16], ["5IR combines cerebral human skills with robotic precision.", "AI mimics cerebral functions.", "Policy debates are often too cerebral for the public."]],
+["chagrin", "অপমানবোধ/বিরক্তি", [12, 23], ["To the chagrin of importers, LC margins were raised.", "Much to depositors' chagrin, the bank froze withdrawals.", "To the government's chagrin, revenue fell short."]],
+["charisma", "আকর্ষণীয় ব্যক্তিত্ব", [12, 24], ["Leadership needs charisma as well as competence.", "Charisma alone cannot fix the banking sector.", "Charismatic entrepreneurs attract investment."]],
+["charlatan", "প্রতারক/হাতুড়ে", [6, 24], ["Charlatans posing as bank officials steal money.", "Investment charlatans run Ponzi schemes.", "Charlatans exploit people's ignorance of finance."]],
+["chasm", "গভীর ফাটল/ব্যবধান", [7, 13, 25], ["A chasm exists between urban and rural financial access.", "The gender chasm in bank account ownership is narrowing.", "A chasm divides official and kerb exchange rates."]],
+["chastise", "তিরস্কার করা", [4, 21, 24], ["Regulators chastised banks for hiding NPLs.", "The court chastised wilful defaulters.", "The IMF chastised slow reform."]],
+["chicanery", "প্রতারণা/কারসাজি", [4, 21, 24], ["Loan chicanery cost banks thousands of crores.", "Financial chicanery thrives under weak regulation.", "Trade-based chicanery facilitates money laundering."]],
+["chimera", "অলীক কল্পনা", [2, 7], ["A fully cashless economy may remain a chimera in the short term.", "Without reform, LDC graduation benefits may prove a chimera.", "Zero inflation is a chimera."]],
+["choleric", "বদমেজাজি", [24], ["A choleric chairman intimidated the bank's board.", "Choleric leadership harms decision-making.", "Choleric reactions to criticism hinder reform."]],
+["chronic", "দীর্ঘস্থায়ী", [4, 9, 21, 30], ["Bangladesh suffers from chronic NPL problems.", "Chronic energy shortages slow industrial growth.", "A chronically low tax-to-GDP ratio limits development."]],
+["chronological", "কালানুক্রমিক", [24], ["Present the events in chronological order.", "A chronological account of banking scams reveals patterns.", "The report follows a chronological structure."]],
+["chronology", "ঘটনাক্রম", [1, 24], ["The chronology of the reserve heist shows weak security.", "The chronology of the Gulf crisis explains oil shocks.", "A chronology of reforms helps evaluation."]],
+["chronicle", "ইতিবৃত্ত/বিবরণ লেখা", [12, 24], ["The report chronicles the decline of state-owned banks.", "Journalists chronicle climate migration.", "History will chronicle Bangladesh's development journey."]],
+["circuitous", "ঘোরানো/পরোক্ষ", [23, 28], ["Hundi money follows circuitous routes.", "Circuitous trade routes raised costs during the Gulf crisis.", "Circuitous approval processes delay loans."]],
+["circumlocution", "ঘুরিয়ে-পেঁচিয়ে বলা", [12, 24], ["Official statements often use circumlocution to hide bad news.", "Circumlocution in policy documents confuses citizens.", "Avoid circumlocution in exam answers."]],
+["circumscribe", "সীমাবদ্ধ করা", [22, 24], ["The law should circumscribe directors' power.", "Regulations circumscribe banks' exposure to single borrowers.", "High interest rates circumscribe investment."]],
+["circumspect", "সতর্ক/বিবেচক", [1, 22, 23], ["Bangladesh must be circumspect in managing reserves.", "Investors are circumspect amid geopolitical tensions.", "Banks should be circumspect in lending to large groups."]],
+["circumvent", "এড়িয়ে যাওয়া/ফাঁকি দেওয়া", [6, 28, 30], ["Migrants use hundi to circumvent formal charges.", "Businesses circumvent taxes through under-invoicing.", "Hackers circumvent security protocols."]],
+["civil", "নাগরিক/ভদ্র", [12, 13, 25], ["Civil society plays a key role in demanding accountability.", "Civil servants must implement reforms faithfully.", "Civil discourse is needed in politics."]],
+["clemency", "ক্ষমাশীলতা", [4, 12, 21], ["Showing clemency to wilful defaulters encourages more defaults.", "The court refused clemency to the fraudster.", "Clemency should be reserved for genuine victims."]],
+["cliche", "গৎবাঁধা কথা", [12, 24], ["Calling youth \"the future\" has become a cliché.", "\"Digital Bangladesh\" must be more than a cliché.", "Avoid clichés in your essay."]],
+["clique", "দল/চক্র", [4, 21, 24], ["A small clique controls several banks.", "Political cliques captured state institutions.", "A clique of defaulters influences policy."]],
+["inclement", "প্রতিকূল (আবহাওয়া)", [3, 18], ["Inclement weather damaged crops in the haor region.", "Fishermen cannot go to sea in inclement weather.", "Inclement economic conditions hurt SMEs."]],
+["coalesce", "একত্রিত হওয়া", [12, 20], ["Weak banks may coalesce into stronger entities.", "Political parties coalesced around reform.", "Global efforts must coalesce against climate change."]],
+["coalition", "জোট", [1, 12], ["A US-led coalition operates in the Gulf region.", "A coalition government must reach consensus on reforms.", "A coalition of banks can finance mega-projects."]],
+["coerce", "জোর করা/বাধ্য করা", [4, 20, 21], ["Weak banks should not be coerced into mergers.", "Lenders cannot coerce borrowers with threats.", "Hackers coerce victims with ransomware."]],
+["cogent", "যুক্তিপূর্ণ/জোরালো", [24, 26], ["There is a cogent case for export diversification.", "The governor presented a cogent argument for rate hikes.", "Cogent analysis supports bank mergers."]],
+["cognitive", "জ্ঞানীয়/বোধগত", [5, 16], ["Cognitive AI can analyze customer behavior.", "5IR emphasizes cognitive collaboration between humans and machines.", "Malnutrition affects children's cognitive development."]],
+["cognizant", "সচেতন/অবগত", [6, 18], ["Banks must be cognizant of evolving cyber threats.", "Policymakers are cognizant of climate risks.", "Customers should be cognizant of phishing tricks."]],
+["coherent", "সুসংগত", [22, 30], ["Fiscal and monetary policies must be coherent.", "A coherent energy policy is lacking.", "A coherent strategy is needed for LDC graduation."]],
+["colloquial", "কথ্য/চলিত", [16], ["AI chatbots now understand colloquial Bangla.", "Avoid colloquial language in formal writing.", "Colloquial terms for hundi vary by region."]],
+["collusion", "যোগসাজশ", [4, 21, 24], ["Collusion between bankers and borrowers created bad loans.", "Market collusion drove up commodity prices.", "Collusion with officials enabled money laundering."]],
+["commensurate", "সমানুপাতিক/সামঞ্জস্যপূর্ণ", [24, 30], ["Penalties must be commensurate with the offence.", "Wages should be commensurate with inflation.", "Tax revenue is not commensurate with economic growth."]],
+["compelling", "জোরালো/অপ্রতিরোধ্য", [19, 26], ["There is a compelling need to diversify exports.", "Green finance offers compelling opportunities.", "Compelling evidence links NPLs to political lending."]],
+["compendium", "সংক্ষিপ্তসার/সংকলন", [24], ["The report is a compendium of banking reform ideas.", "A compendium of climate data helps planners.", "The handbook is a compendium of regulations."]],
+["complacent", "আত্মতুষ্ট", [6, 22], ["Banks cannot be complacent about cybersecurity.", "Complacent regulators allowed NPLs to rise.", "Growth figures made policymakers complacent."]],
+["complement", "পরিপূরক", [5, 16], ["In 5IR, machines complement human skills rather than replace them.", "Fiscal policy must complement monetary policy.", "Agent banking complements MFS in rural areas."]],
+["complicity", "যোগসাজশে অংশগ্রহণ/দোষে সংশ্লিষ্টতা", [4, 21, 24], ["The complicity of bank officials enabled the fraud.", "Regulatory complicity allowed loan scams.", "Complicity in money laundering must be punished."]],
+["comprehensive", "ব্যাপক/সমন্বিত", [12, 30], ["A comprehensive reform plan is needed for banks.", "Comprehensive tax reform can raise the tax-GDP ratio.", "Family cards offer comprehensive household support."]],
+["comprise", "গঠিত হওয়া/অন্তর্ভুক্ত করা", [23, 30], ["Remittance and exports comprise the main sources of reserves.", "The board comprises independent and shareholder directors.", "The economy comprises agriculture, industry and services."]],
+["compose", "রচনা করা/গঠন করা", [24, 30], ["Indirect taxes compose the bulk of revenue.", "Women compose half of the population.", "Compose a structured essay with clear arguments."]],
+["constitute", "গঠন করা/বলে গণ্য হওয়া", [4, 21, 26], ["RMG constitutes over 80 percent of exports.", "NPLs constitute a major threat to stability.", "Remittances constitute a lifeline for rural families."]],
+["conciliatory", "আপসমূলক/সমঝোতামূলক", [1, 4, 21], ["Bangladesh maintains a conciliatory foreign policy.", "A conciliatory approach can help recover loans.", "The government adopted a conciliatory tone with the opposition."]],
+["concise", "সংক্ষিপ্ত", [24], ["Write concise yet comprehensive answers.", "The monetary policy statement was concise.", "A concise roadmap is needed for LDC graduation."]],
+["concord", "সম্প্রীতি/ঐক্য", [1, 12], ["Regional concord is vital for trade.", "National concord is needed on economic reforms.", "Concord among regulators improves oversight."]],
+["discord", "বিরোধ/অনৈক্য", [1, 12, 20], ["Discord in the Middle East disrupts oil supply.", "Board discord paralyzed the bank.", "Political discord delays reform."]],
+["concurrent", "যুগপৎ/একই সময়ে ঘটমান", [15, 22], ["Bangladesh faces concurrent energy and dollar crises.", "Concurrent fiscal and monetary tightening is needed.", "Concurrent shocks hit the economy."]],
+["condescend", "অনুগ্রহ দেখানো/হেয় করা", [13, 25], ["Bank staff should not condescend to rural women.", "Developed nations often condescend to LDCs.", "Leaders must not condescend to citizens."]],
+["condone", "প্রশ্রয় দেওয়া/ক্ষমা করা", [4, 21, 24], ["Regulators must not condone wilful default.", "Society cannot condone corruption.", "Condoning tax evasion harms honest taxpayers."]],
+["conducive", "সহায়ক/অনুকূল", [12, 26, 29], ["A stable environment is conducive to investment.", "Offshore banking needs conducive regulations.", "Good governance is conducive to growth."]],
+["confluence", "মিলনস্থল/সংযোগ", [5, 27], ["5IR is a confluence of AI, biotech and human creativity.", "The Bay of Bengal is a confluence of trade routes.", "A confluence of factors caused the dollar crisis."]],
+["congenial", "অনুকূল/মনোরম", [26, 29], ["A congenial business climate attracts FDI.", "Offshore banking needs congenial tax laws.", "Congenial work environments retain talent."]],
+["congenital", "জন্মগত", [4, 21, 24], ["Weak governance is a congenital flaw in some banks.", "Congenital diseases need affordable healthcare.", "Corruption seems a congenital problem of bureaucracy."]],
+["conjecture", "অনুমান", [22, 23], ["Future exchange rates remain a matter of conjecture.", "Policy should rely on data, not conjecture.", "There is conjecture about bank mergers."]],
+["conjure", "জাদুবলে সৃষ্টি করা/মনে আনা", [5, 16], ["AI can conjure images from text.", "The government cannot conjure dollars overnight.", "Nuclear power conjures fears of Chernobyl."]],
+["connoisseur", "বিশেষজ্ঞ/রসজ্ঞ", [26], ["Connoisseurs of tea value Bangladeshi brands.", "Export markets for connoisseurs need high-quality products.", "Connoisseur consumers pay premium prices."]],
+["consecrate", "উৎসর্গ করা/পবিত্র করা", [18, 19], ["The nation must consecrate efforts to climate resilience.", "The land was consecrated as a protected forest.", "Leaders consecrated the project to public welfare."]],
+["desecrate", "অপবিত্র করা", [14, 18], ["Plastic waste desecrates our rivers.", "Illegal sand mining desecrates riverbeds.", "Vandals desecrated the memorial."]],
+["consensus", "ঐকমত্য", [1, 12], ["National consensus is needed for banking reform.", "There is a global consensus on climate action.", "The Washington consensus shaped past reforms."]],
+["consonant", "সামঞ্জস্যপূর্ণ", [19, 22], ["Policies must be consonant with SDGs.", "Monetary policy should be consonant with fiscal goals.", "Bank practices must be consonant with Basel norms."]],
+["dissonant", "বেমানান/অসংগত", [12, 22], ["Dissonant fiscal and monetary policies fuel inflation.", "Dissonant voices within the cabinet confused markets.", "Dissonant data raised doubts about growth."]],
+["construe", "অর্থ করা/ব্যাখ্যা করা", [22, 24], ["Silence was construed as approval by the board.", "Markets construed the rate hike as a strong signal.", "The law can be construed differently."]],
+["consummate", "নিপুণ/সম্পূর্ণ করা", [20, 24], ["The merger was consummated after regulatory approval.", "She is a consummate banker.", "A consummate strategy is needed for energy security."]],
+["contentious", "বিতর্কিত", [20, 23, 31], ["Nuclear power remains a contentious issue.", "Bank mergers are contentious among employees.", "The crawling peg became contentious."]],
+["contiguous", "সংলগ্ন", [17, 27], ["Bangladesh's contiguous maritime zone holds rich resources.", "Contiguous stations ease monorail transfers.", "Contiguous farmland enables mechanization."]],
+["contingent", "শর্তসাপেক্ষ/নির্ভরশীল", [22, 23], ["IMF loans are contingent on reforms.", "Growth is contingent on energy supply.", "Contingent liabilities threaten bank stability."]],
+["contrite", "অনুতপ্ত", [4, 21, 24], ["The contrite defaulter agreed to repay.", "The board appeared contrite after the scandal.", "A contrite apology is not enough without action."]],
+["contrived", "কৃত্রিম/সাজানো", [4, 21, 24], ["The bank's profits were contrived through accounting tricks.", "A contrived shortage raised prices.", "Contrived data mislead policymakers."]],
+["conventional", "প্রচলিত", [7, 9, 10], ["Conventional banking is giving way to digital banking.", "Conventional energy sources are depleting.", "Islamic and conventional banks compete for deposits."]],
+["convivial", "আনন্দময়/প্রফুল্ল", [13, 25], ["A convivial branch environment attracts customers.", "Convivial relations among staff aid merger integration.", "The convivial meeting ended with agreement."]],
+["copious", "প্রচুর", [9, 27], ["Bangladesh has copious solar potential.", "The Bay of Bengal has copious fish resources.", "Copious data enables AI."]],
+["corollary", "অনিবার্য ফল", [4, 21, 22], ["Inflation is a corollary of excessive money printing.", "Rising NPLs have a corollary of weak lending.", "Unemployment is a corollary of automation."]],
+["corroborate", "সমর্থন করা/প্রমাণ করা", [4, 21, 24], ["Audit reports corroborate allegations of loan fraud.", "Data corroborate the rise of hundi.", "Evidence corroborates climate change."]],
+["cosmopolitan", "সর্বজনীন/বিশ্বজনীন", [17, 29], ["Dhaka is becoming a cosmopolitan city.", "Offshore banking attracts cosmopolitan investors.", "A cosmopolitan workforce aids export diversification."]],
+["countenance", "সমর্থন করা/মুখাবয়ব", [4, 21, 24], ["Regulators should not countenance wilful default.", "The government will not countenance corruption.", "The governor's grim countenance revealed the depth of the reserve crisis."]],
+["coup", "অভ্যুত্থান/সাফল্য", [1, 12], ["A military coup destabilizes economies.", "Winning the EU GSP+ would be a coup for exporters.", "The merger was seen as a strategic coup."]],
+["covenant", "চুক্তি", [4, 19, 21], ["Loan covenants protect lenders' interests.", "International climate covenants bind nations.", "Borrowers breached their loan covenants."]],
+["covert", "গোপন", [1, 6], ["Covert operations escalate Iran-Israel tensions.", "Covert cyberattacks target banks.", "Covert capital flight drains reserves."]],
+["covet", "লালসা করা", [4, 21, 24], ["Influential groups covet ownership of banks.", "Nations covet Bangladesh's strategic location.", "Defaulters covet fresh loans."]],
+["credulous", "সহজে বিশ্বাসী", [6, 7], ["Credulous customers fall prey to scams.", "Credulous investors lose money in Ponzi schemes.", "Fraudsters target credulous rural people."]],
+["credible", "বিশ্বাসযোগ্য", [22, 24], ["Monetary policy must be credible to anchor expectations.", "Credible data is essential for planning.", "Credible governance attracts investment."]],
+["incredible", "অবিশ্বাস্য", [2, 7], ["MFS has achieved incredible growth.", "Bangladesh's incredible development journey impressed the world.", "The scale of laundering is incredible."]],
+["incredulous", "অবিশ্বাসী/সন্দিহান", [6, 22], ["Citizens are incredulous about official inflation figures.", "Investors were incredulous at the scale of fraud.", "Depositors were incredulous at the bank's collapse."]],
+["credence", "বিশ্বাস/আস্থা", [22, 24], ["The data gives credence to fears of stagflation.", "Reports gave credence to fraud allegations.", "Rumours gain credence without transparency."]],
+["credit", "ঋণ/স্বীকৃতি", [3, 4, 13, 21, 25], ["Farmer cards ease access to agricultural credit.", "Women need easy credit access.", "Credit growth slowed amid high rates."]],
+["criterion", "মানদণ্ড", [2, 24], ["Per capita income is a criterion for LDC graduation.", "Merit should be the criterion for board appointments.", "ESG is a new lending criterion."]],
+["cryptic", "রহস্যপূর্ণ/দুর্বোধ্য", [6, 16], ["The hackers left cryptic codes.", "Cryptic AI decisions need explainability.", "The governor's cryptic remarks puzzled markets."]],
+["culinary", "রন্ধন সংক্রান্ত", [8, 26], ["Culinary exports like spices can diversify trade.", "Rising prices affect culinary habits.", "Culinary tourism can boost local economies."]],
+["culminate", "চূড়ান্ত পরিণতি লাভ করা", [2, 20], ["The journey will culminate in LDC graduation.", "Talks culminated in a merger agreement.", "Years of mismanagement culminated in a crisis."]],
+["culpable", "দোষী/দায়ী", [4, 21, 24], ["Directors culpable of fraud must be punished.", "Regulators are culpable for lax supervision.", "Culpable negligence led to the cyber heist."]],
+["exculpate", "নির্দোষ প্রমাণ করা", [4, 21, 24], ["The inquiry did not exculpate the board.", "Evidence may exculpate innocent officials.", "Defaulters try to exculpate themselves."]],
+["cursory", "ভাসাভাসা/তাড়াহুড়ো করে", [4, 21, 24], ["A cursory review missed signs of fraud.", "Cursory credit appraisal leads to bad loans.", "Cursory audits weaken governance."]],
+["curtail", "কমানো/সীমিত করা", [9, 22, 23], ["The central bank curtailed money supply.", "The government curtailed luxury imports to save dollars.", "Load-shedding curtailed factory output."]],
+["cynic", "নৈরাশ্যবাদী/সন্দেহবাদী", [12, 16], ["Cynics doubt the government's reform promises.", "Cynics see AI as a threat.", "Cynics question the merger plan."]],
+["daunt", "ভয় দেখানো/নিরুৎসাহিত করা", [2, 9], ["The challenges of LDC graduation should not daunt us.", "The energy crisis daunts investors.", "Daunting tasks lie ahead for the new government."]],
+["dearth", "অভাব/ঘাটতি", [9, 10, 23], ["There is a dearth of dollars in the market.", "A dearth of gas hit industries.", "Banks face a dearth of skilled IT professionals."]],
+["debacle", "চরম ব্যর্থতা/বিপর্যয়", [4, 6, 21], ["The loan scam was a debacle for the banking sector.", "The 2016 reserve heist was a cyber debacle.", "A merger debacle can destabilize markets."]],
+["debauchery", "উচ্ছৃঙ্খলতা/ভোগবিলাস", [24], ["Bank funds were wasted on debauchery by directors.", "Financial debauchery led to collapse.", "Debauchery of public funds must stop."]],
+["debilitate", "দুর্বল করা", [4, 15, 21], ["NPLs debilitate banks' lending capacity.", "Energy shortages debilitate industries.", "Inflation debilitates purchasing power."]],
+["decadent", "অবক্ষয়িত", [12, 24], ["A decadent banking culture rewards cronyism.", "Decadent institutions need overhaul.", "Decadent consumption harms sustainability."]],
+["decimate", "ধ্বংস করা", [6, 8, 18], ["Cyclones decimate coastal crops.", "The Gulf crisis decimated remittance flows temporarily.", "Cyberattacks can decimate bank reserves."]],
+["decorous", "শোভন/মার্জিত", [24], ["Decorous conduct is expected of bank directors.", "The debate remained decorous.", "Decorous diplomacy helped Bangladesh maintain ties with rival Gulf states."]],
+["deduce", "সিদ্ধান্তে পৌঁছানো/অনুমান করা", [16, 22], ["AI can deduce patterns from data.", "We can deduce that inflation is supply-driven.", "Analysts deduced the cause of the crisis."]],
+["defame", "মানহানি করা", [6, 16], ["Deepfakes can defame public figures.", "Rumours defamed sound banks.", "Online campaigns defame reformers."]],
+["deference", "শ্রদ্ধা/সমীহ", [12, 24], ["Boards show undue deference to powerful owners.", "Deference to experts improves policy.", "Deference to regulators is essential."]],
+["definitive", "চূড়ান্ত/নির্দিষ্ট", [4, 21, 24], ["A definitive solution to NPLs is needed.", "The court gave a definitive verdict.", "There is no definitive data on hundi."]],
+["degenerate", "অবনতি ঘটা", [4, 21, 24], ["The banking sector degenerated due to cronyism.", "Disputes degenerated into violence.", "Rivers degenerate due to pollution."]],
+["deleterious", "ক্ষতিকর", [4, 18, 21], ["Global warming has deleterious effects on agriculture.", "NPLs are deleterious to economic growth.", "Plastic is deleterious to marine life."]],
+["delineate", "রূপরেখা দেওয়া/চিত্রিত করা", [12, 27], ["The maritime boundary verdict delineated Bangladesh's sea area.", "The plan delineates the steps for LDC graduation.", "The policy delineates bank governance rules."]],
+["delude", "প্রতারিত করা/বিভ্রান্ত করা", [6, 22], ["Fraudsters delude customers with fake offers.", "We should not delude ourselves about reserve adequacy.", "Inflated data delude policymakers."]],
+["deluge", "প্লাবন/প্রবল ধারা", [3, 18], ["A deluge of rain flooded the haor region.", "A deluge of cheap imports hurts local industry.", "Banks face a deluge of cyberattacks."]],
+["demagogue", "জনতাভোলানো নেতা", [12], ["Demagogues exploit economic grievances.", "Populist demagogues promise free utilities.", "A demagogue may undermine institutions."]],
+["denizen", "বাসিন্দা", [17, 18], ["Denizens of Dhaka suffer from traffic congestion.", "Coastal denizens face sea-level rise.", "Digital denizens prefer cashless payments."]],
+["depravity", "নৈতিক অধঃপতন", [24], ["The depravity of loan looters shocked the nation.", "Moral depravity in institutions breeds corruption.", "Child labour reflects social depravity."]],
+["deprecate", "নিন্দা করা/অনুমোদন না করা", [23, 24], ["Experts deprecate the practice of loan rescheduling.", "The IMF deprecated multiple exchange rates.", "Banks deprecate outdated software."]],
+["deride", "উপহাস করা", [12, 13, 25], ["Critics derided the budget as unrealistic.", "Women entrepreneurs were once derided.", "Early fintech was derided by bankers."]],
+["derogatory", "অবমাননাকর", [13, 16, 25], ["Derogatory remarks discourage women from banking.", "AI must avoid derogatory outputs.", "Derogatory labelling of borrowers is unethical."]],
+["desiccate", "শুকিয়ে ফেলা", [3, 18], ["Droughts desiccate farmland in the north.", "Upstream dams desiccate rivers.", "Heatwaves desiccate crops."]],
+["despondent", "হতাশ", [4, 21, 22], ["Depositors became despondent after the bank collapse.", "Farmers are despondent over low prices.", "Investors grew despondent amid crisis."]],
+["despot", "স্বৈরশাসক", [1, 12], ["Despots suppress dissent and economic freedom.", "Middle Eastern despots shape oil politics.", "A despot can capture banks."]],
+["destitute", "নিঃস্ব/দরিদ্র", [11, 18], ["Family cards target destitute households.", "Climate disasters leave many destitute.", "Destitute migrants return from the Gulf."]],
+["desultory", "এলোমেলো/অনিয়মিত", [4, 12, 21], ["Desultory recovery efforts failed.", "Desultory reforms produce no results.", "Desultory implementation hampers projects."]],
+["dextrous", "দক্ষ", [5, 10], ["Robots are becoming as dextrous as humans.", "Dextrous use of technology improves banking.", "Dextrous workers are vital for 5IR."]],
+["dialectical", "দ্বান্দ্বিক", [5, 16], ["The relation between humans and machines is dialectical.", "Dialectical debate refines policy.", "Growth and equity have a dialectical relationship."]],
+["dictum", "উক্তি/নীতিবাক্য", [22, 24], ["\"Too big to fail\" is a dangerous dictum.", "The governor's dictum: price stability first.", "The dictum of prudence applies to lending."]],
+["didactic", "শিক্ষামূলক", [10, 13, 25], ["Didactic campaigns improve financial literacy.", "AI tutors offer didactic support.", "The report has a didactic tone."]],
+["diffident", "লাজুক/আত্মবিশ্বাসহীন", [13, 25], ["Rural women are often diffident about entering banks.", "Diffident policymakers fail to act.", "Training builds confidence in diffident staff."]],
+["digress", "মূল বিষয় থেকে সরে যাওয়া", [24], ["Do not digress from the topic in your essay.", "The speech digressed into politics.", "Policy should not digress from core goals."]],
+["dilettante", "শৌখিন/অপেশাদার", [24], ["Banks cannot be run by dilettantes.", "Dilettante directors lack expertise.", "AI requires experts, not dilettantes."]],
+["discern", "উপলব্ধি করা/পার্থক্য বোঝা", [6, 16], ["AI can discern fraudulent transactions.", "Banks must discern genuine and wilful defaulters.", "It is hard to discern policy direction."]],
+["discreet", "বিচক্ষণ/গোপনীয়তা রক্ষাকারী", [6, 29], ["Offshore banking offers discreet services.", "Banks must be discreet with customer data.", "Discreet diplomacy eased tensions."]],
+["discrete", "আলাদা/পৃথক", [10, 16], ["Data is processed in discrete units.", "Discrete policies must be coordinated.", "Banks offer discrete products for women."]],
+["indiscrete", "অবিভক্ত (প্রায়ই indiscreet অর্থে: অসতর্ক)", [6, 24], ["Indiscrete (indiscreet) sharing of PINs causes fraud.", "Indiscrete remarks by officials shook markets.", "An indiscrete employee leaked customer data."]],
+["discriminate", "বৈষম্য করা/পার্থক্য করা", [13, 16, 25], ["Banks must not discriminate against women borrowers.", "Biased AI may discriminate in lending.", "Policy should discriminate between genuine and wilful defaulters."]],
+["disdain", "অবজ্ঞা", [4, 21, 24], ["Defaulters show disdain for the law.", "Public disdain for corruption is growing.", "Elite disdain for taxes hurts revenue."]],
+["disinterested", "নিরপেক্ষ/স্বার্থহীন", [20, 24], ["Independent directors must be disinterested.", "A disinterested arbiter should value merging banks.", "A disinterested regulator ensures fairness."]],
+["disparage", "হেয় করা", [12, 13, 25], ["We must not disparage informal workers.", "Critics disparaged the merger plan.", "Disparaging women entrepreneurs is harmful."]],
+["disparate", "অসম/ভিন্নধর্মী", [13, 20, 25], ["Merging disparate banks is challenging.", "Disparate access to finance widens inequality.", "Disparate data systems hinder integration."]],
+["disseminate", "প্রচার করা/ছড়িয়ে দেওয়া", [3, 13, 25], ["Banks should disseminate financial literacy.", "Extension workers disseminate farming technology.", "Fake news disseminated through social media caused bank runs."]],
+["dissipate", "নিঃশেষ হওয়া/অপচয় করা", [22, 23], ["Reserves dissipated rapidly in 2022.", "Investor confidence dissipated after scams.", "Energy dissipated through system losses."]],
+["dissolution", "বিলুপ্তি", [12, 20], ["The board's dissolution followed the scam.", "Merger leads to dissolution of weak banks.", "Dissolution of parliament precedes elections."]],
+["distend", "ফুলে ওঠা/প্রসারিত হওয়া", [22, 30], ["Subsidies distend the budget deficit.", "Excess liquidity distends asset prices.", "Years of unplanned hiring have distended the public bureaucracy."]],
+["distinguish", "পার্থক্য করা", [4, 16, 21], ["Banks must distinguish wilful from genuine defaulters.", "AI can distinguish real from fake transactions.", "Bangladesh distinguished itself in microfinance."]],
+["docile", "বাধ্য/নিরীহ", [24], ["A docile board fails to check management.", "Docile regulators enable fraud.", "Workers are not docile; they demand fair wages."]],
+["doctrinaire", "মতান্ধ", [12, 22], ["Doctrinaire economics ignores local realities.", "A doctrinaire approach to privatization failed.", "Policies must be pragmatic, not doctrinaire."]],
+["dogmatic", "গোঁড়া/অন্ধবিশ্বাসী", [16, 22], ["Dogmatic adherence to fixed exchange rates drained reserves.", "Dogmatic views hinder innovation.", "Dogmatic opposition to nuclear power ignores facts."]],
+["dogma", "অন্ধ বিশ্বাস/মতবাদ", [22, 24], ["The dogma of \"too big to fail\" protects bad banks.", "Economic dogma should give way to evidence.", "Old dogmas resist digital change."]],
+["domestic", "দেশীয়/অভ্যন্তরীণ", [9, 30], ["Domestic resource mobilization is weak.", "Domestic gas production is declining.", "Domestic violence hinders women's empowerment."]],
+["dormant", "সুপ্ত/নিষ্ক্রিয়", [7, 13, 25], ["Millions of bank accounts remain dormant.", "Dormant gas fields need exploration.", "Dormant potential of the blue economy must be unlocked."]],
+["dubiety", "সন্দেহ/অনিশ্চয়তা", [22, 23], ["There is dubiety over reserve figures.", "Dubiety about policy deters investment.", "Dubiety surrounds the merger's success."]],
+["dubious", "সন্দেহজনক", [4, 21, 24], ["Many loans were given to dubious companies.", "Dubious data undermine policy credibility.", "Dubious apps steal customers' data."]],
+["duplicity", "দ্বিচারিতা/প্রতারণা", [1, 24], ["The duplicity of directors cheated depositors.", "Great-power duplicity marks Middle East policy.", "Duplicity in reporting hides NPLs."]],
+["ebullient", "উচ্ছ্বসিত", [7, 10], ["Fintech start-ups are ebullient about growth.", "An ebullient stock market can be risky.", "Ebullient youth drive digital adoption."]],
+["eccentric", "খামখেয়ালি/অদ্ভুত", [24], ["Eccentric policy decisions confused investors.", "An eccentric chairman ran the bank arbitrarily.", "Eccentric innovators drive technology."]],
+["eclectic", "বিভিন্ন উৎস থেকে নির্বাচিত", [22, 26], ["An eclectic mix of products can diversify exports.", "Policymakers took an eclectic approach to inflation.", "An eclectic workforce boosts innovation."]],
+["edify", "জ্ঞানদান করা/নৈতিক উন্নতি ঘটানো", [13, 16, 25], ["Financial literacy programs edify rural women.", "Ethics training edifies bankers.", "AI tools can edify students."]],
+["efface", "মুছে ফেলা", [18, 24], ["Fraud cannot efface the sector's achievements.", "Erosion effaces coastal villages.", "Time cannot efface the memory of the heist."]],
+["effusion", "উচ্ছ্বাস/নিঃসরণ", [18, 22], ["Effusion of greenhouse gases warms the planet.", "An effusion of liquidity fueled inflation.", "An effusion of praise followed the bridge's opening."]],
+["egalitarian", "সাম্যবাদী", [11, 13, 25], ["Family cards promote an egalitarian society.", "Financial inclusion fosters egalitarian growth.", "An egalitarian tax system taxes the rich more."]],
+["egocentric", "আত্মকেন্দ্রিক", [24], ["Egocentric leadership harms institutions.", "Egocentric directors ignore depositors.", "Egocentric policies serve the few."]],
+["egotist", "অহংকারী ব্যক্তি", [24], ["An egotist chairman ignored warnings.", "Egotists make poor leaders in crisis.", "Egotists resist accountability."]],
+["egregious", "চরম/জঘন্য", [4, 21, 24], ["The loan scam was an egregious breach of trust.", "Egregious tax evasion goes unpunished.", "Egregious cyber lapses exposed customer data."]],
+["elicit", "বের করা/আদায় করা", [13, 25, 28], ["Incentives elicit more remittance through banks.", "Surveys elicit women's financial needs.", "The budget elicited mixed reactions."]],
+["elliptical", "উপবৃত্তাকার/অস্পষ্ট", [22, 24], ["The governor's elliptical remarks confused markets.", "Elliptical statements fuel speculation.", "The monorail loop is elliptical in design."]],
+["elusive", "অধরা", [22, 30], ["Price stability remains elusive.", "Export diversification has proved elusive.", "Energy security is still elusive."]],
+["emigrate", "দেশান্তরী হওয়া", [18, 28], ["Millions emigrate to the Gulf for work.", "Skilled youth emigrate seeking better jobs.", "Climate change forces many to emigrate."]],
+["immigration", "অভিবাসন", [1, 28], ["Gulf immigration policy affects remittance.", "Immigration restrictions threaten labour exports.", "Immigration rules changed after the conflict."]],
+["eminent", "বিশিষ্ট/খ্যাতিমান", [12, 24], ["Eminent economists urged banking reform.", "An eminent banker leads the reform commission.", "Eminent citizens demand accountability."]],
+["empirical", "অভিজ্ঞতালব্ধ/পরীক্ষামূলক", [16, 22], ["Empirical evidence links NPLs to political lending.", "Monetary policy should be empirical, based on real data rather than guesswork.", "Empirical data shows hundi rises with exchange gaps."]],
+["emulate", "অনুকরণ করা", [19, 26], ["Bangladesh can emulate Vietnam's export diversification.", "Banks can emulate global cybersecurity practices.", "We should emulate Malaysia's Islamic finance model."]],
+["encroach", "অনধিকার প্রবেশ করা/দখল করা", [18, 27], ["Seawater encroaches on coastal farmland.", "Industries encroach on rivers.", "Political interference encroaches on central bank independence."]],
+["endemic", "স্থানীয়/ব্যাপক ও স্থায়ী", [4, 21, 24], ["Corruption is endemic in some sectors.", "Endemic loan defaults weaken banks.", "Dengue is now endemic in Bangladesh."]],
+["enervate", "দুর্বল করা", [4, 15, 21], ["The energy crisis enervates industrial growth.", "NPLs enervate bank capital.", "Heatwaves enervate workers."]],
+["enfranchise", "ভোটাধিকার/অধিকার দেওয়া", [13, 25], ["Digital finance enfranchises women economically.", "Elections enfranchise citizens.", "Financial inclusion enfranchises the poor."]],
+["franchise", "ভোটাধিকার/ব্যবসায়িক স্বত্ব", [7, 10], ["Agent banking works like a franchise.", "Universal franchise ensures political participation.", "Fintech franchises expand reach."]],
+["engender", "সৃষ্টি করা/জন্ম দেওয়া", [4, 21, 22], ["High inflation engenders social unrest.", "Political lending engenders bad loans.", "Transparency engenders trust."]],
+["enigma", "রহস্য/হেঁয়ালি", [16, 23], ["The exchange rate remains an enigma to many.", "How AI makes decisions is an enigma.", "The missing funds are an enigma."]],
+["enormity", "বিশালতা/ভয়াবহতা", [4, 18, 21], ["The enormity of NPLs shocked the nation.", "The enormity of climate risk demands action.", "The enormity of the reserve heist exposed weak security."]],
+["ephemeral", "ক্ষণস্থায়ী", [22, 23], ["The relief from falling inflation proved ephemeral.", "Remittance gains may be ephemeral.", "Economic booms built on debt are ephemeral."]],
+["epigram", "সংক্ষিপ্ত সরস উক্তি", [24], ["\"A bank is a place that lends you an umbrella in fair weather\" is a famous epigram.", "An epigram can open an essay well.", "Leaders love epigrams, but citizens want concrete action on prices."]],
+["epitome", "প্রতিমূর্তি/আদর্শ উদাহরণ", [19, 24], ["The loan scam is the epitome of poor governance.", "Grameen Bank is the epitome of microfinance.", "The Padma Bridge is the epitome of self-reliance."]],
+["epigraph", "শিরোলিপি/উদ্ধৃতি", [24], ["The report begins with an epigraph on trust.", "An epigraph sets the tone of an essay.", "The monument bears an epigraph."]],
+["equanimity", "প্রশান্তি/মানসিক স্থিরতা", [1, 22], ["The central bank faced the crisis with equanimity.", "Markets lost equanimity amid the Gulf war.", "Leaders need equanimity in crises."]],
+["equitable", "ন্যায্য/সমতাভিত্তিক", [11, 13, 25, 30], ["Family cards ensure equitable distribution of aid.", "An equitable tax system taxes the rich more.", "Equitable access to finance empowers women."]],
+["epitaph", "সমাধিলিপি", [24], ["The scam wrote the epitaph of the bank.", "Fossil fuels may need an epitaph.", "The epitaph honoured the martyr."]],
+["epithet", "বিশেষণ/উপাধি", [4, 21, 26], ["Bangladesh earned the epithet \"Asian tiger in waiting\".", "The bank got the epithet \"defaulters' haven\".", "Dhaka has the epithet \"city of mosques\"."]],
+["equivocal", "দ্ব্যর্থবোধক", [22, 23], ["The central bank's equivocal statements confused markets.", "Equivocal data on reserves raised doubts.", "An equivocal response to fraud harms trust."]],
+["equivocate", "এড়িয়ে যাওয়া/অস্পষ্ট কথা বলা", [12, 24], ["Officials equivocated on the true size of NPLs.", "Leaders must not equivocate on corruption.", "The minister equivocated over fuel prices."]],
+["erudite", "বিদ্বান", [24], ["An erudite governor leads the central bank.", "Erudite economists debated the crawling peg.", "Boards need erudite members."]],
+["esoteric", "গূঢ়/বিশেষজ্ঞদের বোধগম্য", [16, 29], ["Offshore banking seems esoteric to the public.", "AI ethics is no longer esoteric.", "Derivatives are esoteric products."]],
+["espouse", "গ্রহণ ও সমর্থন করা", [14, 19], ["Bangladesh espouses green growth.", "Banks espouse sustainable finance.", "The new government espouses transparency."]],
+["ethereal", "অপার্থিব/সূক্ষ্ম", [5, 16], ["Digital money seems ethereal yet powerful.", "Virtual reality offers ethereal experiences.", "The promise of 5IR is not ethereal."]],
+["euphemism", "কোমল শব্দের ব্যবহার", [4, 21, 24], ["\"Rescheduling\" is often a euphemism for hiding bad loans.", "\"Adjustment\" is a euphemism for price hikes.", "\"Rightsizing\" is a euphemism for layoffs."]],
+["evanescent", "ক্ষণস্থায়ী", [22, 23], ["The taka's recovery proved evanescent.", "Evanescent gains in remittance mislead planners.", "Speculative profits are evanescent."]],
+["exacerbate", "আরও খারাপ করা", [1, 15, 18], ["The Gulf crisis exacerbated Bangladesh's energy crisis.", "Global warming exacerbates floods.", "Political lending exacerbated NPLs."]],
+["exacting", "কঠোর/দাবিদার", [2, 24], ["Basel III has exacting capital standards.", "EU markets have exacting compliance rules.", "LDC graduation brings exacting trade conditions."]],
+["exalt", "গৌরবান্বিত করা", [13, 19, 25], ["Achievements in women's empowerment exalt Bangladesh's image.", "Leaders exalt the virtues of reform.", "Exalted promises need action."]],
+["exasperate", "অতিষ্ঠ করা", [9, 23], ["Load-shedding exasperated industrial owners.", "Price hikes exasperate consumers.", "The dollar crisis exasperated importers."]],
+["exemplify", "দৃষ্টান্ত স্থাপন করা", [13, 19, 25], ["bKash exemplifies digital inclusion.", "Green factories exemplify sustainable industry.", "The scam exemplifies governance failure."]],
+["exhaustive", "পূর্ণাঙ্গ/বিস্তারিত", [4, 21, 24], ["An exhaustive audit revealed hidden NPLs.", "The report gives an exhaustive list of reforms.", "Exhaustive due diligence is needed in mergers."]],
+["exhort", "উৎসাহিত করা/অনুরোধ করা", [28, 30], ["The government exhorts migrants to send money through banks.", "Leaders exhort citizens to pay taxes.", "The governor exhorted banks to recover loans."]],
+["exigency", "জরুরি প্রয়োজন", [15, 23], ["The energy exigency forced load-shedding.", "In exigency, reserves were used to pay import bills.", "The exigency of the situation demands quick action."]],
+["existential", "অস্তিত্ব-সংক্রান্ত", [16, 18], ["Climate change is an existential threat to Bangladesh.", "Some fear AI poses existential risks.", "NPLs pose an existential threat to weak banks."]],
+["exonerate", "অভিযোগ থেকে মুক্ত করা", [4, 21, 24], ["The court exonerated the innocent official.", "Defaulters should not be exonerated by write-offs.", "The inquiry exonerated the bank."]],
+["expatriate", "প্রবাসী", [28, 29], ["Expatriate workers sent record remittances.", "Offshore banking caters to expatriates.", "Expatriate Bangladeshis can invest in bonds."]],
+["expedient", "সুবিধাজনক/উপযোগী", [4, 21, 22], ["Rescheduling was a politically expedient but harmful move.", "It is expedient to adopt a crawling peg.", "Expedient decisions can create long-term costs."]],
+["expedite", "ত্বরান্বিত করা", [4, 17, 21], ["Special courts can expedite loan recovery cases.", "The government must expedite the monorail project.", "Digital systems expedite remittance."]],
+["explicit", "সুস্পষ্ট", [16, 24], ["Banks need explicit rules on data privacy.", "AI regulation must be explicit.", "The IMF made explicit demands."]],
+["implicit", "অন্তর্নিহিত", [20, 24], ["There is an implicit guarantee that banks won't fail.", "Implicit subsidies distort markets.", "Implicit bias in AI must be addressed."]],
+["extol", "প্রশংসা করা", [13, 19, 25], ["Experts extol Bangladesh's microfinance success.", "Leaders extol the benefits of cashless payments.", "The UN extolled Bangladesh's climate adaptation."]],
+["extraneous", "অপ্রাসঙ্গিক/বহিরাগত", [1, 24], ["Extraneous shocks like the Gulf war hit the economy.", "Avoid extraneous details in essays.", "Extraneous political influence harms banks."]],
+["extrapolate", "অনুমান করা (বিদ্যমান তথ্য থেকে)", [16, 22], ["We can extrapolate inflation trends from current data.", "AI extrapolates customer behavior.", "Experts extrapolate climate risks to 2050."]],
+["extricate", "মুক্ত করা/উদ্ধার করা", [4, 15, 21], ["Banks struggle to extricate themselves from NPLs.", "Bangladesh must extricate itself from the energy trap.", "Mergers can extricate weak banks."]],
+["extrovert", "বহির্মুখী", [26], ["An extrovert trade policy promotes exports.", "Extrovert staff excel at customer service.", "Bangladesh needs an extrovert economy."]],
+["introvert", "অন্তর্মুখী", [26], ["An introvert economy cannot benefit from globalization.", "Introverted policies limit growth.", "Introverts can excel in cybersecurity."]],
+["exult", "উল্লসিত হওয়া", [2, 28], ["The nation exulted at record remittances.", "Exporters exulted at the trade deal.", "Bangladesh exulted at LDC graduation."]],
+["fabrication", "জাল/মিথ্যা তৈরি", [4, 16, 21], ["Fabrication of documents enabled fake loans.", "AI-generated fabrication spreads misinformation.", "Data fabrication undermines trust."]],
+["facetious", "ফাজলামিপূর্ণ", [24], ["Facetious remarks about inflation angered citizens.", "The minister's facetious comment drew criticism.", "Serious issues deserve no facetious response."]],
+["facile", "সহজসাধ্য/অগভীর", [4, 21, 22], ["There is no facile solution to inflation.", "Facile arguments ignore complexities.", "Facile loan approvals led to NPLs."]],
+["faction", "উপদল", [12, 24], ["Factional fights paralyzed the bank's board.", "Political factions block reform.", "Factions in the Middle East fuel conflict."]],
+["farcical", "প্রহসনমূলক", [12, 24], ["The farcical board meeting approved illegal loans.", "The election was farcical.", "Farcical recovery drives fail."]],
+["fastidious", "খুঁতখুঁতে/সূক্ষ্মদর্শী", [24, 26], ["EU buyers are fastidious about compliance.", "Fastidious audits detect fraud.", "Fastidious regulators prevent crises."]],
+["fatalist", "নিয়তিবাদী", [3, 18], ["Fatalist farmers accept losses as fate.", "A fatalist attitude to climate change is dangerous.", "Fatalists oppose reform."]],
+["fatuous", "নির্বোধ/অর্থহীন", [12, 24], ["Fatuous claims of prosperity ignored poverty.", "Fatuous policies wasted resources.", "Fatuous optimism caused the crisis."]],
+["fauna", "প্রাণিকুল", [18, 27], ["The Sundarbans' fauna is threatened by warming.", "Marine fauna is vital for the blue economy.", "Pollution harms aquatic fauna."]],
+["flora", "উদ্ভিদকুল", [18, 19], ["Rising salinity damages coastal flora.", "Green economy protects flora and fauna.", "Bangladesh's flora is rich and diverse."]],
+["fecund", "উর্বর", [3, 27], ["The fecund delta supports agriculture.", "Fecund seas offer rich fisheries.", "A fecund mind generates ideas."]],
+["felicity", "সুখ/যথাযথতা", [11, 13, 25], ["Family cards can bring felicity to poor households by securing basic food.", "Financial security brings felicity to households.", "The governor explained the crawling peg with rare felicity of expression."]],
+["fervor", "উদ্দীপনা/আবেগ", [7, 19], ["Youth embraced digital payments with fervor.", "Reform fervor faded quickly.", "Nationalist fervor rose during the crisis."]],
+["fetter", "শৃঙ্খল/বাধা", [22, 23], ["High interest rates fetter investment.", "Bureaucratic fetters hinder exports.", "Dollar shortages fetter imports."]],
+["fidelity", "বিশ্বস্ততা/নির্ভুলতা", [6, 24], ["Banks must maintain fidelity to depositors.", "Data fidelity is vital for AI.", "Fidelity guarantee insurance covers fraud."]],
+["figurative", "আলংকারিক/রূপক", [24], ["NPLs are a figurative cancer in the banking system.", "Figurative language enriches essays.", "The \"economic tiger\" is figurative."]],
+["literal", "আক্ষরিক", [24], ["The literal meaning of \"cashless\" is zero cash.", "A literal reading of the law favours defaulters.", "Not every promise is literal."]],
+["finesse", "কৌশল/দক্ষতা", [1, 23], ["Bangladesh handled Gulf diplomacy with finesse.", "Managing the crawling peg needs finesse.", "Mergers require finesse."]],
+["flagrant", "স্পষ্ট/জঘন্য", [4, 21, 24], ["There was flagrant violation of lending norms.", "Flagrant tax evasion must be punished.", "Flagrant human rights abuses in war."]],
+["flaunt", "জাহির করা", [24, 30], ["Defaulters flaunt wealth while banks suffer.", "The rich flaunt luxury yet evade tax.", "Companies flaunt green credentials."]],
+["flout", "অমান্য করা", [4, 21, 24], ["Banks flouted single-borrower exposure limits.", "Factories flout environmental laws.", "Defaulters flout court orders."]],
+["foible", "দুর্বলতা/ত্রুটি", [24], ["Every leader has foibles.", "Human foibles create cyber risks.", "The foibles of the system are exploited."]],
+["foment", "উসকে দেওয়া", [1, 12], ["Rumours fomented bank runs.", "External powers foment Middle East conflicts.", "Inflation foments social unrest."]],
+["forbear", "বিরত থাকা", [4, 21, 24], ["Banks should forbear from aggressive recovery during disasters.", "Regulatory forbearance hid NPLs.", "The government must forbear from excess borrowing."]],
+["forgo", "ত্যাগ করা/বাদ দেওয়া", [2, 30], ["Bangladesh will forgo duty-free access after LDC graduation.", "The government forgoes revenue through tax exemptions.", "Migrants forgo comfort for their families."]],
+["forsake", "পরিত্যাগ করা", [9, 19], ["Bangladesh must forsake coal for renewables.", "Do not forsake the poor in reforms.", "Investors forsake unstable markets."]],
+["fortuitous", "আকস্মিক/সৌভাগ্যজনক", [22, 23], ["Falling oil prices were fortuitous for inflation control.", "A fortuitous rise in remittance eased pressure.", "The discovery of gas was fortuitous."]],
+["founder", "ব্যর্থ হওয়া/প্রতিষ্ঠাতা", [4, 20, 21], ["Weak banks may founder without mergers.", "The project foundered due to funding shortages.", "The founder of Grameen Bank won the Nobel."]],
+["flounder", "হাবুডুবু খাওয়া", [4, 15, 21], ["The economy floundered under the energy crisis.", "Banks flounder with NPLs.", "Exporters flounder amid high costs."]],
+["fraternal", "ভ্রাতৃত্বপূর্ণ", [1, 28], ["Bangladesh shares fraternal ties with Gulf states.", "Fraternal cooperation among SAARC nations is needed.", "Fraternal support aids migrants."]],
+["frenetic", "উন্মত্ত/অতি উত্তেজিত", [7, 17], ["The frenetic pace of digital change challenges banks.", "Dhaka's frenetic traffic needs mass transit.", "Markets saw frenetic trading."]],
+["frugal", "মিতব্যয়ী", [22, 30], ["Frugal spending can tame inflation.", "Frugal innovation suits developing nations.", "Rural women are frugal savers."]],
+["furtive", "গোপন/চোরা", [6, 28], ["Furtive hundi transactions bypass banks.", "Furtive cyberattacks steal data.", "Furtive capital flight drained reserves."]],
+["futile", "নিষ্ফল", [4, 21, 22], ["Rescheduling without recovery is futile.", "Price controls proved futile against inflation.", "Futile efforts waste resources."]],
+["garrulous", "বাচাল", [24], ["A garrulous speaker said little of substance.", "Garrulous reports hide key facts.", "Garrulous politicians promise much."]],
+["genre", "ধরন/শ্রেণি", [6, 16], ["Ransomware is a dangerous genre of cybercrime.", "AI creates new genres of content.", "The film belongs to the documentary genre."]],
+["genteel", "ভদ্র/শিষ্ট", [24], ["Genteel manners cannot hide corruption.", "A genteel facade hid the bank's rot.", "Genteel poverty affects the middle class."]],
+["gesticulate", "অঙ্গভঙ্গি করা", [24], ["The minister gesticulated while defending the budget.", "Traders gesticulate on the stock exchange floor.", "Speakers gesticulate to emphasize points."]],
+["glut", "অতিরিক্ত সরবরাহ", [8, 9], ["A global oil glut lowered prices.", "A glut of potatoes hurt farmers.", "A liquidity glut fuels inflation."]],
+["grandiloquent", "আড়ম্বরপূর্ণ ভাষা", [12, 24], ["Grandiloquent promises did not fix banks.", "The budget speech was grandiloquent.", "Grandiloquent reports lack data."]],
+["grandiose", "জাঁকালো/অতি উচ্চাভিলাষী", [17, 31], ["Grandiose projects strain public finances.", "The monorail should not become a grandiose white elephant.", "Grandiose plans need feasibility studies."]],
+["gratuitous", "অযৌক্তিক/বিনামূল্যে", [24, 30], ["Gratuitous subsidies waste resources.", "Gratuitous violence in conflicts is condemnable.", "Gratuitous fees anger bank customers."]],
+["gregarious", "মিশুক/সামাজিক", [13, 25], ["Gregarious agents build trust in rural areas.", "Gregarious migrants form community networks.", "Gregarious leaders attract support."]],
+["gravity", "গুরুত্ব/মাধ্যাকর্ষণ", [4, 18, 21], ["The gravity of the NPL crisis cannot be overstated.", "The gravity of climate change demands action.", "The gravity of the cyber threat is rising."]],
+["guile", "ছলনা/চাতুরী", [6, 24], ["Hackers use guile to trick bank staff.", "Defaulters rely on guile and political clout.", "Guile cannot replace good governance."]],
+["hackneyed", "গৎবাঁধা/বহুব্যবহৃত", [24], ["Avoid hackneyed phrases in essays.", "\"Digital revolution\" has become hackneyed.", "Hackneyed slogans won't solve the crisis."]],
+["hapless", "হতভাগ্য", [4, 18, 21], ["Hapless depositors lost their savings.", "Hapless farmers face climate disasters.", "Hapless migrants are cheated by brokers."]],
+["harbinger", "পূর্বলক্ষণ/অগ্রদূত", [2, 5], ["AI is the harbinger of 5IR.", "LDC graduation is a harbinger of new opportunities.", "Rising NPLs are a harbinger of crisis."]],
+["hedonism", "ভোগবাদ", [14, 24], ["Hedonism fuels overconsumption and waste.", "A circular economy opposes hedonism.", "Corporate hedonism wasted bank funds."]],
+["hegemony", "আধিপত্য", [1, 23], ["US hegemony shapes Middle East politics.", "Dollar hegemony affects reserve management.", "Tech hegemony concentrates AI power."]],
+["hermetic", "বায়ুরোধী/রুদ্ধ", [6, 31], ["Bank data centres need hermetic security.", "Nuclear waste requires hermetic storage.", "A hermetic economy cannot grow."]],
+["heresy", "প্রচলিত মতবিরোধী মত", [16, 22], ["Once a heresy, the crawling peg is now policy.", "Questioning AI was once heresy.", "Calling for bank closures was considered heresy."]],
+["heyday", "সুবর্ণযুগ/সর্বোচ্চ সাফল্যকাল", [4, 21, 26], ["In its heyday, the jute industry led exports.", "The banks' heyday has passed.", "Cash's heyday is over."]],
+["hiatus", "বিরতি/ছেদ", [4, 12, 21], ["There was a hiatus in loan recovery.", "Reforms suffered a hiatus.", "A hiatus in gas supply halted factories."]],
+["hierarchy", "ক্রমানুসারী বিন্যাস", [20, 24], ["Bank hierarchies must allow whistleblowing.", "Merged banks need a clear hierarchy.", "Rigid hierarchy slows innovation."]],
+["homily", "উপদেশমূলক ভাষণ", [24], ["Bankers need action, not homilies on ethics.", "The governor's homily on discipline was ignored.", "Homilies cannot replace regulation."]],
+["histrionic", "নাটুকে", [12, 24], ["Histrionic speeches don't solve crises.", "Histrionic reactions spooked markets.", "Politicians' histrionic displays in parliament add nothing to economic debate."]],
+["homogeneous", "সমজাতীয়", [20, 26], ["Bangladesh's export basket is too homogeneous.", "Homogeneous bank cultures merge easily.", "A homogeneous market limits growth."]],
+["heterogeneous", "বিসদৃশ/নানাজাতীয়", [20, 26], ["A heterogeneous export basket reduces risk.", "Heterogeneous banks face merger challenges.", "Heterogeneous data improve AI."]],
+["husbandry", "পশুপালন/মিতব্যয়ী ব্যবস্থাপনা", [3, 27], ["Animal husbandry supports rural livelihoods.", "Good husbandry of resources is key.", "Aquatic husbandry is part of the blue economy."]],
+["hypothetical", "অনুমাননির্ভর", [16, 22], ["A hypothetical oil price shock could raise inflation.", "AI risks are no longer hypothetical.", "Hypothetical scenarios aid stress tests."]],
+["hyperbole", "অতিশয়োক্তি", [12, 16], ["Claims of zero corruption are hyperbole.", "AI hype is often hyperbole.", "Political hyperbole misleads voters."]],
+["iconoclast", "প্রচলিত বিশ্বাসবিরোধী", [7, 16], ["Fintech iconoclasts challenged traditional banking.", "An iconoclast governor reformed policy.", "Iconoclasts drive innovation."]],
+["ideology", "মতাদর্শ", [12, 14], ["Ideology should not override economics.", "Circular economy is a new ideology of growth.", "Ideological divides delay reform."]],
+["idiosyncrasy", "স্বভাববৈশিষ্ট্য/বিশেষত্ব", [22, 24], ["Each economy has its own idiosyncrasies.", "Idiosyncratic risk hurts single banks.", "The governor's idiosyncrasies shaped policy."]],
+["idyllic", "শান্ত-মনোরম", [3, 18], ["Idyllic villages face climate threats.", "Rural life is not as idyllic as it seems.", "Idyllic coasts attract tourists."]],
+["ignominy", "অপমান/লজ্জা", [4, 21, 24], ["The bank suffered the ignominy of collapse.", "The reserve heist brought ignominy.", "The ignominy of default stigmatizes borrowers."]],
+["illicit", "অবৈধ", [4, 21, 28], ["Illicit hundi channels drain remittance.", "Illicit financial flows cost billions.", "Illicit drugs fund crime."]],
+["immutable", "অপরিবর্তনীয়", [6, 10], ["Blockchain records are immutable.", "Some laws of economics are immutable.", "Climate science facts are immutable."]],
+["imminent", "আসন্ন", [1, 18], ["An imminent war in the Gulf alarmed markets.", "Cyclones pose an imminent threat.", "LDC graduation is imminent."]],
+["impartial", "নিরপেক্ষ", [12, 24], ["Regulators must be impartial.", "An impartial inquiry into the scam is needed.", "An impartial election builds legitimacy."]],
+["impeccable", "ত্রুটিহীন", [6, 24], ["Banks need impeccable security systems.", "An impeccable track record builds trust.", "Board members must have impeccable integrity."]],
+["imperial", "সাম্রাজ্যবাদী", [1], ["Imperial ambitions fuel Middle East conflicts.", "Imperial-era laws still govern some sectors.", "Imperial powers once exploited Bengal."]],
+["imperious", "উদ্ধত/আধিপত্যপরায়ণ", [24], ["An imperious chairman overruled the board.", "Imperious attitudes alienate staff.", "Imperious regulators stifle innovation."]],
+["impervious", "অভেদ্য/প্রভাবহীন", [6, 24], ["No system is impervious to cyberattacks.", "Defaulters seem impervious to law.", "Some markets are impervious to monetary policy."]],
+["impetuous", "হঠকারী", [20, 22], ["Impetuous rate cuts may fuel inflation.", "Impetuous mergers can fail.", "Impetuous investors lose money."]],
+["implement", "বাস্তবায়ন করা", [12, 17], ["The government must implement banking reforms.", "Implementing the monorail faces hurdles.", "Banks must implement AI ethically."]],
+["impotent", "অক্ষম/শক্তিহীন", [22, 24], ["Monetary policy is impotent against supply shocks.", "An impotent regulator cannot stop fraud.", "Laws are impotent without enforcement."]],
+["impugn", "প্রশ্নবিদ্ধ করা", [22, 24], ["Critics impugn the credibility of official data.", "Scandals impugn the bank's integrity.", "Opponents impugned the merger plan."]],
+["inane", "অর্থহীন/নির্বোধ", [24], ["Inane policies wasted public funds.", "Inane remarks undermine leadership.", "Inane debates delay action."]],
+["inaugurate", "উদ্বোধন করা", [17, 31], ["The PM inaugurated the metro rail.", "Rooppur's first unit was inaugurated.", "The new government inaugurated reforms."]],
+["incandescent", "উজ্জ্বল/ভাস্বর", [9, 19], ["Incandescent bulbs waste energy; LEDs save it.", "Incandescent anger followed the scam.", "Replacing incandescent lamps aids efficiency."]],
+["incantation", "মন্ত্র/জপ", [24], ["Repeating \"growth\" like an incantation won't fix banks.", "Slogans are not incantations that solve problems.", "Policy incantations lack substance."]],
+["incense", "ক্রুদ্ধ করা", [4, 21, 22], ["Price hikes incensed consumers.", "Loan write-offs incensed taxpayers.", "Bank fraud incensed depositors."]],
+["incessant", "অবিরাম", [6, 18], ["Incessant rain caused floods.", "Incessant cyberattacks challenge banks.", "Incessant price hikes hurt the poor."]],
+["incipient", "প্রাথমিক পর্যায়ের", [5, 27], ["5IR is still incipient in Bangladesh.", "The blue economy is in an incipient stage.", "Incipient inflation must be checked early."]],
+["incisive", "তীক্ষ্ণ/সুস্পষ্ট", [24], ["An incisive analysis exposed bank fraud.", "Incisive questions improve governance.", "The report offers incisive recommendations."]],
+["incongruous", "অসংগত/বেমানান", [22, 30], ["Luxury imports are incongruous with a dollar crisis.", "Incongruous policies confuse investors.", "High growth is incongruous with low revenue."]],
+["incorrigible", "সংশোধনের অযোগ্য", [4, 21], ["Incorrigible defaulters must be blacklisted.", "Incorrigible corruption needs systemic reform.", "Incorrigible optimists ignore risks."]],
+["increment", "বৃদ্ধি/বর্ধিতাংশ", [22, 30], ["Wage increments lag behind inflation.", "Incremental reforms are not enough.", "Revenue increments must be sustained."]],
+["indifferent", "উদাসীন", [12, 18], ["We cannot be indifferent to climate change.", "Indifferent regulators enabled scams.", "Investors are indifferent to small policy changes."]],
+["indigenous", "আদিবাসী/দেশীয়", [3, 26], ["Indigenous knowledge aids climate adaptation.", "Indigenous products can diversify exports.", "Indigenous communities need financial inclusion."]],
+["indigent", "দরিদ্র", [11, 13, 25], ["Family cards help indigent households.", "Indigent people need free legal aid.", "Microcredit supports indigent women."]],
+["indignant", "ক্ষুব্ধ", [4, 21, 22], ["Depositors were indignant over the bank's collapse.", "Citizens are indignant about inflation.", "Taxpayers are indignant at loan write-offs."]],
+["indolent", "অলস", [24, 30], ["Indolent tax administration fails to collect revenue.", "Indolent officials delay projects.", "Indolent staff weaken service."]],
+["indulgent", "প্রশ্রয়দানকারী", [4, 21, 24], ["Indulgent regulators encouraged defaults.", "Indulgent policies toward defaulters have encouraged a culture of non-payment.", "An indulgent monetary policy fuels inflation."]],
+["ineffable", "অবর্ণনীয়", [2, 18], ["The ineffable beauty of the Sundarbans must be preserved.", "The ineffable joy of LDC graduation.", "Civilians in the Middle East endure ineffable suffering from the conflict."]],
+["inept", "অযোগ্য", [12, 24], ["Inept management ruined the bank.", "Inept handling of the crisis worsened it.", "Inept regulators failed to act."]],
+["inert", "নিষ্ক্রিয়/জড়", [22, 24], ["Inert regulators allowed NPLs to rise.", "Inert capital is wasted.", "Inert gases are used in industry."]],
+["inexorable", "অপ্রতিরোধ্য/অনিবার্য", [5, 7], ["The shift to cashless is inexorable.", "The rise of AI is inexorable.", "Sea-level rise is inexorable."]],
+["infamous", "কুখ্যাত", [4, 6, 21], ["The infamous 2016 reserve heist shocked the world.", "The infamous Hallmark scam hit Sonali Bank.", "Infamous defaulters escaped abroad."]],
+["infatuated", "মোহগ্রস্ত", [7, 16], ["Policymakers are infatuated with mega-projects.", "Investors are infatuated with AI stocks.", "Youth infatuated with crypto risk losses."]],
+["infer", "অনুমান করা/সিদ্ধান্ত টানা", [16, 22], ["We can infer that inflation is cost-push.", "AI infers patterns from data.", "From the data, we infer a reserve crisis."]],
+["imply", "ইঙ্গিত করা", [4, 21, 22], ["High NPLs imply weak governance.", "Rising remittance implies migrant welfare.", "The policy implies tighter money."]],
+["infinitesimal", "অতি ক্ষুদ্র", [7, 30], ["Tax compliance in the informal sector is infinitesimal.", "The risk of cash use is not infinitesimal.", "Infinitesimal changes in rates affect markets."]],
+["ingenuous", "সরল/নিষ্কপট", [6, 13, 25], ["Ingenuous customers fall for phishing.", "Ingenuous trust in officials is risky.", "An ingenuous reply revealed the truth."]],
+["inherent", "অন্তর্নিহিত/সহজাত", [16, 24], ["AI has inherent risks of bias.", "Banking has inherent liquidity risk.", "Corruption is not inherent in Bangladeshi culture."]],
+["injunction", "নিষেধাজ্ঞা", [4, 21, 24], ["Defaulters obtain court injunctions to avoid classification.", "An injunction halted the merger.", "The court issued an injunction on river pollution."]],
+["innate", "সহজাত", [5, 13, 25], ["Humans have innate creativity that machines lack.", "Women's innate thrift aids savings.", "Innate risk exists in lending."]],
+["innocuous", "নিরীহ/ক্ষতিহীন", [6, 16], ["An innocuous-looking email may contain malware.", "Not all AI tools are innocuous.", "Innocuous policy changes can have big effects."]],
+["inordinate", "অতিরিক্ত", [4, 21, 23], ["An inordinate delay in reforms worsened the crisis.", "Inordinate import bills drained reserves.", "Inordinate loan concentration raises risk."]],
+["insatiable", "অতৃপ্ত", [9, 24], ["Bangladesh's insatiable demand for energy.", "The insatiable greed of defaulters.", "Insatiable consumption harms the environment."]],
+["insidious", "ধীরে ধীরে ক্ষতিকর", [4, 21, 22], ["NPLs are an insidious threat to stability.", "Inflation is an insidious tax on the poor.", "Insidious malware hides in systems."]],
+["insinuate", "ইঙ্গিতে বলা", [12, 24], ["The report insinuated political involvement in the scam.", "Critics insinuate corruption.", "Rumours insinuate bank insolvency."]],
+["insipid", "নিরস/প্রাণহীন", [12, 24], ["An insipid budget offered nothing new.", "Insipid reforms fail to inspire.", "Insipid growth disappoints investors."]],
+["insolent", "উদ্ধত/অভদ্র", [4, 21, 24], ["Insolent defaulters defy court orders.", "Insolent behaviour by staff angers customers.", "Insolent remarks offended voters."]],
+["instigate", "প্ররোচিত করা", [1, 6], ["External forces instigate conflict in the Gulf.", "Rumours instigated bank runs.", "Hackers instigate cyberattacks."]],
+["insular", "সংকীর্ণ/বিচ্ছিন্ন", [1, 26], ["An insular economy cannot compete globally.", "Insular policies hinder trade.", "Insular thinking resists change."]],
+["insurgent", "বিদ্রোহী", [1], ["Insurgent groups disrupt Middle East stability.", "Insurgent attacks on shipping raised freight costs.", "Insurgent fintechs challenge banks."]],
+["integral", "অবিচ্ছেদ্য/অপরিহার্য", [13, 19, 25], ["Women are integral to economic growth.", "Remittance is integral to reserves.", "Green finance is integral to sustainability."]],
+["intractable", "দুরূহ/অবাধ্য", [4, 15, 21], ["NPLs have become an intractable problem.", "Inflation is proving intractable.", "The energy crisis seems intractable."]],
+["intransigent", "আপসহীন/অনমনীয়", [1, 4, 21], ["Intransigent positions prolong the Iran-Israel conflict.", "Intransigent defaulters refuse to pay.", "Intransigent unions resist mergers."]],
+["intrinsic", "অন্তর্নিহিত/স্বকীয়", [16, 24], ["Trust is intrinsic to banking.", "Intrinsic value of gold rises in crises.", "AI has intrinsic limitations."]],
+["introspective", "আত্মবিশ্লেষণমূলক", [12, 24], ["The crisis calls for an introspective review of policy.", "Banks must be introspective about failures.", "Introspective leaders learn from mistakes."]],
+["inundate", "প্লাবিত করা", [3, 18], ["Floods inundate farmland every year.", "Banks are inundated with cyber threats.", "Markets inundated with cheap imports."]],
+["invective", "কটূক্তি/গালাগাল", [12], ["Political invective replaced policy debate.", "Invective against regulators is common.", "Online invective harms reputations."]],
+["inveterate", "অভ্যস্ত/চিরাচরিত", [4, 21], ["Inveterate defaulters exploit loopholes.", "Inveterate corruption hinders growth.", "Inveterate smokers face health risks."]],
+["irascible", "খিটখিটে", [24], ["An irascible manager demoralizes staff.", "Irascible leaders make poor decisions.", "Irascible customers need patience."]],
+["ironic", "পরিহাসমূলক", [28, 30], ["It is ironic that remittance heroes face exploitation.", "Ironic that defaulters get awards.", "Ironically, inflation rose after rate cuts."]],
+["irrevocable", "অপরিবর্তনীয়/প্রত্যাহারযোগ্য নয়", [23, 26], ["An irrevocable LC guarantees payment.", "Climate damage can be irrevocable.", "LDC graduation is irrevocable."]],
+["itinerant", "ভ্রাম্যমাণ", [3, 28], ["Itinerant workers lack bank accounts.", "Itinerant traders use mobile money.", "Itinerant labour migrants send remittances."]],
+["judicious", "বিচক্ষণ", [22, 23], ["Judicious use of reserves is essential.", "Judicious monetary policy can tame inflation.", "Judicious lending prevents NPLs."]],
+["juxtapose", "পাশাপাশি রেখে তুলনা করা", [24, 26], ["Juxtapose Bangladesh's exports with Vietnam's.", "The report juxtaposes growth and inequality.", "Juxtaposing cash and digital payments shows differences."]],
+["kinetic", "গতিশীল", [5, 17], ["Kinetic energy powers the monorail.", "5IR brings kinetic changes in industry.", "Kinetic warfare in the Gulf disrupted trade."]],
+["labyrinth", "গোলকধাঁধা", [24, 30], ["Investors face a labyrinth of regulations.", "The tax system is a labyrinth.", "Loan recovery is trapped in a legal labyrinth."]],
+["laconic", "স্বল্পভাষী/সংক্ষিপ্ত", [24], ["The governor gave a laconic reply.", "Laconic statements fuel speculation.", "Laconic essays lack depth."]],
+["lament", "বিলাপ করা/দুঃখপ্রকাশ করা", [4, 18, 21], ["Depositors lament the loss of savings.", "Farmers lament crop losses.", "Economists lament the low tax-GDP ratio."]],
+["lampoon", "ব্যঙ্গ করা", [12, 16], ["Satirists lampoon corrupt officials.", "AI tools lampoon politicians.", "The media lampooned the budget."]],
+["languish", "দুর্বল হওয়া/ধুঁকতে থাকা", [4, 21, 26], ["Weak banks languish under NPLs.", "Non-RMG exports languish.", "Projects languish due to funding gaps."]],
+["largess", "বদান্যতা/দান", [11, 24], ["State largess to defaulters is unjust.", "Family cards are not largess but rights.", "Political largess distorts markets."]],
+["latent", "সুপ্ত", [5, 27], ["The blue economy has latent potential.", "Latent risks lurk in the banking sector.", "Latent demand for digital services is high."]],
+["laud", "প্রশংসা করা", [13, 19, 25], ["The UN lauded Bangladesh's women empowerment.", "Experts laud green factories.", "The IMF lauded reforms."]],
+["legacy", "উত্তরাধিকার", [10, 24], ["Legacy systems hinder digital banking.", "The legacy of NPLs burdens banks.", "Green growth can be our legacy."]],
+["lethargy", "অলসতা/নিস্তেজতা", [4, 21, 30], ["Administrative lethargy delays recovery.", "Lethargy in tax collection keeps Bangladesh's revenue far below potential.", "Economic lethargy follows high inflation."]],
+["levity", "লঘুতা/চপলতা", [24], ["There is no room for levity about the crisis.", "Levity in policymaking is dangerous.", "The minister's levity drew criticism."]],
+["libel", "মানহানিকর লেখা", [6, 16], ["AI-generated libel is a new challenge.", "Libel laws protect reputations.", "Online libel can destroy businesses."]],
+["litigate", "মামলা করা", [4, 21, 24], ["Banks litigate against defaulters.", "Defaulters litigate to delay repayment.", "Litigating in Artha Rin Adalat takes years."]],
+["loquacious", "বাচাল", [24], ["A loquacious speaker missed the point.", "Loquacious reports hide key data.", "Loquacious officials say little."]],
+["lucid", "স্পষ্ট/সহজবোধ্য", [22, 24], ["The governor gave a lucid explanation of policy.", "Lucid writing scores well.", "Lucid guidelines improve compliance."]],
+["lugubrious", "শোকাবহ/বিষণ্ণ", [4, 18, 21], ["A lugubrious mood prevailed among depositors.", "Lugubrious forecasts dampen investment.", "The lugubrious scene after the cyclone."]],
+["luminous", "উজ্জ্বল/আলোকিত", [9, 19], ["Solar power makes villages luminous.", "A luminous future awaits a green economy.", "Luminous examples of women entrepreneurs."]],
+["machination", "ষড়যন্ত্র/কূটকৌশল", [1, 24], ["Machinations of a few groups captured banks.", "Geopolitical machinations shape oil prices.", "Defaulters' machinations delay recovery."]],
+["magnanimous", "উদার/মহানুভব", [1, 11], ["A magnanimous state cares for the poor.", "Bangladesh's magnanimous hosting of Rohingyas.", "Magnanimous donors support climate adaptation."]],
+["magnate", "ধনকুবের/শিল্পপতি", [4, 21, 24], ["Business magnates own several banks.", "Magnates must not dictate policy.", "Some magnates are wilful defaulters."]],
+["malaise", "অস্বস্তি/স্থবিরতা", [4, 21, 22], ["The banking sector suffers from deep malaise.", "Economic malaise follows high inflation.", "Malaise in exports worries policymakers."]],
+["malfeasance", "অসদাচরণ/দুর্নীতি", [4, 21, 24], ["Malfeasance by directors caused the collapse.", "Corporate malfeasance must be punished.", "Public malfeasance wastes resources."]],
+["malinger", "অসুস্থতার ভান করা", [24], ["Workers who malinger reduce productivity.", "Malingering officials delay services.", "AI monitoring can detect malingering."]],
+["malleable", "নমনীয়", [10, 23], ["A malleable exchange rate absorbs shocks.", "Young minds are malleable to digital skills.", "Malleable regulations suit fintech."]],
+["mandate", "আদেশ/ম্যান্ডেট", [12, 22], ["Bangladesh Bank's mandate is price stability.", "The new government has a mandate for reform.", "Banks are mandated to lend to agriculture."]],
+["manifest", "প্রকাশিত/স্পষ্ট", [4, 18, 21], ["Climate change manifests in frequent floods.", "Governance failure manifests in NPLs.", "Inflation manifests in food prices."]],
+["manifesto", "ইশতেহার", [12], ["The party's manifesto promised banking reform.", "Election manifestos pledge family cards.", "A green manifesto guides policy."]],
+["marshal", "সমবেত করা/সুসংগঠিত করা", [19, 30], ["Bangladesh must marshal resources for climate adaptation.", "Marshal domestic revenue to reduce borrowing.", "A good essay must marshal evidence to support every argument."]],
+["martial", "যুদ্ধ সংক্রান্ত", [1], ["Martial tensions in the Gulf hit oil supply.", "Martial law suppresses rights.", "Martial rhetoric worries markets."]],
+["martyr", "শহীদ", [12], ["Language martyrs inspire national pride.", "Martyrs of 1971 built the nation.", "Migrants are unsung martyrs of the economy."]],
+["maudlin", "অতি আবেগপ্রবণ", [24], ["Maudlin speeches don't solve crises.", "Avoid maudlin language in essays.", "A maudlin appeal for depositors."]],
+["maverick", "স্বাধীনচেতা/প্রথাবিরোধী", [7, 16], ["A maverick fintech disrupted banking.", "Maverick economists challenged policy.", "Maverick leaders take risks."]],
+["maxim", "নীতিবাক্য", [22, 24], ["\"Know your customer\" is a banking maxim.", "The maxim \"safety first\" applies to lending.", "\"Saving for a rainy day\" is a useful maxim."]],
+["mediate", "মধ্যস্থতা করা", [1, 4, 21], ["Qatar mediates Middle East conflicts.", "Banks can mediate between savers and investors.", "ADR mediates loan disputes."]],
+["mellifluous", "মধুর সুরেলা", [24], ["Mellifluous speeches cannot hide bad data.", "A mellifluous voice in bank ads.", "Mellifluous promises before elections rarely translate into banking reform."]],
+["mendacious", "মিথ্যাবাদী", [4, 21, 24], ["Mendacious financial statements hid losses.", "Mendacious claims mislead investors.", "Mendacious propaganda in war distorts facts about civilian casualties."]],
+["mendicant", "ভিক্ষুক", [11], ["Family cards can rescue mendicants from poverty.", "Mendicant rehabilitation programs can be linked to family cards.", "Bangladesh must not be a mendicant of aid."]],
+["mentor", "পরামর্শদাতা", [13, 25], ["Women entrepreneurs need mentors.", "Senior bankers mentor young staff.", "Mentoring boosts digital skills."]],
+["mercenary", "ভাড়াটে/অর্থলোভী", [1, 24], ["Mercenary forces operate in the Middle East.", "Mercenary bankers ignored ethics.", "Mercenary motives drive loan fraud."]],
+["mercurial", "অস্থিরচিত্ত/চঞ্চল", [1, 23], ["Mercurial oil prices destabilize budgets.", "Mercurial policy shifts hurt investors.", "The mercurial exchange rate worried importers."]],
+["metamorphosis", "রূপান্তর", [3, 5, 7], ["Bangladesh's rural economy is undergoing a metamorphosis.", "Banking is in a digital metamorphosis.", "5IR brings industrial metamorphosis."]],
+["microcosm", "ক্ষুদ্র সংস্করণ", [4, 11, 21], ["A family is a microcosm of society.", "The scam is a microcosm of governance failure.", "Dhaka is a microcosm of Bangladesh."]],
+["milieu", "পরিবেশ/প্রেক্ষাপট", [12, 29], ["The political milieu affects investment.", "A digital milieu fosters innovation.", "The social milieu shapes women's choices."]],
+["minuscule", "অতি ক্ষুদ্র", [26, 30], ["The share of non-RMG exports is minuscule.", "Tax from the informal sector is minuscule.", "Minuscule interest on deposits discourages saving."]],
+["misanthropic", "মানববিদ্বেষী", [16], ["Misanthropic AI scenarios are popular in fiction.", "Misanthropic policies ignore human welfare.", "A misanthropic view of migrants is wrong."]],
+["mitigate", "প্রশমিত করা", [6, 18, 22], ["Mangroves mitigate cyclone damage.", "Banks must mitigate cyber risks.", "The government adopted policies to mitigate inflation, including market monitoring."]],
+["mollify", "শান্ত করা", [20, 22], ["The government tried to mollify angry depositors.", "Subsidies mollify the poor.", "Assurances mollified merger fears."]],
+["monolithic", "একশিলা/অবিভাজ্য", [10, 26], ["Bangladesh's monolithic dependence on RMG is risky.", "Monolithic banking software is outdated.", "Monolithic institutions resist change."]],
+["moribund", "মুমূর্ষু", [4, 20, 21], ["Moribund banks need mergers or closure.", "The jute industry was moribund.", "Moribund state enterprises drain budgets."]],
+["morose", "বিষণ্ণ", [4, 21, 22], ["Investors were morose amid the crisis.", "Morose depositors queued at banks.", "A morose market mood followed the news of rising NPLs."]],
+["mortify", "লজ্জিত করা", [24], ["The scam mortified honest bankers.", "Exposure mortified the defaulters.", "The heist mortified the central bank."]],
+["munificent", "অতি উদার", [11, 28], ["Munificent remittance sustains families.", "Munificent donors support relief.", "The government offered munificent incentives for exporters entering new markets."]],
+["myopia", "অদূরদর্শিতা", [19, 22], ["Policy myopia caused the energy crisis.", "Short-term myopia ignores climate risk.", "Myopic lending creates NPLs."]],
+["myriad", "অসংখ্য", [5, 18], ["Bangladesh faces myriad climate challenges.", "5IR offers myriad opportunities.", "Myriad cyber threats confront banks."]],
+["narcissism", "আত্মপ্রেম", [24], ["Leadership narcissism harms governance.", "Corporate narcissism ignores stakeholders.", "Social media fuels narcissism."]],
+["nebulous", "অস্পষ্ট", [5, 16], ["The concept of 5IR is still nebulous.", "Nebulous AI regulations create risk.", "Nebulous policies confuse investors."]],
+["nefarious", "জঘন্য/অসৎ", [6, 28], ["Nefarious hackers target banks.", "Nefarious hundi networks launder money.", "Nefarious practices in lending."]],
+["neologism", "নতুন শব্দ", [5, 16], ["\"Fintech\" was once a neologism.", "AI creates neologisms like \"deepfake\".", "\"Smart Bangladesh\" is a political neologism."]],
+["nepotism", "স্বজনপ্রীতি", [4, 21, 24], ["Nepotism in lending caused NPLs.", "Nepotism in recruitment harms banks.", "Nepotism undermines meritocracy."]],
+["nihilism", "নৈরাশ্যবাদ/শূন্যবাদ", [16], ["Economic nihilism breeds apathy.", "AI nihilism sees no future for humans.", "Nihilism among youth is concerning."]],
+["nominal", "নামমাত্র/নামিক", [22, 30], ["Nominal GDP growth hides inflation.", "Nominal interest rates rose.", "Nominal fees for women's accounts."]],
+["nostalgia", "অতীতকাতরতা", [3, 7], ["Nostalgia for cash slows digital adoption.", "Nostalgia for rural life persists even as villages go digital.", "Nostalgia for the jute era."]],
+["notorious", "কুখ্যাত", [4, 6, 21], ["Notorious defaulters fled abroad.", "The notorious Bangladesh Bank heist.", "Notorious hundi networks continue to divert remittance from banks."]],
+["novel", "নতুন/অভিনব", [5, 16], ["AI offers novel solutions in banking.", "Novel financial products for women.", "Novel approaches to energy security."]],
+["noxious", "বিষাক্ত/ক্ষতিকর", [14, 18], ["Noxious emissions worsen global warming.", "Noxious industrial waste pollutes rivers.", "Noxious lending practices left banks with mountains of bad debt."]],
+["nuance", "সূক্ষ্ম পার্থক্য", [16, 22], ["Monetary policy requires nuance.", "AI misses cultural nuances.", "Nuances of the crawling peg."]],
+["obdurate", "অনমনীয়/একগুঁয়ে", [1, 4, 21], ["Obdurate defaulters refuse to pay.", "Obdurate positions block peace.", "Obdurate bureaucracy resists reform."]],
+["obfuscate", "অস্পষ্ট করা/ঘোলাটে করা", [4, 21, 24], ["Banks obfuscate the true NPL figure.", "Officials obfuscate the facts.", "Complex terms obfuscate fees."]],
+["oblique", "পরোক্ষ/তির্যক", [12, 24], ["An oblique reference to corruption.", "Oblique language in official statements hides the true scale of the crisis.", "The governor made an oblique criticism of political interference in banks."]],
+["oblivion", "বিস্মৃতি", [4, 21, 26], ["Jute faded into oblivion.", "Weak banks may slide into oblivion.", "Oblivion of past mistakes repeats crises."]],
+["obscure", "অস্পষ্ট/অখ্যাত", [6, 24], ["Obscure ownership hides defaulters.", "Obscure apps steal data.", "Obscure laws hinder investment."]],
+["obsequious", "তোষামোদকারী", [24], ["Obsequious boards approve bad loans.", "Obsequious officials fear the powerful.", "Obsequious media praise rulers."]],
+["obstuse", "স্থূলবুদ্ধি (সঠিক বানান: obtuse)", [24], ["Obtuse (obstuse) policies ignore facts.", "An obtuse regulator missed warning signs.", "Obtuse thinking hinders reform."]],
+["officious", "অযাচিত হস্তক্ষেপকারী", [12, 24], ["Officious bureaucrats delay approvals.", "Officious interference harms autonomy.", "Officious staff annoy customers."]],
+["onerous", "কঠিন/ভারী", [2, 30], ["Onerous compliance after LDC graduation.", "Onerous taxes burden the poor.", "Onerous loan conditions push small farmers toward informal moneylenders."]],
+["opaque", "অস্বচ্ছ", [24, 29], ["Opaque governance breeds corruption.", "Opaque offshore accounts hide money.", "Opaque AI algorithms make it hard for customers to challenge loan rejections."]],
+["opulent", "ঐশ্বর্যশালী", [24, 30], ["The opulent lifestyles of defaulters anger ordinary depositors.", "Opulent households evade taxes.", "Opulent Gulf economies host our workers."]],
+["orthodox", "গোঁড়া/প্রচলিত", [10, 22], ["Orthodox monetary tools fail against supply shocks.", "Orthodox banking is being disrupted.", "Orthodox views on energy are giving way to support for renewables."]],
+["ostensible", "আপাতদৃষ্টিতে/প্রকাশ্য", [20, 24], ["The ostensible reason for the merger was efficiency.", "Ostensible profits hid losses.", "Ostensible reforms lacked substance."]],
+["ostentatious", "জাঁকজমকপূর্ণ", [24, 30], ["Ostentatious spending amid an economic crisis sends the wrong signal.", "Ostentatious bank buildings waste funds.", "Ostentatious projects strain budgets."]],
+["pacify", "শান্ত করা", [1, 22], ["Diplomacy can pacify Middle East tensions.", "Subsidies pacify public anger.", "Pacify depositors with guarantees."]],
+["painstaking", "পরিশ্রমসাধ্য", [4, 21, 24], ["Painstaking efforts recovered laundered money.", "Painstaking audits reveal fraud.", "Painstaking negotiation is essential to settle asset valuation in mergers."]],
+["palliate", "উপশম করা", [11, 22], ["Subsidies only palliate inflation.", "Family cards palliate poverty.", "Palliate the effects of the crisis."]],
+["palpable", "স্পষ্ট/অনুভবযোগ্য", [15, 22], ["There is palpable anxiety among depositors of weak banks.", "The energy crisis is palpable.", "There has been a palpable improvement in remittance through formal channels."]],
+["paltry", "নগণ্য/তুচ্ছ", [13, 25, 30], ["Paltry tax revenue limits development.", "Banks offer paltry interest on savings while inflation stays high.", "Paltry share of women in credit."]],
+["panacea", "সর্বরোগহর/সব সমস্যার সমাধান", [7, 20], ["Mergers are not a panacea for weak banks.", "Cashless is not a panacea.", "There is no panacea for inflation."]],
+["paradigm", "আদর্শ/কাঠামো", [5, 14], ["A circular economy is a paradigm shift.", "5IR is a new paradigm.", "The green finance paradigm requires banks to price climate risk."]],
+["paradox", "আপাতবিরোধ", [13, 25, 28], ["The paradox of rising remittance but falling reserves.", "Growth amid poverty is a paradox.", "The paradox of a rich delta with poor farmers."]],
+["parochial", "সংকীর্ণ/স্থানীয়", [1, 12], ["Parochial interests block national reform.", "A parochial approach to trade.", "Parochial politics hurt growth."]],
+["parody", "প্যারোডি/ব্যঙ্গানুকরণ", [16, 24], ["AI-generated parody can mislead.", "The audit was a parody of oversight.", "The election was a parody of democracy."]],
+["parsimonious", "কৃপণ/অতি মিতব্যয়ী", [22, 30], ["A parsimonious budget limits development.", "Banks remain parsimonious in lending to SMEs owned by women.", "Parsimonious use of resources is the heart of a circular economy."]],
+["partisan", "দলীয়/পক্ষপাতদুষ্ট", [12, 24], ["Partisan appointments weakened bank boards.", "Partisan politics block reforms.", "Partisan media mislead the public about the state of the economy."]],
+["paten", "ধাতব থালা (প্রায়ই patent অর্থে লেখা হয়)", [5, 16], ["Patents (paten) protect AI innovations.", "Tech firms race to paten(t) algorithms.", "A paten is a plate used in church services."]],
+["paternal", "পিতৃসুলভ", [11, 13, 25], ["A paternal state cares for citizens.", "Paternal property rights affect women.", "Paternal leave supports families."]],
+["pathology", "রোগতত্ত্ব/অস্বাভাবিকতা", [4, 21, 24], ["NPLs reflect a deeper pathology of governance.", "Economic pathology needs diagnosis.", "AI now aids medical pathology by detecting diseases early."]],
+["patriarch", "পিতৃপ্রধান/কর্তা", [13, 25], ["Patriarchs control family finances.", "Patriarchal norms limit women's credit.", "The patriarch of a business group."]],
+["patrician", "অভিজাত", [30], ["Patrician families dominate business.", "Patrician privileges in taxation let the wealthy pay too little.", "A patrician elite has long dominated bank boards."]],
+["patronize", "পৃষ্ঠপোষকতা করা/কৃপাভাব দেখানো", [13, 24, 25], ["Banks should not patronize women customers.", "Governments patronize cronies.", "Customers patronize trustworthy banks."]],
+["paucity", "স্বল্পতা", [9, 23], ["A paucity of gas hurts industry.", "Paucity of dollars hampers imports.", "Paucity of skilled IT staff."]],
+["peccadillo", "ছোটখাটো দোষ", [24], ["Loan fraud is no peccadillo.", "Small peccadilloes can grow into scams.", "Officials' peccadilloes were ignored until they grew into major scams."]],
+["pedantic", "পাণ্ডিত্যপূর্ণ খুঁতখুঁতে", [24], ["Pedantic regulations deter innovation.", "Avoid pedantic language in essays.", "Pedantic reviews delay approvals."]],
+["pedestrian", "সাধারণ/পথচারী", [17, 24], ["Monorail stations need pedestrian access.", "Pedestrian reforms won't excite investors.", "Pedestrian safety in Dhaka must be ensured around new monorail stations."]],
+["pejorative", "নিন্দাসূচক", [13, 16, 25], ["Pejorative terms for women borrowers.", "AI must avoid pejorative language.", "The word \"defaulter\" is pejorative when applied to disaster-hit farmers."]],
+["penchant", "ঝোঁক/প্রবণতা", [7, 28], ["Youth have a penchant for mobile apps.", "Migrants' penchant for hundi stems from better rates and convenience.", "A penchant for luxury imports drained scarce foreign exchange."]],
+["penitent", "অনুতপ্ত", [4, 21], ["Penitent defaulters may get restructuring.", "A penitent official confessed.", "Penitent firms repay loans."]],
+["pensive", "চিন্তামগ্ন", [22], ["Pensive investors await policy.", "A pensive mood in markets.", "The governor looked pensive."]],
+["preemptory", "কর্তৃত্বপূর্ণ (সঠিক: peremptory)", [4, 21, 24], ["A peremptory (preemptory) order to recover loans.", "Peremptory demands by the IMF.", "Preemptory action by regulators can prevent a full-blown banking crisis."]],
+["perennial", "চিরস্থায়ী/বহুবর্ষজীবী", [4, 9, 21], ["NPLs are a perennial problem.", "Bangladesh suffers from perennial energy shortages in summer.", "Perennial floods hit the north."]],
+["perfidy", "বিশ্বাসঘাতকতা", [1, 24], ["The perfidy of directors betrayed depositors.", "Political perfidy in alliances weakens public trust.", "Perfidy in the Middle East."]],
+["perfunctory", "দায়সারা", [4, 21, 24], ["Perfunctory audits missed fraud.", "Perfunctory credit checks led to NPLs.", "Perfunctory implementation of policy has made many reforms ineffective."]],
+["periphery", "প্রান্ত/পরিধি", [3, 13, 25], ["Women at the periphery of finance.", "The rural periphery lacks banks.", "Nations on the periphery of the global economy suffer most from climate change."]],
+["perjury", "মিথ্যা সাক্ষ্য", [4, 21, 24], ["Perjury in loan cases delays justice.", "Defaulters commit perjury.", "Perjury undermines trials."]],
+["permeate", "ছড়িয়ে পড়া/ব্যাপ্ত হওয়া", [7, 16], ["Digital payments permeate everyday life.", "AI permeates every sector.", "Corruption permeated banks."]],
+["pernicious", "অত্যন্ত ক্ষতিকর", [4, 21, 22], ["NPLs have a pernicious effect on growth.", "Pernicious inflation hurts the poor.", "Pernicious malware can silently steal bank customers' passwords."]],
+["perquisite", "বাড়তি সুবিধা", [24, 30], ["Directors enjoy lavish perquisites.", "Perquisites should be taxed.", "Perquisites of power often include access to easy bank loans."]],
+["pertinent", "প্রাসঙ্গিক", [24], ["The auditors raised pertinent questions on the bank's governance.", "Pertinent data guide policy.", "A pertinent example of reform."]],
+["perturb", "বিচলিত করা", [1, 23], ["The Gulf crisis perturbed markets.", "Falling reserves perturb investors.", "Data breaches perturb customers."]],
+["peruse", "মনোযোগ দিয়ে পড়া", [24], ["Peruse loan documents carefully.", "Directors must peruse audit reports.", "Peruse the policy before commenting."]],
+["pervade", "ছড়িয়ে পড়া", [7, 24], ["Corruption pervades many institutions.", "Digital technology pervades banking.", "Anxiety pervades markets."]],
+["petulant", "খিটখিটে/অল্পতেই বিরক্ত", [24], ["Petulant responses to criticism show weak leadership.", "Petulant leaders avoid accountability.", "The petulant behaviour of defaulters toward bank officials is alarming."]],
+["philanthropy", "জনহিতৈষণা", [11, 13, 25], ["Philanthropy supports poor families.", "Corporate philanthropy in education can build a skilled workforce.", "Philanthropy complements the state."]],
+["philistine", "অসংস্কৃত/বস্তুবাদী", [24], ["Philistine attitudes ignore culture.", "Philistine developers destroy heritage.", "Philistines see only profit."]],
+["pious", "ধার্মিক/পুণ্যবান", [24, 29], ["Pious customers prefer Islamic banking.", "Pious promises without action will not reduce NPLs.", "Pious intentions are not enough."]],
+["pivotal", "গুরুত্বপূর্ণ/কেন্দ্রীয়", [13, 25, 28], ["Remittance plays a pivotal role in reserves.", "Women play a pivotal role in development.", "Energy is pivotal to growth."]],
+["placate", "শান্ত করা/তুষ্ট করা", [12, 22], ["Price cuts to placate consumers.", "Placating defaulters is harmful.", "Placate investors with reforms."]],
+["plaintive", "করুণ/বিষাদপূর্ণ", [4, 18, 21], ["The plaintive cries of flood victims.", "The plaintive appeals of depositors finally drew the regulator's attention.", "The plaintive voices of migrant workers abroad are often unheard."]],
+["platitude", "গৎবাঁধা মন্তব্য", [12, 24], ["Platitudes won't fix banks.", "The budget was full of platitudes.", "Avoid platitudes in essays."]],
+["plebeian", "সাধারণ মানুষ/নিম্নবর্গীয়", [11, 13, 25], ["Plebeian households suffer most from inflation.", "Policies must serve plebeian interests.", "Plebeian tastes drive mass markets."]],
+["plethora", "প্রাচুর্য/অতিরিক্ত", [7, 10], ["A plethora of digital wallets.", "Investors complain about a plethora of overlapping regulations.", "A plethora of challenges after graduation."]],
+["poignant", "মর্মস্পর্শী", [18, 28], ["Poignant stories of migrant workers.", "Poignant images of climate refugees.", "Poignant appeals for aid followed the coastal cyclone."]],
+["polarize", "মেরুকরণ করা", [1, 12], ["Politics polarize the nation.", "The Gulf crisis polarized global opinion.", "Social media polarizes society."]],
+["polemic", "বিতর্ক/বাদানুবাদ", [12, 31], ["Nuclear power sparks polemic.", "A polemic on bank mergers.", "Political polemic over the budget."]],
+["ponderous", "ভারী/ধীরগতির", [24, 30], ["A ponderous bureaucracy delays reform.", "Ponderous tax procedures discourage small businesses from registering.", "Ponderous decision-making delays urgent banking reforms."]],
+["portent", "অশুভ লক্ষণ", [1, 4, 21], ["Rising NPLs are a portent of crisis.", "War is a portent of oil shocks.", "The rise of fintech is a portent of change in banking."]],
+["postulate", "স্বীকার্য সত্য হিসেবে ধরা", [16, 22], ["Economists postulate a link between money supply and inflation.", "We postulate that AI will create jobs.", "A key postulate of policy."]],
+["pragmatic", "বাস্তবমুখী", [1, 22], ["A pragmatic approach to the exchange rate.", "Pragmatic foreign policy toward the Gulf.", "Pragmatic reforms, not slogans, can restore confidence in banks."]],
+["precedent", "পূর্বদৃষ্টান্ত", [4, 20, 21], ["Writing off loans sets a bad precedent.", "The merger set a precedent.", "Bangladesh faced unprecedented inflation in 2023-24."]],
+["precept", "নীতি/অনুশাসন", [24], ["Banking precepts emphasize prudence.", "Moral precepts guide ethics.", "Transparency and accountability are precepts of good governance."]],
+["precipitate", "ত্বরান্বিত করা/তাড়াহুড়ো", [1, 15], ["The Gulf war could precipitate an oil crisis.", "Bank runs precipitate collapse.", "A precipitate decision to merge banks can backfire."]],
+["precipitous", "খাড়া/হঠাৎ", [4, 21, 23], ["A precipitous fall in reserves.", "Precipitous currency depreciation fuelled imported inflation.", "There was a precipitous rise in NPLs after rescheduling ended."]],
+["preclude", "বাধা দেওয়া/সম্ভাবনা নস্যাৎ করা", [2, 30], ["LDC graduation will preclude some trade benefits.", "Low revenue precludes investment.", "Precautions preclude cyber fraud."]],
+["precursor", "পূর্বসূরি/অগ্রদূত", [5, 10], ["4IR is the precursor of 5IR.", "ATMs were precursors of digital banking.", "Rising NPLs are a precursor of crisis."]],
+["predilection", "পক্ষপাত/বিশেষ পছন্দ", [7, 28], ["Migrants' predilection for hundi reduces official remittance.", "A predilection for imported goods.", "Youth predilection for digital payments."]],
+["preeminent", "সর্বশ্রেষ্ঠ/অগ্রগণ্য", [26, 28], ["RMG remains the preeminent export sector of Bangladesh.", "Remittance is the preeminent source of foreign currency after exports.", "Bangladesh Bank is the preeminent regulator of the financial sector."]],
+["preempt", "আগেভাগে ব্যবস্থা নেওয়া", [6, 22], ["Banks must preempt cyberattacks through constant system monitoring.", "The central bank raised rates to preempt further inflation.", "Early warning systems preempt the worst effects of cyclones."]],
+["premise", "ভিত্তি/প্রতিপাদ্য", [20, 22], ["The basic premise of monetary policy is price stability.", "The merger was built on the flawed premise that size ensures strength.", "Bank premises need strong physical and digital security."]],
+["prepossess", "পূর্বেই প্রভাবিত করা/পক্ষপাতদুষ্ট করা", [24], ["First impressions often prepossess investors for or against a market.", "Prepossessed views about mergers block rational discussion.", "A prepossessing reform proposal quickly won public support."]],
+["prerogative", "বিশেষাধিকার", [22, 24], ["Setting the policy rate is the prerogative of the central bank.", "Approving large loans is the board's prerogative, not the chairman's alone.", "Foreign policy is the sovereign prerogative of every state."]],
+["prevail", "প্রাধান্য পাওয়া/বিরাজ করা", [1, 22], ["High inflation continues to prevail in Bangladesh.", "Peace must prevail in the Middle East for global stability.", "Good governance must prevail over political influence in banks."]],
+["pristine", "আদি অকৃত্রিম/নির্মল", [18, 27], ["We must protect the pristine ecosystem of the Sundarbans.", "Pristine marine habitats are an asset for the blue economy.", "No bank in Bangladesh has a pristine balance sheet today."]],
+["prodigal", "অপব্যয়ী", [24, 30], ["Prodigal spending on unplanned projects drained public funds.", "Prodigal state enterprises waste money every year.", "Prodigal lending to cronies ruined several banks."]],
+["prodigious", "বিস্ময়কর/বিপুল", [9, 27], ["Bangladesh has prodigious solar potential in its char lands.", "The Bay of Bengal holds prodigious marine resources.", "MFS has shown prodigious growth over the past decade."]],
+["prodigy", "বিস্ময়কর প্রতিভা", [5, 10], ["Young tech prodigies are driving Bangladesh's fintech start-ups.", "AI prodigies from Bangladesh work in global firms.", "Banks should hire coding prodigies to strengthen cybersecurity."]],
+["profane", "অপবিত্র/ধর্মবিরোধী", [16, 24], ["Profane AI-generated content can offend religious sentiments.", "The profane misuse of public funds betrays citizens.", "Platforms must filter profane language on social media."]],
+["profess", "দাবি করা/স্বীকার করা", [12, 19], ["The new government professes a strong commitment to reform.", "Many banks profess green values but fund polluting industries.", "Directors who profess ethics must practise it too."]],
+["proficient", "দক্ষ", [5, 10], ["Bank staff must become proficient in digital tools.", "5IR demands a workforce proficient in both technology and creativity.", "Migrants proficient in languages earn higher wages abroad."]],
+["profligate", "অমিতব্যয়ী", [22, 30], ["Profligate government spending fuels inflation.", "Profligate lending to influential groups created huge NPLs.", "Profligate use of energy worsens the power crisis."]],
+["profound", "গভীর", [1, 5], ["The Gulf crisis had a profound impact on Bangladesh's economy.", "5IR will bring profound changes to work and life.", "Global warming has profound effects on coastal livelihoods."]],
+["profuse", "প্রচুর/অঢেল", [18, 28], ["Remittance becomes profuse before the two Eids.", "Profuse rainfall caused flash floods in Sylhet.", "The bank offered profuse apologies after the data breach."]],
+["proletariat", "শ্রমিক শ্রেণি", [26, 28], ["The proletariat bears the brunt of inflation.", "RMG workers form the backbone of the industrial proletariat.", "The migrant proletariat sends billions home every year."]],
+["proliferate", "দ্রুত বিস্তার লাভ করা", [6, 7], ["Digital wallets have proliferated across Bangladesh.", "Cyber threats proliferate as banking goes online.", "NPLs proliferated after repeated loan rescheduling."]],
+["prolific", "প্রচুর উৎপাদনশীল", [3, 27], ["The Bay of Bengal is prolific in fish and seafood.", "Bangladeshi farmers are prolific rice producers.", "Bangladesh is a prolific exporter of garments."]],
+["promulgate", "জারি করা/প্রচার করা", [12, 24], ["The government promulgated an ordinance to resolve weak banks.", "Regulators should promulgate clear rules on AI in banking.", "Bangladesh Bank promulgated green banking guidelines."]],
+["propensity", "প্রবণতা", [22, 28], ["The propensity to save falls when inflation rises.", "Migrants' propensity to use hundi rises when the exchange gap widens.", "Weak governance increases borrowers' propensity to default."]],
+["propitious", "অনুকূল/শুভ", [2, 29], ["The time is propitious for introducing offshore banking reforms.", "Post-graduation trade deals can create propitious conditions for exports.", "Falling global oil prices are propitious for inflation control."]],
+["proponent", "প্রবক্তা/সমর্থক", [7, 31], ["Proponents of a cashless economy cite transparency and efficiency.", "Proponents of nuclear power highlight clean baseload electricity.", "Proponents of bank mergers argue they create stronger institutions."]],
+["proprietary", "মালিকানাধীন", [6, 10], ["Banks use proprietary software to secure transactions.", "Proprietary customer data is a valuable asset for banks.", "Fintech firms protect proprietary algorithms."]],
+["propriety", "শালীনতা/যথার্থতা", [24], ["Directors must observe propriety in all banking decisions.", "The audit raised questions about the propriety of loan approvals.", "Financial propriety builds depositors' trust."]],
+["prosaic", "গতানুগতিক/নিরস", [24], ["Prosaic reforms will not excite foreign investors.", "The budget was prosaic, offering nothing new.", "AI can handle prosaic tasks, freeing staff for creative work."]],
+["proscribe", "নিষিদ্ধ করা", [24, 28], ["The law proscribes money transfer through hundi.", "Regulators should proscribe unethical uses of AI.", "Banking rules proscribe excessive lending to insiders."]],
+["proselytize", "ধর্মান্তরিত করা/মতপ্রচার করা", [7, 19], ["Fintech firms proselytize the benefits of cashless payments.", "Activists proselytize green living among the youth.", "Banks should proselytize financial literacy in villages."]],
+["protagonist", "প্রধান চরিত্র/প্রবক্তা", [13, 25], ["Women are the protagonists of rural economic change.", "Banks must be protagonists of financial inclusion.", "The governor emerged as the protagonist of banking reform."]],
+["protract", "দীর্ঘায়িত করা", [1, 4, 21], ["Defaulters protract cases through endless appeals.", "The protracted conflict in the Middle East keeps oil prices high.", "Protracted negotiations delayed the merger."]],
+["provident", "দূরদর্শী/সঞ্চয়ী", [22, 30], ["A provident fiscal policy saves money for crises.", "Workers rely on the provident fund for old age.", "Provident use of reserves prevented a default."]],
+["provincial", "প্রাদেশিক/সংকীর্ণ", [12], ["Provincial thinking hampers national development.", "Small provincial banks lack the scale to compete.", "A provincial mindset resists global best practices."]],
+["provisional", "অস্থায়ী", [4, 20, 21], ["The merger received provisional approval from the central bank.", "Provisional data show NPLs rising again.", "The interim government was provisional by nature."]],
+["proximity", "নৈকট্য", [1, 17], ["Proximity to monorail stations raises land values.", "Bangladesh's proximity to India and China offers trade advantages.", "Proximity to the Gulf makes Bangladesh vulnerable to its crises."]],
+["prudent", "বিবেচক/বিচক্ষণ", [22, 23], ["A prudent monetary policy is needed to curb inflation.", "Prudent reserve management protects the taka.", "Prudent lending is the best protection against NPLs."]],
+["purported", "কথিত/তথাকথিত", [4, 21, 24], ["The purported loan was given to a non-existent company.", "The purported reforms lacked real substance.", "The bank denied the purported cyberattack."]],
+["putative", "অনুমিত/তথাকথিত", [24], ["The putative owner of the bank was only a front man.", "The putative benefits of mergers are not guaranteed.", "The putative cause of inflation is supply disruption."]],
+["qualify", "যোগ্যতা অর্জন করা", [2, 24], ["Bangladesh qualified for LDC graduation on all three criteria.", "Firms must meet ESG standards to qualify for green finance.", "Always qualify broad claims with evidence."]],
+["qualitative", "গুণগত", [2, 24], ["Banks need qualitative improvements, not just growth in size.", "Qualitative data reveal women's empowerment better than numbers.", "LDC graduation should bring qualitative change in governance."]],
+["querulous", "খুঁতখুঁতে/অভিযোগপ্রবণ", [24], ["Querulous customers complain about rising bank fees.", "Querulous voices in parliament criticized the budget.", "Querulous investors demand quick returns."]],
+["quixotic", "অবাস্তব/আদর্শবাদী", [7, 31], ["A fully cashless economy may be quixotic in the short run.", "Quixotic mega-projects strain the budget.", "The dream of zero inflation is quixotic."]],
+["ramification", "পরিণাম/প্রভাব", [1, 2], ["The Gulf crisis has wide ramifications for Bangladesh.", "The ramifications of LDC graduation include loss of trade preferences.", "NPLs have serious ramifications for growth."]],
+["rancor", "বিদ্বেষ", [1, 12], ["Deep rancor between Iran and Israel fuels conflict.", "Political rancor delays economic reform.", "Rancor among shareholders paralyzed the bank."]],
+["rapacious", "লোভী/লুণ্ঠনকারী", [4, 21, 24], ["Rapacious defaulters looted state-owned banks.", "The rapacious exploitation of rivers harms ecology.", "Rapacious moneylenders exploit poor farmers."]],
+["rebuke", "তিরস্কার করা", [4, 21, 24], ["The governor rebuked banks for hiding bad loans.", "The IMF issued a sharp rebuke over weak revenue.", "Public rebuke has failed to shame wilful defaulters."]],
+["rebut", "খণ্ডন করা", [22, 24], ["The bank rebutted allegations of fraud with evidence.", "The central bank rebutted rumours of a reserve crisis.", "Policymakers must rebut critics with data."]],
+["recalcitrant", "অবাধ্য/একগুঁয়ে", [4, 21], ["Recalcitrant defaulters must face strict legal action.", "Recalcitrant banks ignore central bank directives.", "Inflation has proved recalcitrant despite rate hikes."]],
+["recant", "মত প্রত্যাহার করা", [12, 24], ["The official recanted his earlier statement on reserves.", "The minister recanted claims of zero load-shedding.", "The bank recanted its denial of the data breach."]],
+["reciprocal", "পারস্পরিক", [1, 26], ["After graduation, Bangladesh needs reciprocal trade agreements.", "Reciprocal tariffs threaten export competitiveness.", "Reciprocal cooperation can stabilize the region."]],
+["reclusive", "নির্জনবাসী", [24], ["Reclusive owners control several banks from behind the scenes.", "A reclusive regime hides economic data.", "Reclusive investors rarely speak publicly."]],
+["recondite", "দুর্বোধ্য/গভীর", [16, 29], ["The recondite rules of offshore banking need simplification.", "Recondite AI models are hard to explain to customers.", "Recondite financial products confuse ordinary savers."]],
+["recrimination", "পাল্টা অভিযোগ", [12, 24], ["Political recrimination followed the economic crisis.", "Recrimination among board members delayed decisions.", "Instead of recrimination, leaders should seek solutions."]],
+["redolent", "সুগন্ধযুক্ত/স্মরণ করিয়ে দেওয়া", [23], ["The reserve crisis was redolent of Sri Lanka's collapse.", "The new scam is redolent of past banking frauds.", "The oil shock is redolent of the 1970s crisis."]],
+["redundant", "অপ্রয়োজনীয়/অতিরিক্ত", [5, 20], ["Mergers make some bank branches redundant.", "AI may make routine clerical jobs redundant.", "Redundant backup systems strengthen cybersecurity."]],
+["refute", "খণ্ডন করা", [22, 24], ["Data refute claims of a quick economic recovery.", "The bank refuted rumours about its solvency.", "Fact-checkers refute misinformation about banks."]],
+["reiterate", "পুনরাবৃত্তি করা", [12, 22], ["The governor reiterated his commitment to price stability.", "Experts reiterate the need for banking reform.", "Bangladesh reiterated its neutral stance in the Gulf conflict."]],
+["relegate", "নিম্নস্থানে পাঠানো", [13, 25, 26], ["Women were long relegated to informal and unpaid work.", "Non-RMG exports have been relegated to the margins.", "Digital payments may relegate cash to history."]],
+["relentless", "অবিরাম/নির্দয়", [6, 22], ["Relentless inflation erodes household income.", "Banks face relentless cyberattacks every day.", "Relentless pursuit of defaulters is needed."]],
+["relinquish", "ছেড়ে দেওয়া", [20, 24], ["Owners of failed banks must relinquish control.", "Bangladesh must relinquish dependence on fossil fuels.", "Leaders rarely relinquish power willingly."]],
+["remonstrate", "প্রতিবাদ করা", [12, 22], ["Citizens remonstrated against fuel price hikes.", "Workers remonstrated over unpaid wages.", "Depositors remonstrated outside the troubled bank."]],
+["renaissance", "নবজাগরণ", [5, 27], ["Banking is undergoing a digital renaissance.", "The blue economy could spark a maritime renaissance.", "A jute renaissance can diversify exports."]],
+["renounce", "ত্যাগ করা/অস্বীকার করা", [19, 31], ["Bangladesh should renounce new coal projects for clean energy.", "Nations must renounce nuclear weapons while using peaceful nuclear power.", "Leaders must renounce corruption in deeds, not just words."]],
+["reparation", "ক্ষতিপূরণ", [1, 18], ["Bangladesh demands climate reparations from polluting nations.", "War reparations are debated after Middle East conflicts.", "Depositors seek reparation for losses from bank fraud."]],
+["repercussion", "পরিণতি/প্রতিক্রিয়া", [1, 8], ["The Gulf crisis had repercussions on fertilizer prices for agriculture.", "NPLs have repercussions on credit supply.", "LDC graduation will have repercussions on pharma exports."]],
+["replenish", "পুনরায় পূরণ করা", [23, 28], ["Rising remittance helps replenish foreign reserves.", "Rainwater harvesting can replenish groundwater.", "Banks must replenish capital eroded by NPLs."]],
+["replete", "পরিপূর্ণ", [4, 21, 27], ["The Bay of Bengal is replete with marine resources.", "Some banks are replete with toxic assets.", "Bangladesh's history is replete with banking scams."]],
+["reprehensible", "নিন্দনীয়", [4, 21, 24], ["Loan fraud by directors is reprehensible.", "The exploitation of migrant workers is reprehensible.", "Hiding data from depositors is reprehensible conduct."]],
+["reprisal", "প্রতিশোধ", [1], ["Iran launched a reprisal against Israeli strikes.", "Fear of reprisal silences bank whistleblowers.", "Trade reprisals hurt developing economies."]],
+["reproach", "তিরস্কার/নিন্দা", [24], ["The board's governance must be beyond reproach.", "The regulator faced reproach for its negligence.", "The defaulter showed no reproach for his actions."]],
+["reprove", "ভর্ৎসনা করা", [4, 21, 24], ["The regulator reproved banks that broke lending rules.", "The court reproved negligent officials.", "Auditors reproved the bank for hiding defaults."]],
+["repudiate", "প্রত্যাখ্যান করা", [4, 21, 24], ["The new board repudiated fraudulent loans.", "A state that repudiates debt loses credibility.", "The bank repudiated allegations of money laundering."]],
+["requisite", "প্রয়োজনীয়", [2, 10], ["Exporters lack the requisite skills to compete after graduation.", "Banks need the requisite IT infrastructure for digital services.", "Weak banks lack the requisite capital."]],
+["resolute", "দৃঢ়প্রতিজ্ঞ", [4, 12, 21], ["The government must take resolute action against defaulters.", "A resolute central bank can tame inflation.", "Bangladesh remained resolute in its neutral foreign policy."]],
+["respite", "অবকাশ/স্বস্তি", [9, 22], ["Falling oil prices brought some respite from inflation.", "Winter offers respite from load-shedding.", "Flood-hit borrowers need respite on repayments."]],
+["reticent", "মিতবাক/সংকোচী", [13, 24, 25], ["Rural women are often reticent about taking loans.", "Officials remained reticent about the reserve figures.", "Banks are reticent to disclose true NPL data."]],
+["revere", "শ্রদ্ধা করা", [24], ["Bangladeshis revere the language martyrs.", "Citizens should revere strong institutions.", "Economists revere sound monetary discipline."]],
+["rhetoric", "বাগাড়ম্বর/অলংকারশাস্ত্র", [1, 12], ["Political rhetoric cannot replace real reform.", "Belligerent rhetoric in the Gulf unsettles oil markets.", "The rhetoric of reform must be matched by action."]],
+["rigorous", "কঠোর/নিখুঁত", [6, 24], ["Rigorous audits are needed to detect loan fraud.", "Banks must adopt rigorous cybersecurity standards.", "Rigorous credit appraisal prevents NPLs."]],
+["robust", "শক্তিশালী", [6, 23, 24], ["Banks need a robust cybersecurity framework.", "Robust governance builds depositor confidence.", "Robust reserves protect the taka from shocks."]],
+["rudimentary", "প্রাথমিক/মৌলিক", [3, 5], ["AI adoption in Bangladesh is still rudimentary.", "Rural infrastructure remains rudimentary in char areas.", "Many farmers have only rudimentary financial literacy."]],
+["ruminate", "গভীরভাবে চিন্তা করা", [24], ["Policymakers must ruminate on the root causes of NPLs.", "Investors ruminate before entering volatile markets.", "Ruminate carefully before deciding on mergers."]],
+["rustic", "গ্রাম্য", [3], ["Rustic life is being transformed by digital technology.", "Rustic markets now accept mobile payments.", "The rustic economy depends heavily on agriculture."]],
+["saccharine", "অতিমধুর/কৃত্রিম মিষ্টতা", [24], ["Saccharine promises of politicians rarely materialize.", "Saccharine advertising hides the bank's real fees.", "Saccharine optimism ignores economic risks."]],
+["sacrilege", "পবিত্র বস্তুর অবমাননা", [18, 24], ["Polluting rivers is a sacrilege against nature.", "Looting depositors' money is a sacrilege of public trust.", "Destroying the Sundarbans would be ecological sacrilege."]],
+["sacrosanct", "পবিত্র/অলঙ্ঘনীয়", [22, 24], ["Central bank independence should be sacrosanct.", "Depositors' money is sacrosanct.", "The principles of good governance must remain sacrosanct."]],
+["sagacious", "বিজ্ঞ/বিচক্ষণ", [1, 22], ["Sagacious leadership is needed in times of crisis.", "A sagacious monetary policy balances growth and inflation.", "Sagacious diplomacy kept Bangladesh out of the Gulf conflict."]],
+["salient", "প্রধান/লক্ষণীয়", [2, 24], ["The essay should discuss the salient features of the budget.", "The salient challenges of LDC graduation include losing trade preferences.", "Transparency is a salient point of bank reform."]],
+["salutary", "উপকারী/হিতকর", [22, 24], ["The reforms had a salutary effect on bank governance.", "The crisis offered a salutary lesson on reserve management.", "Salutary discipline in lending reduces NPLs."]],
+["sanctimonious", "ধার্মিকতার ভানকারী", [24], ["Sanctimonious bankers preach ethics while approving fraud.", "Sanctimonious lectures will not fix the economy.", "Voters are tired of sanctimonious politicians."]],
+["sanguine", "আশাবাদী", [2, 22], ["Economists are not sanguine about inflation falling soon.", "The government is sanguine about LDC graduation.", "Investors remain sanguine despite the Gulf crisis."]],
+["sardonic", "বিদ্রূপাত্মক", [24], ["Economists made sardonic comments about repeated rescheduling.", "The governor gave a sardonic smile at the question.", "Sardonic criticism of the budget went viral."]],
+["scintillate", "ঝলমল করা/দীপ্তিমান হওয়া", [24], ["Bangladesh's economic growth once scintillated across Asia.", "MFS has shown scintillating performance.", "The panel produced a scintillating debate on reform."]],
+["scrupulous", "বিবেকবান/নিখুঁত", [6, 24], ["Scrupulous bankers protect depositors' interests.", "Banks must be scrupulous in protecting customer data.", "Scrupulous audits uncover hidden fraud."]],
+["scrutinize", "খুঁটিয়ে দেখা", [4, 21, 24], ["Banks must scrutinize loan applications carefully.", "Regulators scrutinize mergers for risks.", "Parliament should scrutinize government spending."]],
+["secular", "ধর্মনিরপেক্ষ/দীর্ঘমেয়াদি", [12, 22], ["Jute exports have faced secular decline.", "The economy faces the risk of secular stagnation.", "Bangladesh's constitution affirms a secular state."]],
+["sedition", "রাষ্ট্রদ্রোহ", [12], ["Sedition laws should not be used to silence critics.", "The journalist was falsely accused of sedition.", "Sedition charges against activists hurt democracy."]],
+["sensory", "ইন্দ্রিয়গত", [5, 16], ["Sensory robots will define 5IR factories.", "AI with sensory capabilities can detect crop disease.", "Sensory data improve smart farming."]],
+["sentient", "অনুভূতিশীল/চেতনাসম্পন্ন", [5, 16], ["Whether AI can become sentient is a hot debate.", "Sentient machines would raise serious ethical questions.", "All sentient beings deserve humane treatment."]],
+["sequester", "পৃথক করা/আটকে রাখা", [18, 19], ["Mangroves sequester large amounts of carbon.", "Authorities should sequester laundered assets.", "Sensitive data must be sequestered from public networks."]],
+["serendipity", "আকস্মিক সৌভাগ্য", [5, 16], ["Many AI breakthroughs came through serendipity.", "The gas discovery was a stroke of serendipity.", "Innovation often thrives on serendipity."]],
+["servile", "দাসসুলভ", [24], ["Servile boards simply obey bank owners.", "A servile bureaucracy cannot implement reform.", "Servile media fail to hold power accountable."]],
+["singular", "অদ্বিতীয়/অসাধারণ", [24], ["Microfinance is a singular achievement of Bangladesh.", "The central bank has a singular focus on price stability.", "The Padma Bridge is a singular example of self-reliance."]],
+["slander", "মৌখিক মানহানি", [6, 16], ["Deepfakes enable slander against public figures.", "Slander against a sound bank can trigger a run.", "Slander laws must protect citizens fairly."]],
+["sloth", "আলস্য", [24, 30], ["Bureaucratic sloth delays development projects.", "Sloth in tax administration keeps revenue low.", "Sloth among staff harms bank productivity."]],
+["soberity", "সংযম/মিতাচার (সঠিক বানান: sobriety)", [22, 24], ["Fiscal soberity (sobriety) is needed to control inflation.", "Sobriety in policymaking prevents rash decisions.", "Bankers must show sobriety of judgment."]],
+["solicitous", "উদ্বিগ্ন/যত্নশীল", [11, 13, 25], ["Banks should be solicitous of women customers' needs.", "The state must be solicitous of poor households.", "Embassies must be solicitous of migrants' welfare."]],
+["solvent", "ঋণ পরিশোধে সক্ষম", [4, 20, 21], ["Weak banks should be merged with solvent ones.", "Only solvent banks can lend to the economy.", "NPLs threaten to make banks less solvent."]],
+["soporific", "ঘুমপাড়ানি/নিস্তেজকারী", [24], ["The budget speech had a soporific effect.", "Soporific regulators failed to act.", "Markets remained soporific before the election."]],
+["sordid", "নোংরা/জঘন্য", [4, 21, 24], ["The sordid tale of bank looting shocked the nation.", "Sordid politics captured state institutions.", "Migrants often live in sordid conditions abroad."]],
+["spawn", "জন্ম দেওয়া", [5, 7], ["Fintech has spawned thousands of new jobs.", "AI spawns innovations in every sector.", "Weak governance spawned the NPL crisis."]],
+["specious", "আপাত সত্য কিন্তু মিথ্যা", [22, 24], ["Specious arguments were used to justify rescheduling.", "Specious claims of recovery misled the public.", "Specious data hide the real inflation rate."]],
+["sporadic", "বিক্ষিপ্ত/বিরল", [4, 6, 21], ["Sporadic cyberattacks have hit local banks.", "Loan recovery has been sporadic.", "Sporadic violence disrupts business."]],
+["spurious", "জাল/মিথ্যা", [4, 6, 21], ["Spurious documents were used to obtain loans.", "Spurious apps steal users' banking data.", "Spurious statistics mislead policymakers."]],
+["squalor", "নোংরা অবস্থা", [11, 18], ["Millions live in squalor in urban slums.", "Climate migrants often end up in squalor.", "Family cards can help lift households out of squalor."]],
+["squander", "অপচয় করা", [23, 30], ["Corrupt officials squander public funds.", "Bangladesh squandered reserves defending the taka.", "Do not squander the demographic dividend."]],
+["stagnation", "স্থবিরতা", [22, 26], ["Private investment faces stagnation due to high rates.", "Export stagnation calls for diversification.", "Bangladesh risks stagflation: stagnation plus inflation."]],
+["static", "স্থির/অপরিবর্তনশীল", [23, 26], ["A static export basket limits growth.", "A static exchange rate drained reserves.", "Growth cannot remain static after graduation."]],
+["staunch", "দৃঢ়/অনুগত", [1, 19], ["The US is a staunch ally of Israel.", "Bangladesh is a staunch supporter of climate justice.", "Strict laws can staunch the flow of money laundering."]],
+["steadfast", "অবিচল", [1, 22], ["Bangladesh remains steadfast in its neutrality.", "The central bank stayed steadfast in fighting inflation.", "Steadfast reform is needed in banking."]],
+["stigmatize", "কলঙ্কিত করা", [4, 13, 21, 25], ["Society should not stigmatize women borrowers.", "Laws should stigmatize wilful defaulters.", "Campaigns stigmatize hundi as illegal."]],
+["stipulate", "শর্ত আরোপ করা", [23, 24], ["The IMF stipulated exchange rate reforms.", "Regulations stipulate minimum capital adequacy.", "Loan contracts stipulate repayment terms."]],
+["stoic", "সহিষ্ণু/নির্বিকার", [18, 28], ["Stoic farmers rebuild after every flood.", "Stoic migrant workers endure hardship abroad.", "Households show stoic endurance amid inflation."]],
+["stratum", "স্তর", [11, 30], ["Family cards target the lowest stratum of society.", "The upper stratum must pay more tax.", "Every social stratum feels the pinch of inflation."]],
+["stricture", "কঠোর সমালোচনা/বিধিনিষেধ", [23, 24], ["The IMF imposed strictures on fiscal policy.", "Regulatory strictures limit risky lending.", "The court passed strictures against negligent officials."]],
+["strife", "কলহ/সংঘাত", [1, 12], ["Strife in the Middle East disrupts oil supply.", "Political strife delays reform.", "Board strife paralyzed the bank."]],
+["stringent", "কঠোর", [22, 24], ["A stringent monetary policy is curbing inflation.", "Stringent regulation can prevent bank failures.", "EU markets impose stringent compliance rules."]],
+["stymie", "বাধা দেওয়া", [4, 9, 21], ["Energy shortages stymie industrial growth.", "NPLs stymie banks' lending capacity.", "Bureaucracy stymies foreign investment."]],
+["subjugate", "পরাধীন করা/দমন করা", [1, 13, 25], ["Imperial powers once subjugated the region.", "Patriarchy subjugates women economically.", "Authoritarian regimes subjugate dissent."]],
+["sublime", "মহিমান্বিত", [18, 19], ["The Sundarbans offer sublime natural beauty.", "Bangladesh's sublime landscapes support eco-tourism.", "The Padma Bridge was a sublime achievement."]],
+["subordinate", "অধীনস্থ", [22, 24], ["Subordinate debt strengthens bank capital.", "Subordinate staff must feel safe to report fraud.", "Monetary policy should not be subordinate to fiscal needs."]],
+["substantive", "সারগর্ভ/বাস্তব", [12, 24], ["The new government must deliver substantive reforms.", "There has been little substantive progress on NPLs.", "Substantive dialogue is needed with development partners."]],
+["subtle", "সূক্ষ্ম", [6, 16], ["AI can carry subtle biases against women.", "Subtle cyber threats often go unnoticed.", "Subtle shifts in policy can move markets."]],
+["subversive", "নাশকতামূলক", [6, 12], ["Subversive cyber activities target financial systems.", "Subversive propaganda spreads through social media.", "Subversive groups exploit economic discontent."]],
+["succinct", "সংক্ষিপ্ত ও স্পষ্ট", [24], ["Exam answers should be succinct yet complete.", "The monetary policy statement was succinct.", "The report gives a succinct summary of reforms."]],
+["succumb", "নতি স্বীকার করা", [4, 20, 21], ["Weak banks may succumb to rising NPLs.", "Regulators must not succumb to political pressure.", "Many SMEs succumbed to high inflation."]],
+["supercilious", "উদ্ধত/দাম্ভিক", [24], ["Supercilious bankers ignore small customers.", "A supercilious attitude alienates depositors.", "Supercilious elites dismiss public concerns."]],
+["superficial", "ভাসাভাসা/অগভীর", [20, 24], ["Superficial reforms cannot solve deep problems.", "Superficial audits miss hidden fraud.", "A merger based on superficial analysis will fail."]],
+["superfluous", "অপ্রয়োজনীয়/বাহুল্য", [24, 30], ["Cut superfluous government spending.", "Superfluous regulations burden businesses.", "Avoid superfluous details in essays."]],
+["surfeit", "আধিক্য/অতিরিক্ত", [9, 22], ["A surfeit of liquidity fuels inflation.", "Bangladesh has a surfeit of power capacity but lacks fuel.", "A surfeit of regulations confuses investors."]],
+["surreptitious", "গোপন/লুকানো", [6, 28], ["Surreptitious hundi transfers bypass banks.", "Hackers carried out surreptitious data theft.", "Surreptitious capital flight drained reserves."]],
+["surrogate", "বিকল্প/প্রতিনিধি", [24], ["Surrogate owners hide the real controllers of banks.", "GDP is a surrogate measure of welfare.", "Family cards act as a surrogate safety net."]],
+["sycophant", "তোষামোদকারী", [12, 24], ["Sycophants surround powerful leaders.", "Sycophant directors never question the chairman.", "Sycophancy in the bureaucracy blocks honest advice."]],
+["synthesis", "সংশ্লেষণ/সমন্বয়", [5, 16], ["5IR is a synthesis of human creativity and machine power.", "Good policy is a synthesis of growth and equity.", "The report offers a synthesis of reform ideas."]],
+["tacit", "অনুক্ত/মৌন", [4, 21, 24], ["The board gave tacit approval to the fraud.", "Defaulters enjoyed the tacit support of regulators.", "Experienced bankers hold valuable tacit knowledge."]],
+["taciturn", "স্বল্পভাষী", [24], ["The taciturn governor rarely comments on exchange rate moves.", "Taciturn officials gave no explanation for the reserve loss.", "A taciturn board member finally exposed the fraud."]],
+["tangential", "প্রাসঙ্গিকতাহীন/পার্শ্বিক", [24], ["Do not add tangential points to a focused essay.", "Tangential issues distracted the merger debate.", "The Gulf war has more than a tangential effect on our economy."]],
+["tangible", "বাস্তব/স্পর্শযোগ্য", [3, 13, 19, 25], ["Farmer cards have brought tangible benefits to smallholders.", "Women's inclusion shows tangible results in rural income.", "Green finance must deliver tangible emission cuts."]],
+["tantamount", "সমতুল্য", [4, 21], ["Repeated rescheduling is tantamount to rewarding defaulters.", "Hiding NPLs is tantamount to deceiving depositors.", "Ignoring climate risk is tantamount to inviting disaster."]],
+["tautological", "পুনরুক্তিপূর্ণ", [24], ["\"Free gift\" is a tautological expression to avoid.", "Tautological arguments add no value to policy debates.", "The report's tautological claims explained nothing."]],
+["temerity", "দুঃসাহস/ধৃষ্টতা", [4, 21], ["Defaulters had the temerity to demand fresh loans.", "Hackers showed temerity in attacking the central bank.", "The temerity of loan looters shocked the nation."]],
+["temperate", "সংযত/নাতিশীতোষ্ণ", [18, 22], ["A temperate monetary stance balances growth and inflation.", "Temperate climates are also feeling global warming.", "Temperate spending helps households survive inflation."]],
+["tenable", "যুক্তিসংগত/টিকিয়ে রাখা যায় এমন", [22, 23], ["A fixed exchange rate was no longer tenable.", "Low tax-to-GDP ratio is not a tenable position.", "Dependence on RMG alone is not tenable after graduation."]],
+["tenacious", "অধ্যবসায়ী/দৃঢ়", [4, 13, 21, 25], ["Tenacious recovery efforts brought back some laundered money.", "Tenacious women entrepreneurs overcome many barriers.", "Inflation has proved tenacious despite rate hikes."]],
+["tenet", "মূলনীতি", [14, 24], ["Transparency is a core tenet of corporate governance.", "Reduce, reuse and recycle are tenets of a circular economy.", "Price stability is a basic tenet of monetary policy."]],
+["tentative", "অস্থায়ী/পরীক্ষামূলক", [20, 22], ["The merger plan is still tentative.", "Tentative signs of falling inflation have appeared.", "A tentative agreement was reached with the IMF."]],
+["tenuous", "দুর্বল/ক্ষীণ", [1, 23], ["Reserve recovery remains tenuous.", "The ceasefire in the Middle East is tenuous.", "The link between growth and job creation is tenuous."]],
+["terse", "সংক্ষিপ্ত ও রূঢ়", [24], ["The central bank issued a terse warning to errant banks.", "A terse statement denied any cyber breach.", "Exam answers should be clear, not terse."]],
+["theology", "ধর্মতত্ত্ব", [16, 29], ["Islamic banking draws its principles from theology.", "AI ethics debates sometimes touch on theology.", "Theology and economics meet in debates on interest."]],
+["tirade", "তীব্র নিন্দাপূর্ণ বক্তৃতা", [12, 24], ["The opposition launched a tirade against the budget.", "A tirade against defaulters will not recover money.", "The minister's tirade against critics drew backlash."]],
+["torpor", "জড়তা/নিস্তেজ অবস্থা", [22, 30], ["Investment has slipped into torpor due to high rates.", "Bureaucratic torpor delays the monorail.", "Torpor in revenue collection weakens the budget."]],
+["touchstone", "কষ্টিপাথর/মানদণ্ড", [22, 24], ["Capital adequacy is a touchstone of bank health.", "Inflation control is the touchstone of policy success.", "Loan recovery is the touchstone of the new government's credibility."]],
+["tout", "জোরেশোরে প্রচার করা", [7, 10], ["Fintech firms tout cashless payments as safer.", "The government touts the monorail as a solution to traffic.", "Banks tout AI-based services."]],
+["transcend", "অতিক্রম করা", [1, 5], ["5IR transcends the boundary between humans and machines.", "Climate change transcends national borders.", "Good policy transcends party politics."]],
+["transgress", "সীমা লঙ্ঘন করা", [4, 21, 24], ["Directors transgressed lending limits.", "AI must not transgress privacy rights.", "Banks that transgress rules must be penalized."]],
+["transient", "ক্ষণস্থায়ী", [22, 23], ["The fall in inflation may be transient.", "Transient remittance spikes before Eid mislead planners.", "Oil price shocks are often transient."]],
+["trepidation", "আতঙ্ক/উদ্বেগ", [1, 20], ["Employees view the merger with trepidation.", "The Gulf crisis caused trepidation among migrant families.", "Investors felt trepidation over the crawling peg."]],
+["turpitude", "নৈতিক অধঃপতন", [4, 21, 24], ["Moral turpitude among directors ruined the bank.", "Loan fraud is an act of moral turpitude.", "Turpitude in public office must be punished."]],
+["ubiquitous", "সর্বব্যাপী", [7, 16], ["Mobile wallets are now ubiquitous in Bangladesh.", "AI is becoming ubiquitous in banking.", "Plastic waste is ubiquitous in rivers."]],
+["unconscionable", "বিবেকবর্জিত/অযৌক্তিক", [4, 21, 24], ["Writing off loans of tycoons is unconscionable.", "Unconscionable recruitment fees exploit migrants.", "Unconscionable interest rates trap the poor."]],
+["unctuous", "তোষামোদপূর্ণ/তৈলাক্ত", [24], ["Unctuous praise of leaders hides real problems.", "Unctuous directors never question the chairman.", "The unctuous speech fooled no one."]],
+["uniform", "অভিন্ন/একরূপ", [24, 30], ["Uniform regulations should apply to all banks.", "A uniform VAT rate could simplify taxation.", "Uniform growth across regions is still lacking."]],
+["unremitting", "অবিরাম", [6, 22], ["Banks face unremitting cyberattacks.", "Unremitting inflation erodes real income.", "Unremitting efforts are needed to recover loans."]],
+["unwitting", "অজান্তে/অনিচ্ছাকৃত", [6, 28], ["Unwitting customers shared OTPs with fraudsters.", "Migrants become unwitting partners in money laundering via hundi.", "Staff can become unwitting accomplices in cyberattacks."]],
+["urbane", "পরিশীলিত/মার্জিত", [24], ["The urbane governor impressed international investors.", "An urbane manner cannot hide poor governance.", "Urbane diplomats defended Bangladesh's interests."]],
+["usurp", "জবরদখল করা", [12, 24], ["Owners usurped the board's powers.", "Political groups usurped control of banks.", "AI should not usurp human judgment."]],
+["utilitarian", "উপযোগবাদী", [11, 17], ["The monorail must be utilitarian, not decorative.", "Family cards follow a utilitarian logic of maximum welfare.", "Utilitarian design reduces project cost."]],
+["utopia", "আদর্শ রাষ্ট্র/কল্পরাজ্য", [5, 7], ["A fully cashless society is not a utopia but a gradual goal.", "5IR is not a techno-utopia.", "Zero-NPL banking is a utopia."]],
+["vacillate", "দোদুল্যমান হওয়া", [22, 23], ["The central bank vacillated on exchange rate policy.", "Investors vacillate amid uncertainty.", "Policymakers vacillated over fuel price adjustments."]],
+["vapid", "প্রাণহীন/নীরস", [12, 24], ["The vapid budget speech offered no vision.", "Vapid slogans cannot replace reform.", "Vapid reports bored the board."]],
+["vehement", "প্রবল/তীব্র", [1, 12], ["Bangladesh made a vehement protest against attacks on civilians.", "Vehement opposition delayed the merger.", "Economists voiced vehement criticism of write-offs."]],
+["venal", "ঘুষখোর/দুর্নীতিপরায়ণ", [4, 21, 24], ["Venal officials approved fake loans.", "Venal politics captured the banking sector.", "Venal customs officers enable under-invoicing."]],
+["venerate", "পূজা করা/গভীর শ্রদ্ধা করা", [24], ["Bangladeshis venerate language martyrs.", "The nation venerates the freedom fighters.", "Economists venerate sound institutions."]],
+["veracity", "সত্যতা", [16, 24], ["The veracity of NPL data is questionable.", "AI-generated content raises doubts about veracity.", "Auditors verify the veracity of financial statements."]],
+["verbose", "অতিকথনপূর্ণ", [24], ["Verbose answers lose marks in exams.", "Verbose policy documents confuse citizens.", "The report was verbose but lacked data."]],
+["verisimilitude", "সত্যাভাস", [6, 16], ["Deepfakes have frightening verisimilitude.", "Phishing sites copy banks with great verisimilitude.", "The fake report had enough verisimilitude to fool investors."]],
+["vernacular", "স্থানীয় ভাষা/কথ্য", [13, 16, 25], ["Banking apps should be available in the vernacular.", "AI chatbots in vernacular Bangla aid inclusion.", "Financial literacy is best taught in the vernacular."]],
+["vestige", "অবশেষ/চিহ্ন", [7, 10], ["Paper cheques are a vestige of old banking.", "Vestiges of colonial laws remain.", "The last vestiges of the fixed exchange rate disappeared."]],
+["vex", "বিরক্ত করা/উদ্বিগ্ন করা", [4, 9, 21], ["NPLs continue to vex policymakers.", "Load-shedding vexes factory owners.", "Inflation vexes fixed-income families."]],
+["viable", "কার্যকর/টেকসই", [9, 20, 31], ["Merging weak banks with strong ones is a viable option.", "Solar energy is a viable alternative to imported fuel.", "Nuclear power is viable for baseload electricity."]],
+["vicarious", "পরোক্ষ/অন্যের মাধ্যমে অনুভূত", [28], ["Families enjoy a vicarious prosperity through remittance.", "Vicarious liability applies to bank employers.", "Investors learn vicariously from others' mistakes."]],
+["vicissitude", "উত্থান-পতন", [1, 23], ["The taka has faced many vicissitudes.", "Vicissitudes of the Gulf economy affect remittance.", "Farmers suffer the vicissitudes of weather."]],
+["vilify", "কুৎসা রটানো", [12, 13, 25], ["Critics vilify reformers.", "Social media vilifies women entrepreneurs.", "Do not vilify genuine defaulters hit by disasters."]],
+["vindicate", "ন্যায্যতা প্রতিপাদন করা", [22, 23], ["Falling inflation vindicated the tight policy.", "Rising reserves vindicate the crawling peg.", "The court vindicated the whistleblower."]],
+["vindictive", "প্রতিশোধপরায়ণ", [1, 12], ["Vindictive politics harms institutions.", "Vindictive strikes escalate Middle East conflict.", "Recovery must be fair, not vindictive."]],
+["virtuoso", "দক্ষ শিল্পী/ওস্তাদ", [5, 10], ["A virtuoso of data science leads the bank's AI team.", "Bangladeshi IT virtuosos work abroad.", "The governor was a virtuoso of crisis management."]],
+["virulent", "তীব্র/বিষাক্ত", [4, 6, 21], ["A virulent malware attacked bank servers.", "Virulent inflation hurts the poor.", "Virulent criticism followed the scam."]],
+["visionary", "দূরদর্শী", [5, 17], ["Visionary leadership is needed for 5IR.", "The monorail is a visionary urban project.", "Visionary planning can secure energy."]],
+["vitiate", "দূষিত করা/অকার্যকর করা", [4, 21, 24], ["Political interference vitiates bank governance.", "Fraud vitiates the loan contract.", "Corruption vitiates development projects."]],
+["vitriolic", "তীব্র কটু", [12], ["Vitriolic political attacks hinder consensus.", "Vitriolic social media posts triggered a bank run.", "The debate turned vitriolic."]],
+["vocation", "পেশা/বৃত্তি", [10, 13, 25], ["Banking is a vocation of trust.", "Vocational training prepares youth for 5IR.", "Vocational skills boost migrants' earnings."]],
+["vociferous", "উচ্চকণ্ঠ/সোচ্চার", [12, 24], ["Depositors were vociferous in demanding their money.", "Vociferous critics opposed the merger.", "Civil society is vociferous on climate justice."]],
+["volatile", "অস্থির", [1, 22, 23], ["Oil prices are volatile due to the Iran-Israel conflict.", "A volatile exchange rate hurts importers.", "Volatile food prices fuel inflation."]],
+["volition", "ইচ্ছাশক্তি/স্বেচ্ছা", [16, 20], ["Mergers should happen by volition, not force.", "AI has no volition of its own.", "Migrants send money by their own volition."]],
+["wanton", "উচ্ছৃঙ্খল/বেপরোয়া", [4, 18, 21], ["Wanton lending created a mountain of NPLs.", "Wanton destruction of forests worsens warming.", "Wanton spending drained reserves."]],
+["willful", "ইচ্ছাকৃত", [4, 21], ["Willful defaulters must be punished.", "Willful negligence led to the cyber heist.", "Willful tax evasion harms the state."]],
+["wistful", "আক্ষেপপূর্ণ/স্মৃতিকাতর", [3, 28], ["Migrants feel wistful for home.", "Wistful memories of the jute era.", "The elderly are wistful about cash."]],
+["zealous", "উদ্যোগী/উৎসাহী", [4, 19, 21], ["Zealous regulators pursued defaulters.", "Zealous activists promote green living.", "Banks are zealous in promoting digital services."]]
+]);
+</script>
+</body>
+</html>
