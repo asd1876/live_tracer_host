@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>অর্থনীতি ও ব্যাংকিং পরিভাষা (বিস্তারিত)</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('econ-theme')}catch(e){}if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t);})();</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5b6478;--ac:#0f766e;--bd:#e2e6ef;--t1:#e6f4f1;--t2:#fdf3e3;--bar:#fff;--label:rgba(15,118,110,.12);
+ --t-red:#fde4e7;--t-yellow:#fff3c4;--t-green:#dff3e5;--t-blue:#e0ecfc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#10141c;--card:#1a2030;--tx:#e8ecf4;--mu:#9aa4b8;--ac:#2dd4bf;--bd:#2a3246;--t1:#16302d;--t2:#33291a;--bar:#171c28;--label:rgba(45,212,191,.14);
+ --t-red:#3b1a1f;--t-yellow:#3a3411;--t-green:#14301f;--t-blue:#12283f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;line-height:1.7}
+.w{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:8px 0 4px;text-align:center}p.s{color:var(--mu);margin:0 0 16px}
+#sub{text-align:center}
+#totalCount{text-align:center;font-weight:700;font-style:italic;color:#e53935;font-size:1rem;margin-bottom:14px}
+input,select,button{font:inherit}
+input[type=search]{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
+
+/* ---- topbar ---- */
+#progressWrap{position:fixed;left:0;top:0;height:3px;width:100%;z-index:1000;pointer-events:none}
+#progress{height:100%;width:0;background:#e67e22}
+.topbar{position:sticky;top:0;z-index:999;background:var(--bar);border-bottom:1px solid var(--bd);padding:8px 10px;transition:transform .3s ease;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.topbar.hide{transform:translateY(-100%)}
+.tb{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.btn{display:inline-block;padding:7px 12px;border:0;border-radius:8px;background:var(--ac);color:#fff;cursor:pointer;font-size:14px;line-height:1.4;text-decoration:none;white-space:nowrap}
+[data-theme="dark"] .btn{color:#06201d}
+.sm{padding:4px 9px;font-size:12.5px}
+.b-orange{background:#e67e22!important;color:#fff!important}.b-red{background:#d32f2f!important;color:#fff!important}
+.b-dark{background:#2b2b2b!important;color:#fff!important}.b-green{background:#2e7d32!important;color:#fff!important}
+.tb select,.tb input[type=number]{font-size:13px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 7px}
+.tb input[type=number]{width:70px}
+.tb input[type=search]{width:190px;padding:6px 10px;font-size:14px;flex:1 1 150px}
+.tracker{font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tracker label{font-weight:500;cursor:pointer}
+.vsep{width:1px;height:22px;background:var(--bd)}
+
+/* ---- toc ---- */
+.toc{border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:10px 14px;margin:14px 0 4px;scroll-margin-top:150px}
+.toc summary{cursor:pointer;font-weight:700}
+.toclist{max-height:42vh;overflow:auto;column-width:230px;column-gap:16px;margin-top:8px}
+.toclist a{display:block;color:var(--ac);text-decoration:none;font-size:14px;line-height:1.6;padding:1px 0;break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toclist a:hover{text-decoration:underline}
+.toclist a.flagged-red{border-left:4px solid #e53935;padding-left:6px}.toclist a.flagged-yellow{border-left:4px solid #fbc02d;padding-left:6px}
+.toclist a.flagged-green{border-left:4px solid #43a047;padding-left:6px}.toclist a.flagged-blue{border-left:4px solid #1e88e5;padding-left:6px}
+
+/* ---- cards ---- */
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:16px;align-items:start}
+.c{position:relative;isolation:isolate;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;scroll-margin-top:150px}
+.c[hidden]{display:none!important}
+.c:hover{box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.c.resume{outline:2px solid #e67e22;outline-offset:1px}
+.n{font-size:.75rem;color:var(--ac);font-weight:700}.c h3{margin:2px 0;font-size:1.1rem}.e{color:var(--mu);font-size:.85rem;margin-bottom:8px}
+.b{border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.92rem}.b b{display:block;font-size:.78rem;color:var(--ac);margin-bottom:2px}
+.b.x{background:var(--t1)}.b.y{background:var(--t2)}
+.c.collapsed .b{display:none}
+.fr{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.tint{position:absolute;inset:0;z-index:-1;border-radius:12px;pointer-events:none}
+.fr-red:checked ~ .tint{background:var(--t-red);box-shadow:inset 7px 0 0 #e53935}
+.fr-yellow:checked ~ .tint{background:var(--t-yellow);box-shadow:inset 7px 0 0 #fbc02d}
+.fr-green:checked ~ .tint{background:var(--t-green);box-shadow:inset 7px 0 0 #43a047}
+.fr-blue:checked ~ .tint{background:var(--t-blue);box-shadow:inset 7px 0 0 #1e88e5}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px dashed var(--bd);padding-top:10px;margin-top:12px}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--card);cursor:pointer;flex:0 0 auto}
+.dot.red{background:#e53935}.dot.yellow{background:#fbc02d}.dot.green{background:#43a047}.dot.blue{background:#1e88e5}.dot.none{background:#8a8a8a}
+.fr-red:checked ~ .controls .red,.fr-yellow:checked ~ .controls .yellow,.fr-green:checked ~ .controls .green,
+.fr-blue:checked ~ .controls .blue,.fr-none:checked ~ .controls .none{box-shadow:0 0 0 3px var(--tx)}
+.nav{margin-left:auto;display:inline-flex;gap:10px}.nav a{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600}
+.reordered .pn{display:none}
+
+h2{margin-top:32px;scroll-margin-top:150px}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:10px;text-align:left;font-size:.92rem;vertical-align:top}th{background:var(--ac);color:#fff}
+[data-theme="dark"] th{color:#06201d}
+.k{background:var(--card);border-left:4px solid var(--ac);padding:10px 14px;border-radius:8px;margin-top:12px}
+.fab{position:fixed;right:12px;bottom:16px;z-index:998}
+.fab .btn{display:block;width:44px;height:44px;line-height:44px;padding:0;margin-top:8px;text-align:center;border-radius:50%;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:20px;z-index:1001;opacity:0;pointer-events:none;transition:opacity .3s;font-size:14px}
+#toast.show{opacity:1}
+@media(max-width:600px){.w{padding:12px 10px 40px}.nav{margin-left:0;width:100%}.vsep{display:none}}
+@media print{.topbar,.controls,.tint,.fab,#progressWrap,#toast,.toc{display:none!important}.c.collapsed .b{display:block!important}body{background:#fff}.c{break-inside:avoid}}
+</style></head><body>
+<a id="top"></a>
+<div id="progressWrap"><div id="progress"></div></div>
+<div class="topbar" id="topbar"><div class="tb">
+<a class="btn b-green" href="#top">↑ Top</a>
+<a class="btn b-green" href="#bottom">↓ Bottom</a>
+<a class="btn" href="#toc">☰ Index</a>
+<a class="btn b-orange" id="resumeLink" href="#" onclick="return goToResume()">🔖 Go to Resume</a>
+<button class="btn b-dark" type="button" id="themeBtn">🌓 Theme</button>
+<span class="tracker">Resume: <span id="trackerValue">None</span>
+<button class="btn sm b-red" type="button" onclick="resetResume()">Reset</button>
+<label><input type="checkbox" id="autoResume"> Auto-resume</label></span>
+<input type="search" id="q" placeholder="খুঁজুন… (বাংলা বা English) ( / )" autocomplete="off">
+<select id="filterColor" aria-label="Colour filter"><option value="all">All</option><option value="marked">Marked All</option><option value="red">Red</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="none">No Color</option></select>
+<button class="btn sm" type="button" onclick="jumpFlag(-1)" title="Prev flagged (P)">◀ Flag</button>
+<button class="btn sm" type="button" onclick="jumpFlag(1)" title="Next flagged (N)">Flag ▶</button>
+<input type="number" id="gotoNum" min="1" placeholder="#" aria-label="Go to number">
+<button class="btn sm" type="button" onclick="goToNumber()">Go</button>
+<button class="btn sm b-dark" type="button" onclick="originalOrderQ()">Original</button>
+<button class="btn sm" type="button" onclick="reverseQ()">Reverse</button>
+<button class="btn sm" type="button" onclick="shuffleQ()">Shuffle</button>
+<button class="btn sm b-red" type="button" onclick="resetColors()">Reset Colors</button>
+<button class="btn sm" type="button" id="toggleAllBtn" onclick="toggleAll()">Collapse All</button>
+<button class="btn sm" type="button" onclick="exportPage()">Export</button>
+</div></div>
+<div class="w">
+<h1>অর্থনীতি ও ব্যাংকিং পরিভাষা</h1>
+<p class="s" id="sub">৫০টি টার্ম: প্রতিটির নামকরণের প্রেক্ষাপট ও কারণ এবং নামের সাথে কাজের মিল</p>
+<div id="totalCount">Total Cards: …</div>
+<div class="toc" id="toc"><details open><summary id="tocHead">☰ Index</summary><div class="toclist" id="toclist"></div></details></div>
+<div class="g" id="g"></div>
+<div id="noRes" hidden style="text-align:center;color:var(--mu);margin-top:20px">কিছু পাওয়া যায়নি 😕</div>
+<div id="tableSec">
+<h2>M₁, M₂, M₃ – মুদ্রা সরবরাহ পরিমাপ</h2>
+<p class="s">'M' এসেছে Money থেকে। ১, ২, ৩ তারল্যের (Liquidity) ক্রম বোঝায়: সংখ্যা বাড়লে পরিধি বড় হয়, কিন্তু তাৎক্ষণিক খরচের ক্ষমতা কমে। বিংশ শতাব্দীর মাঝামাঝি সঞ্চয়ী ও মেয়াদি আমানত জনপ্রিয় হলে শুধু নগদ দিয়ে অর্থনীতি মাপা অসম্ভব হয়, তাই কেন্দ্রীয় ব্যাংকগুলো মুদ্রাকে স্তরে ভাগ করে।</p>
+<div class="tw"><table><tr><th>সংকেত</th><th>নাম</th><th>কী কী থাকে</th><th>বৈশিষ্ট্য</th><th>নামের মিল</th></tr>
+<tr><td>M₁</td><td>Narrow Money (সংকীর্ণ মুদ্রা)</td><td>জনগণের নগদ নোট-মুদ্রা + চলতি আমানত + কেন্দ্রীয় ব্যাংকে অন্যান্য তাৎক্ষণিক দাবিযোগ্য আমানত</td><td>সম্পূর্ণ তরল; নগদ দেওয়া আর ডেবিট কার্ডে পরিশোধ একই</td><td>শুধু সরাসরি লেনদেনের সবচেয়ে ছোট পরিধি, তাই 'সংকীর্ণ'</td></tr>
+<tr><td>M₂</td><td>Broad Money (সম্প্রসারিত মুদ্রা)</td><td>M₁ + ব্যাংক ও ডাকঘরের সঞ্চয়ী ও স্বল্পমেয়াদি আমানত</td><td>সরাসরি নগদের মতো নয়, তবে সামান্য প্রক্রিয়ায় দ্রুত তুলে খরচ করা যায়</td><td>M₁-এর সীমা থেকে বিস্তৃত হয়ে সঞ্চয়ী উপাদান যুক্ত</td></tr>
+<tr><td>M₃</td><td>Broadest Money (ব্যাপক মুদ্রা)</td><td>M₂ + FDR ও বড় অঙ্কের প্রাতিষ্ঠানিক আমানত</td><td>মেয়াদ শেষের আগে ভাঙলে জরিমানা, তাই দৈনন্দিন কেনাকাটায় সরাসরি অচল; তবে জাতীয় সঞ্চয়ের বড় অংশ</td><td>ব্যাংকিং ব্যবস্থার সব আমানত এক ছাতার নিচে, তাই সবচেয়ে বড় পরিধি</td></tr></table></div>
+<div class="k">মনে রাখার সূত্র: M₁ = মানিব্যাগের নগদ + চলতি হিসাব; M₂ = M₁ + সেভিংস; M₃ = M₂ + ফিক্সড ডিপোজিট। কেন্দ্রীয় ব্যাংক মূল্যস্ফীতি ও সুদহার ঠিক করতে বিশেষত M₁ ও M₃ নজরে রাখে।</div>
+</div>
+<a id="bottom"></a>
+</div>
+<div class="fab"><a class="btn" href="#top" title="Top">↑</a><a class="btn" href="#bottom" title="Bottom">↓</a></div>
+<div id="toast"></div>
+<script>
+const D=`Agent Banking|এজেন্ট ব্যাংকিং|প্রচলিত শাখা না খুলে প্রত্যন্ত ও গ্রামীণ এলাকায় স্থানীয় প্রতিনিধির মাধ্যমে ব্যাংকিং সেবা পৌঁছানোর প্রয়োজন থেকে নামকরণ।|এজেন্ট ব্যাংকের প্রতিনিধি হিসেবে অ্যাকাউন্ট খোলা, নগদ জমা-উত্তোলন, রেমিট্যান্স বিতরণ ও ছোট লেনদেন করে; ব্যাংক নিজে শাখা না খুলে প্রতিনিধির মাধ্যমে সেবা দেয়।
+Bad Bank|ব্যাড ব্যাংক|খেলাপি ঋণ বা অকার্যকর সম্পদ (NPL) বেড়ে গেলে মূল ব্যাংকের ব্যালেন্স শিট পরিচ্ছন্ন রাখতে আলাদা বিশেষায়িত প্রতিষ্ঠান গঠনের ধারণা থেকে।|সাধারণ আমানত বা নিয়মিত ঋণের ব্যবসা না করে অন্য ব্যাংকের 'খারাপ' ঋণ/সম্পদ কিনে আদায় বা নিষ্পত্তি করে, তাই নাম ব্যাড ব্যাংক।
+Balance of Payments|ব্যালেন্স অব পেমেন্টস (লেনদেন ভারসাম্য)|একটি দেশের সাথে বিশ্বের বাকি অংশের নির্দিষ্ট সময়ের অর্থনৈতিক লেনদেন একত্রে সংরক্ষণ ও মূল্যায়নের প্রয়োজন থেকে।|বহির্বিশ্ব থেকে আসা অর্থ (ক্রেডিট) ও বাইরে যাওয়া অর্থের (ডেবিট) হিসাব রাখা হয়; 'ব্যালেন্স' আগমন-নির্গমনের সমতা বা ব্যবধান বোঝায়।
+Bank Draft|ব্যাংক ড্রাফট|নিরাপদ ও নির্ভরযোগ্যভাবে এক স্থান থেকে অন্য স্থানে অর্থ পাঠানোর প্রাতিষ্ঠানিক ব্যবস্থা হিসেবে প্রচলন।|ব্যাংকের নিজস্ব শাখা বা প্রতিনিধি ব্যাংকের ওপর জারি করা অর্থ প্রদানের আদেশপত্র ('ড্রাফট'), যা দিয়ে নির্ধারিত প্রাপককে নির্দিষ্ট অর্থ দেওয়া হয়।
+Bank Guarantee|ব্যাংক গ্যারান্টি (নিশ্চয়তাপত্র)|ব্যবসা বা ঠিকাদারি চুক্তিতে এক পক্ষ যেন কথা রাখে, সেজন্য তৃতীয় পক্ষ ব্যাংকের আস্থার ওপর ভিত্তি করে গড়ে ওঠে।|গ্রাহক চুক্তিগত দায়িত্ব পালনে ব্যর্থ হলে ব্যাংক সুবিধাভোগীকে নির্দিষ্ট অর্থ দেওয়ার লিখিত প্রতিশ্রুতি বা 'গ্যারান্টি' দেয়।
+Bank Rate|ব্যাংক রেট (ব্যাংক হার)|কেন্দ্রীয় ও বাণিজ্যিক ব্যাংকের মধ্যে তারল্য ব্যবস্থাপনা ও ঋণ ব্যয় নিয়ন্ত্রণের ভিত্তি নির্ধারণে ধারণাটি এসেছে।|যে সুদহারে কেন্দ্রীয় ব্যাংক পুনঃক্রয় চুক্তি ছাড়াই বাণিজ্যিক ব্যাংককে ঋণ দেয় বা যোগ্য বিল ডিসকাউন্ট করে; অর্থাৎ ব্যাংকিং ব্যবস্থার মূল ঋণ-হার।
+Basel III|ব্যাসেল-৩|২০০৮ সালের বৈশ্বিক আর্থিক সংকটের পর ব্যাংকের মূলধন, লিভারেজ ও তারল্য ঝুঁকি শক্তিশালী করতে এই কাঠামো প্রণীত হয়।|সুইজারল্যান্ডের বাসেল শহরে BIS-এর অধীন Basel Committee (BCBS) থেকে 'ব্যাসেল'; তৃতীয় ধাপের পরিমার্জিত মানদণ্ড বলে 'III'।
+Bridge Bank|ব্রিজ ব্যাংক (সেতু ব্যাংক)|কোনো ব্যাংক সংকটে পড়লে গ্রাহক ও অর্থনীতিকে হঠাৎ ধাক্কা থেকে বাঁচাতে স্থায়ী সমাধান পর্যন্ত কার্যক্রম সচল রাখার জন্য।|সেতু যেমন দুই তীর জোড়ে, তেমনি এটি ব্যর্থ ব্যাংকের কার্যকর অংশ সাময়িক চালিয়ে স্থায়ী সমাধানের দিকে পৌঁছে দেয়।
+Bridge Financing|ব্রিজ ফাইন্যান্সিং (অন্তর্বর্তী অর্থায়ন)|দীর্ঘমেয়াদি অর্থায়ন হাতে আসার মাঝের সময়ে প্রকল্প যেন না থামে, সেই প্রয়োজন থেকে।|স্বল্পমেয়াদি অন্তর্বর্তী অর্থায়ন, যা দীর্ঘমেয়াদি তহবিল পাওয়া পর্যন্ত সেতুর মতো মাঝের চাহিদা মেটায়।
+Call Money|কল মানি|ব্যাংকগুলোর দৈনন্দিন বা তাৎক্ষণিক তারল্য ঘাটতি দ্রুত মেটাতে আন্তঃব্যাংক স্বল্পমেয়াদি বাজার থেকে ধারণাটি এসেছে।|ওভারনাইট বা অতি স্বল্পমেয়াদি আন্তঃব্যাংক ধার, প্রয়োজনে 'তলব' (call) করলেই ফেরতযোগ্য।
+Capital Adequacy|ক্যাপিটাল অ্যাডিকুয়েসি (মূলধন পর্যাপ্ততা)|ঝুঁকিপূর্ণ সম্পদের তুলনায় যথেষ্ট মূলধন না থাকলে লোকসান সামলানো যায় না, এই ঝুঁকি ব্যবস্থাপনার প্রয়োজন থেকে।|'অ্যাডিকুয়েসি' অর্থ পর্যাপ্ততা; ব্যাংকের মূলধন ঝুঁকি-ভারযুক্ত সম্পদের লোকসান শোষণের জন্য যথেষ্ট কি না, তা মাপে।
+CBDC|সিবিডিসি (কেন্দ্রীয় ব্যাংকের ডিজিটাল মুদ্রা)|অর্থনীতির ডিজিটাল রূপান্তর এবং নগদের পাশাপাশি রাষ্ট্রীয়ভাবে স্বীকৃত ডিজিটাল মুদ্রার প্রয়োজন থেকে।|Central Bank Digital Currency: কেন্দ্রীয় ব্যাংক ইস্যুকৃত ও সমর্থিত বৈধ বিনিময় মাধ্যমের ডিজিটাল রূপ।
+Commercial Paper|কমার্শিয়াল পেপার (বাণিজ্যিক পত্র)|সুনামধারী প্রতিষ্ঠান ব্যাংকের দীর্ঘ প্রক্রিয়া ছাড়াই স্বল্পমেয়াদে কার্যকরী মূলধন তোলার বিকল্প হিসেবে এটি চালু করে।|বাণিজ্যিক প্রতিষ্ঠান ইস্যুকৃত জামানতবিহীন স্বল্পমেয়াদি অঙ্গীকারপত্র ('পেপার'), কার্যকরী মূলধন সংগ্রহে ব্যবহৃত।
+Composite Risk Rating|কম্পোজিট রিস্ক রেটিং|একক সূচকে নয়, বহুবিধ ঝুঁকি ও সুশাসনের আলোকে ব্যাংকের সামগ্রিক স্থিতিস্থাপকতা মূল্যায়নের জন্য এই তদারকি ব্যবস্থা। (বাংলাদেশ ব্যাংকে ২০২৬ সালের জানুয়ারি থেকে কার্যকর বলে উল্লেখ আছে।)|'কম্পোজিট' অর্থ সমন্বিত; অন্তর্নিহিত ঝুঁকি, ঝুঁকি ব্যবস্থাপনা, সুশাসন ও আর্থিক সক্ষমতা মিলিয়ে একটি সমন্বিত মূল্যায়ন দেয়।
+Contractionary Monetary Policy|সংকোচনমূলক মুদ্রানীতি|মূল্যস্ফীতি বা অতিরিক্ত চাহিদার চাপ বাড়লে মুদ্রা সরবরাহ নিয়ন্ত্রণে কেন্দ্রীয় ব্যাংক এই নীতি নেয়।|'কন্ট্রাকশন' অর্থ সংকোচন; মুদ্রা সরবরাহ কমানো ও সুদের হার বাড়ানো হয়, যাতে মূল্যস্ফীতি নিয়ন্ত্রণে আসে।
+CPI|সিপিআই (ভোক্তা মূল্যসূচক)|সাধারণ মানুষের জীবনযাত্রার ব্যয় ও খুচরা দামের পরিবর্তন মাপার মানদণ্ড হিসেবে তৈরি।|ভোক্তার ব্যবহৃত পণ্য-সেবার নির্ধারিত ঝুড়ির দামের গড় পরিবর্তন সময়ের সাথে মাপে, তাই Consumer Price Index।
+Crawling Peg|ক্রলিং পেগ|সম্পূর্ণ স্থির ও সম্পূর্ণ ভাসমান বিনিময় হারের মাঝামাঝি ধাপে ধাপে সমন্বয়ের প্রয়োজন থেকে।|'ক্রল' = হামাগুড়ি দিয়ে ধীরে এগোনো, 'পেগ' = নির্ধারিত মাত্রায় বেঁধে রাখা; স্থির সমতা ছোট ছোট পদক্ষেপে সমন্বয় করা হয়।
+Credit Creation|ক্রেডিট ক্রিয়েশন (ঋণ সৃষ্টি)|ব্যাংকগুলো আমানতের একাংশ ঋণ দিলে পুরো ব্যবস্থায় মোট আমানত কীভাবে বহুগুণ বাড়ে, তা বোঝাতে শব্দবন্ধটি এসেছে।|আমানতের একাংশ ঋণ দেওয়ার প্রক্রিয়ায় ব্যাংকগুলো মোট আমানতের বহুগুণ সম্প্রসারণ ঘটায়, তাই 'ঋণ সৃষ্টি'।
+Credit Rating|ক্রেডিট রেটিং (ঋণমান)|ঋণগ্রহীতা বা ঋণপত্রের পরিশোধ সক্ষমতা ও ঝুঁকি সম্পর্কে বিনিয়োগকারী ও ঋণদাতাদের স্বাধীন ধারণা দেওয়ার প্রয়োজন থেকে।|ঋণগ্রহীতা বা ঋণ উপকরণের ঋণযোগ্যতা ও পরিশোধ সক্ষমতার স্বাধীন মূল্যায়ন ও মান নির্ধারণ করে।
+Crossed Cheque|ক্রসড চেক (দাগকাটা চেক)|চেক হারালে বা চুরি হলে কাউন্টার থেকে সরাসরি নগদ তুলে নেওয়ার ঝুঁকি কমাতে এই পদ্ধতি।|চেকের ওপর দুটি সমান্তরাল দাগ ('ক্রস') থাকে, ফলে কাউন্টারে নগদ নয়, কেবল ব্যাংক অ্যাকাউন্টের মাধ্যমে পরিশোধযোগ্য।
+Crowding Out|ক্রাউডিং আউট (বেসরকারি বিনিয়োগ সংকোচন)|সরকার বাজার থেকে বিপুল ঋণ নিলে সুদের হারে প্রভাব এবং বেসরকারি বিনিয়োগে বিরূপ ফল ব্যাখ্যা করতে ব্যবহৃত।|সরকারের বড় ঋণ চাহিদায় সুদ বেড়ে বেসরকারি বিনিয়োগ সংকুচিত হয়, যেন কোণঠাসা হয়ে 'সরে যায়'।
+CRR|সিআরআর (নগদ জমা সংরক্ষণ হার)|বাণিজ্যিক ব্যাংকের তারল্য সুরক্ষা ও কেন্দ্রীয় ব্যাংকের মুদ্রা নিয়ন্ত্রণ ক্ষমতা বজায় রাখতে Cash Reserve Ratio নির্ধারিত।|ব্যাংকের মোট চাহিদা ও মেয়াদি দায়ের ন্যূনতম যে শতাংশ নগদে কেন্দ্রীয় ব্যাংকে জমা রাখতে হয়, সেই হার।
+Current Account Deficit|কারেন্ট অ্যাকাউন্ট ডেফিসিট (চলতি হিসাব ঘাটতি)|দেশের পণ্য, সেবা ও আয়ের বহির্মুখী প্রবাহ অন্তর্মুখীর চেয়ে বেশি হলে বৈদেশিক লেনদেনের অবস্থা বোঝাতে।|পণ্য, সেবা এবং প্রাথমিক ও মাধ্যমিক আয়ে মোট পরিশোধ মোট প্রাপ্তির চেয়ে বেশি হলে চলতি হিসাব ঘাটতি হয়।
+Debenture|ডিবেঞ্চার (ঋণপত্র)|কোম্পানির দীর্ঘমেয়াদি ঋণ সংগ্রহের প্রচলিত দলিল হিসেবে নামকরণ।|কোম্পানি ইস্যুকৃত দীর্ঘমেয়াদি ঋণ দলিল, যা ঋণের স্বীকৃতি দেয় এবং সাধারণত নির্দিষ্ট হারে সুদ প্রদেয়।
+Deficit Financing|ডেফিসিট ফাইন্যান্সিং (ঘাটতি অর্থায়ন)|সরকারি বাজেটে আয়-ব্যয়ের ঘাটতি মেটানোর কৌশল বোঝাতে পরিভাষাটি এসেছে।|'ডেফিসিট' = ঘাটতি; ঋণ গ্রহণ বা নতুন অর্থ সৃষ্টির মাধ্যমে বাজেট ঘাটতি পূরণের প্রক্রিয়া।
+Deflation|ডিফ্লেশন (মূল্য সংকোচন)|মূল্যস্ফীতির বিপরীত প্রবণতা, অর্থাৎ দীর্ঘ সময় ধরে সামগ্রিক দামস্তর নিচে নামা বোঝাতে।|পণ্য ও সেবার সাধারণ মূল্যস্তরের টেকসই বা ধারাবাহিক পতন, মূল্যস্ফীতির উল্টো দিক।
+Derivative|ডেরিভেটিভ (উদ্ভূত আর্থিক দলিল)|এমন আর্থিক চুক্তি বোঝাতে, যার মূল্য নিজের চেয়ে অন্য কোনো ভিত্তি সম্পদের দামের ওপর বেশি নির্ভরশীল।|এর মূল্য কোনো অন্তর্নিহিত সম্পদ, হার বা সূচক থেকে 'উদ্ভূত' বা নির্ধারিত হয়।
+Devaluation|ডিভ্যালুয়েশন (অবমূল্যায়ন)|স্থির বা পেগড বিনিময় হার ব্যবস্থায় বৈদেশিক মুদ্রার বিপরীতে নিজ মুদ্রার মান ইচ্ছাকৃতভাবে কমানোর সিদ্ধান্ত বোঝাতে।|'ডি-' + 'ভ্যালু' = মান কমানো; স্থির বা পেগড ব্যবস্থায় মুদ্রার মানের ইচ্ছাকৃত দাপ্তরিক হ্রাস।
+Disinflation|ডিসইনফ্লেশন|দাম কমা (ডিফ্লেশন) ও মূল্যস্ফীতির গতি কমা, এই দুই ভিন্ন অবস্থার পার্থক্য স্পষ্ট করতে।|দাম একেবারে কমে না (তখনও বাড়তে পারে), কিন্তু মূল্যস্ফীতি বাড়ার হার বা গতি কমে আসে।
+Expansionary Monetary Policy|এক্সপ্যানশনারি মনিটারি পলিসি (সম্প্রসারণমূলক মুদ্রানীতি)|প্রবৃদ্ধি বা চাহিদাকে উদ্দীপ্ত করতে অর্থনীতিতে তারল্য বাড়ানোর প্রয়োজনে এই নীতি।|'এক্সপ্যানশন' = সম্প্রসারণ; কেন্দ্রীয় ব্যাংক মুদ্রা সরবরাহ বাড়ায় ও সুদ কমায়, যাতে প্রবৃদ্ধি উৎসাহিত হয়।
+Factoring|ফ্যাক্টরিং|বাকিতে বিক্রির কারণে আটকে থাকা প্রাপ্য দ্রুত নগদে রূপান্তরের আর্থিক সেবা থেকে।|প্রতিষ্ঠান তার প্রাপ্য হিসাব (accounts receivable) 'ফ্যাক্টর'-এর কাছে ছাড়ে বিক্রি করে তাৎক্ষণিক নগদ পায়।
+Financial Inclusion|ফাইন্যান্সিয়াল ইনক্লুশন (আর্থিক অন্তর্ভুক্তি)|প্রচলিত ব্যাংকিংয়ের বাইরে থাকা জনগোষ্ঠীকে আনুষ্ঠানিক আর্থিক ব্যবস্থায় যুক্ত করার বৈশ্বিক উন্নয়ন ভাবনা থেকে।|'ইনক্লুশন' = অন্তর্ভুক্ত করা; সব ব্যক্তি ও ব্যবসার জন্য সাশ্রয়ী ও উপযুক্ত আর্থিক সেবা সহজলভ্য করা।
+Fiscal Policy|ফিসকাল পলিসি (রাজস্বনীতি)|সরকারি কোষাগার, কর ও ব্যয়ের মাধ্যমে সামষ্টিক অর্থনীতিকে প্রভাবিত করার রাষ্ট্রীয় নীতি বোঝাতে।|সরকার কর আরোপ, সরকারি ব্যয় ও ঋণ গ্রহণের মাধ্যমে অর্থনীতিতে প্রভাব ফেলে।
+Gini Coefficient|গিনি কোফিশিয়েন্ট (গিনি সহগ)|ইতালীয় পরিসংখ্যানবিদ কোরাডো গিনি ১৯১২ সালে আয় বা সম্পদের অসমতা মাপার সূচক প্রস্তাব করেন।|লরেঞ্জ রেখা থেকে প্রাপ্ত আয়-বৈষম্যের সাংখ্যিক পরিমাপ; মান ০ (পূর্ণ সমতা) থেকে ১ (পূর্ণ অসমতা)।
+Green Banking|গ্রিন ব্যাংকিং (সবুজ ব্যাংকিং)|জলবায়ু পরিবর্তন ও পরিবেশগত ঝুঁকি মোকাবিলায় ব্যাংকিং খাতের দায়বদ্ধতা থেকে ধারণাটির জন্ম।|'গ্রিন' পরিবেশবান্ধবতার প্রতীক; পরিবেশগতভাবে টেকসই চর্চা উৎসাহিত করে এবং পরিবেশবান্ধব প্রকল্পে অর্থায়ন করে।
+Green Bond|গ্রিন বন্ড (সবুজ বন্ড)|জলবায়ু বা পরিবেশ প্রকল্পের জন্য সরাসরি তহবিল সংগ্রহের বিশেষায়িত ঋণপত্র হিসেবে নামকরণ।|এই ঋণ সিকিউরিটির অর্থ নির্দিষ্টভাবে জলবায়ু বা পরিবেশগত প্রকল্পে বরাদ্দ থাকে।
+Hedging|হেজিং (ঝুঁকি প্রতিরক্ষা)|বাজারের দামের অপ্রত্যাশিত ওঠানামায় সম্ভাব্য লোকসান কমানোর কৌশল বোঝাতে।|প্রতিকূল মূল্য পরিবর্তনের ঝুঁকি কমাতে বিপরীত বা সামঞ্জস্যপূর্ণ অবস্থান নেওয়াই হেজিং।
+Hyperinflation|হাইপারইনফ্লেশন (অতি মূল্যস্ফীতি)|সাধারণ মূল্যস্ফীতি নিয়ন্ত্রণ হারিয়ে অর্থনীতির ভিত্তি নাড়িয়ে দিলে সেই চরম অবস্থা চিহ্নিত করতে 'হাইপার-' উপসর্গ যুক্ত।|'হাইপার' = মাত্রাতিরিক্ত; অত্যন্ত দ্রুত ও নিয়ন্ত্রণহীন মূল্যস্ফীতি, সাধারণত মাসে ৫০%-এর বেশি।
+Inflation|ইনফ্লেশন (মূল্যস্ফীতি)|মুদ্রার পরিমাণ বা দামস্তরের ফুলে-ফেঁপে ওঠার প্রবণতা বোঝাতে শব্দটি এসেছে।|পণ্য ও সেবার সাধারণ মূল্যস্তরের ধারাবাহিক বৃদ্ধি, যা মুদ্রার ক্রয়ক্ষমতা কমায়।
+Interest Rate Corridor|ইন্টারেস্ট রেট করিডোর (সুদহার করিডোর)|স্বল্পমেয়াদি বাজার সুদ যেন বেশি ওঠানামা না করে, সেজন্য কেন্দ্রীয় ব্যাংক একটি সীমার ভেতর তা ধরে রাখার কাঠামো বানায়।|করিডোর যেমন দুই পাশে দেয়ালঘেরা, তেমনি এটি স্ট্যান্ডিং লেন্ডিং রেট (সিলিং) ও স্ট্যান্ডিং ডিপোজিট রেটের (ফ্লোর) মধ্যবর্তী ব্যান্ড, যার ভেতর স্বল্পমেয়াদি হার থাকে।
+LDC Graduation|এলডিসি গ্র্যাজুয়েশন (স্বল্পোন্নত দেশ থেকে উত্তরণ)|জাতিসংঘের স্বল্পোন্নত দেশের তালিকা থেকে নির্ধারিত মানদণ্ড পূরণ করে বেরিয়ে আসার প্রক্রিয়াকে গ্র্যাজুয়েশন বলা হয়।|টানা দুটি ত্রিবার্ষিক পর্যালোচনায় মানদণ্ড পূরণের পর দেশের LDC শ্রেণি থেকে বেরিয়ে আসাই LDC গ্র্যাজুয়েশন।
+Leasing|লিজিং (ইজারা)|সম্পদের মালিকানা না বদলে নির্দিষ্ট সময়ের জন্য ব্যবহারের অধিকার দেওয়ার বাণিজ্যিক চুক্তি থেকে প্রচলন।|মালিক (lessor) নির্দিষ্ট সময় পরপর ভাড়ার বিনিময়ে অন্য পক্ষকে (lessee) সম্পদ ব্যবহারের অধিকার দেয়।
+Lender of Last Resort|লেন্ডার অব লাস্ট রিসোর্ট (শেষ আশ্রয়ের ঋণদাতা)|অন্য কোথাও তারল্য না পেলে সংকটগ্রস্ত সচ্ছল ব্যাংক শেষ ভরসা হিসেবে কেন্দ্রীয় ব্যাংকের কাছে যায়, এই বাস্তবতা থেকে।|সংকটে থাকা সচ্ছল ব্যাংককে জরুরি তারল্য দেওয়ার ক্ষেত্রে কেন্দ্রীয় ব্যাংকের ভূমিকাই শেষ আশ্রয়ের ঋণদাতা।
+Letter of Credit|লেটার অব ক্রেডিট (ঋণপত্র)|আন্তর্জাতিক বা দূরবর্তী বাণিজ্যে ক্রেতা-বিক্রেতার আস্থার ঘাটতি দূর করতে ব্যাংকের নিশ্চয়তামূলক চিঠি হিসেবে উদ্ভব।|ব্যাংকের লিখিত অঙ্গীকার, যেখানে শর্তমতো নথিপত্র উপস্থাপনের ভিত্তিতে বিক্রেতাকে অর্থ পরিশোধের প্রতিশ্রুতি থাকে।
+Lorenz Curve|লরেঞ্জ কার্ভ (লরেঞ্জ রেখা)|মার্কিন অর্থনীতিবিদ ম্যাক্স ও. লরেঞ্জ ১৯০৫ সালে আয় বণ্টনের অসমতা চিত্রায়নের জন্য এই রেখা প্রবর্তন করেন।|জনসংখ্যার ক্রমযোজিত অংশের বিপরীতে আয়ের ক্রমযোজিত অংশের অনুপাত দেখানো লেখচিত্র।
+Microcredit|মাইক্রোক্রেডিট (ক্ষুদ্রঋণ)|জামানতভিত্তিক ব্যাংক ঋণের বাইরে থাকা দরিদ্রদের আত্মকর্মসংস্থানে ক্ষুদ্র পরিসরে ঋণ দেওয়ার ধারণা থেকে।|'মাইক্রো' = ক্ষুদ্র; দরিদ্র মানুষের আত্মকর্মসংস্থানের জন্য জামানতবিহীন ছোট ঋণ।
+Monetary Policy|মনিটারি পলিসি (মুদ্রানীতি)|অর্থের প্রবাহ ও সুদের হার নিয়ন্ত্রণে স্থিতিশীলতা ও প্রবৃদ্ধি বজায় রাখার রাষ্ট্রীয় কাঠামো হিসেবে বিকাশ।|মূল্য স্থিতিশীলতা ও প্রবৃদ্ধি সহায়তায় কেন্দ্রীয় ব্যাংক মুদ্রা সরবরাহ ও সুদের হার পরিচালনা করে।
+Money Laundering|মানি লন্ডারিং (অর্থপাচার)|অপরাধলব্ধ অর্থকে বৈধ বা 'পরিষ্কার' দেখানোর কৌশল বোঝাতে 'লন্ডারিং' (ধোলাই) রূপক ব্যবহৃত।|অপরাধলব্ধ আয়ের অবৈধ উৎস গোপন করার প্রক্রিয়া, যাতে অর্থ বৈধ মনে হয়।
+Mutual Fund|মিউচুয়াল ফান্ড|ক্ষুদ্র বিনিয়োগকারীরা মিলে সম্মিলিত তহবিল গড়ে পেশাদার ব্যবস্থাপনায় বিনিয়োগের সুবিধা নেওয়ার ধারণা থেকে।|'মিউচুয়াল' = যৌথ/পারস্পরিক; অনেকের অর্থ একত্র করে পেশাদারদের পরিচালিত বৈচিত্র্যময় পোর্টফোলিওতে বিনিয়োগ করা হয়।
+Narrow Money (M1)|ন্যারো মানি (M1, সংকীর্ণ মুদ্রা)|অর্থের সংজ্ঞাকে শুধু সবচেয়ে তাৎক্ষণিক লেনদেনযোগ্য অংশে সীমিত রাখলে তাকে বিস্তৃত মুদ্রার তুলনায় 'ন্যারো' বলা হয়।|জনগণের হাতে থাকা নগদ মুদ্রা ও চাহিদা আমানত (demand deposits)-এর সমষ্টি।`.split("\n").map(l=>l.split("|"));
+
+(function(){
+var PREFIX="econ_bank_";
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+var COLS=["red","yellow","green","blue"];
+var g=$("#g"),q=$("#q"),root=document.documentElement;
+var ls={get:function(k){try{return localStorage.getItem(PREFIX+k)}catch(e){return null}},
+ set:function(k,v){try{localStorage.setItem(PREFIX+k,v)}catch(e){}}};
+var toastT;function toast(m){var t=$("#toast");t.textContent=m;t.className="show";clearTimeout(toastT);toastT=setTimeout(function(){t.className=""},1700)}
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+/* ---- build every card once (search filters with `hidden`, so flags survive) ---- */
+var html="";
+D.forEach(function(d,i){
+  var id=i+1,h='';
+  COLS.concat(["none"]).forEach(function(c){h+='<input type="radio" class="fr fr-'+c+'" name="f'+id+'" id="f'+id+'-'+c+'" value="'+c+'"'+(c==="none"?" checked":"")+'>';});
+  h+='<span class="tint"></span>';
+  h+='<div class="n">'+String(id).padStart(2,"0")+'</div><h3>'+d[2]+'</h3><div class="e">'+d[1]+'</div>'
+   +'<div class="b x"><b>নামকরণের প্রেক্ষাপট ও কারণ</b>'+d[3]+'</div><div class="b y"><b>নামের সাথে কাজের মিল</b>'+d[4]+'</div>';
+  h+='<div class="controls">';
+  COLS.concat(["none"]).forEach(function(c){h+='<label for="f'+id+'-'+c+'" class="dot '+c+'" title="'+c+'"></label>';});
+  h+='<button class="btn sm b-orange" type="button" data-act="resume">Resume Here</button>'
+   +'<button class="btn sm" type="button" data-act="fold">Collapse</button>'
+   +'<span class="nav"><span class="pn"><a href="#c'+(id-1)+'">← Prev</a></span><a href="#toc">☰ Index</a><a href="#top">↑ Top</a></span></div>';
+  html+='<div class="c" id="c'+id+'" data-id="'+id+'" data-search="'+esc(d.join(" ").toLowerCase()).replace(/"/g,"&quot;")+'">'+h+'</div>';
+});
+g.innerHTML=html;
+var cards=$$("#g > .c");
+var originalOrder=cards.slice();
+var firstPn=cards[0]&&cards[0].querySelector(".pn");if(firstPn)firstPn.style.visibility="hidden";
+
+/* ---- index ---- */
+$("#toclist").innerHTML=D.map(function(d,i){return '<a href="#c'+(i+1)+'" data-id="'+(i+1)+'">#'+(i+1)+' · '+d[1]+'</a>'}).join("")
+  +'<a href="#tableSec">▦ M₁ M₂ M₃ টেবিল</a>';
+$("#tocHead").textContent="☰ Index — "+cards.length;
+
+/* ---- flags ---- */
+function applyColor(card,color){
+  var id=card.getAttribute("data-id");
+  COLS.concat(["none"]).forEach(function(c){
+    var r=document.getElementById("f"+id+"-"+c);if(!r)return;
+    if(c===color){r.checked=true;r.setAttribute("checked","")}else{r.checked=false;r.removeAttribute("checked")}
+  });
+  if(color==="none")card.removeAttribute("data-flag");else card.setAttribute("data-flag",color);
+  var a=$('#toclist a[data-id="'+id+'"]');if(a)a.className=color==="none"?"":"flagged-"+color;
+}
+g.addEventListener("change",function(e){
+  var r=e.target;if(!r.classList||!r.classList.contains("fr"))return;
+  var card=r.closest(".c");applyColor(card,r.value);ls.set("color_"+card.getAttribute("data-id"),r.value);
+  if($("#filterColor").value!=="all")applyFilter();
+});
+window.resetColors=function(){
+  if(!confirm("সব flag/color মুছে ফেলবেন?"))return;
+  cards.forEach(function(c){applyColor(c,"none");ls.set("color_"+c.getAttribute("data-id"),"none")});
+  applyFilter();
+};
+
+/* ---- search + colour filter ---- */
+function applyFilter(){
+  var sel=$("#filterColor").value,s=q.value.trim().toLowerCase(),shown=0;
+  cards.forEach(function(c){
+    var col=c.getAttribute("data-flag")||"none";
+    var okC=sel==="all"||(sel==="marked"&&col!=="none")||col===sel;
+    var okQ=!s||c.getAttribute("data-search").indexOf(s)>-1;
+    c.hidden=!(okC&&okQ);if(!c.hidden)shown++;
+  });
+  $("#totalCount").textContent=(shown===cards.length)?"Total Cards: "+cards.length:"Showing "+shown+" / "+cards.length+" cards";
+  $("#noRes").hidden=shown>0;
+}
+window.applyFilter=applyFilter;
+q.addEventListener("input",applyFilter);$("#filterColor").addEventListener("change",applyFilter);
+
+/* ---- flagged jump ---- */
+var lastFocused=null;
+function focusCard(card){
+  lastFocused=card;card.scrollIntoView({behavior:"smooth",block:"center"});
+  var o=card.style.boxShadow;card.style.boxShadow="0 0 22px #e67e22";setTimeout(function(){card.style.boxShadow=o},1800);
+}
+function inView(c){var r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+window.jumpFlag=function(dir){
+  var vis=$$("#g > .c").filter(function(c){return !c.hidden});
+  var fl=vis.filter(function(c){return c.getAttribute("data-flag")});
+  if(!fl.length){toast("কোনো flagged card নেই");return}
+  var anchor=-1,i;
+  if(lastFocused&&vis.indexOf(lastFocused)>-1&&inView(lastFocused))anchor=vis.indexOf(lastFocused);
+  else{for(i=0;i<vis.length;i++){if(vis[i].getBoundingClientRect().bottom>150){anchor=i+(dir>0?-.5:.5);break}}}
+  var pick=null,k;
+  if(dir>0){for(k=0;k<fl.length;k++){if(vis.indexOf(fl[k])>anchor){pick=fl[k];break}}if(!pick)pick=fl[0]}
+  else{for(k=fl.length-1;k>=0;k--){if(vis.indexOf(fl[k])<anchor){pick=fl[k];break}}if(!pick)pick=fl[fl.length-1]}
+  focusCard(pick);
+};
+
+/* ---- resume ---- */
+function currentResume(){var v=ls.get("resume");if(v==="none")return null;if(v)return v;var c=$(".c[data-resume]");return c?c.getAttribute("data-id"):null}
+function paintResume(id){
+  cards.forEach(function(c){c.classList.remove("resume");c.removeAttribute("data-resume")});
+  var a=$("#resumeLink");
+  if(id){var c=$('.c[data-id="'+id+'"]');if(c){c.classList.add("resume");c.setAttribute("data-resume","")}a.setAttribute("href","#c"+id)}else a.setAttribute("href","#");
+  $("#trackerValue").textContent=id?"#"+id:"None";
+}
+window.resetResume=function(){if(!confirm("Resume position মুছবেন?"))return;ls.set("resume","none");paintResume(null)};
+window.goToResume=function(){
+  var id=currentResume();if(!id){toast("কোনো Resume position সেভ করা নেই");return false}
+  var c=$('.c[data-id="'+id+'"]');if(!c)return true;c.hidden=false;focusCard(c);return false;
+};
+window.goToNumber=function(){
+  var n=$("#gotoNum").value;if(!n)return;var c=$('.c[data-id="'+n+'"]');
+  if(c){c.hidden=false;focusCard(c)}else toast(n+" পাওয়া যায়নি");
+};
+$("#gotoNum").addEventListener("keydown",function(e){if(e.key==="Enter")goToNumber()});
+$("#autoResume").addEventListener("change",function(){ls.set("autoResume",this.checked?"true":"false")});
+
+/* ---- per-card buttons ---- */
+function foldCard(c,btn){var on=c.classList.toggle("collapsed");var b=btn||c.querySelector('[data-act="fold"]');if(b)b.textContent=on?"Expand":"Collapse"}
+g.addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b)return;var c=b.closest(".c");
+  if(b.getAttribute("data-act")==="resume"){var id=c.getAttribute("data-id");ls.set("resume",id);paintResume(id);toast("Resume saved: #"+id)}
+  else foldCard(c,b);
+});
+
+/* ---- order ---- */
+function rebuild(list,re){list.forEach(function(c){g.appendChild(c)});g.classList.toggle("reordered",!!re)}
+window.originalOrderQ=function(){rebuild(originalOrder,false)};
+window.reverseQ=function(){rebuild($$("#g > .c").reverse(),true)};
+window.shuffleQ=function(){var a=$$("#g > .c");for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}rebuild(a,true)};
+
+/* ---- collapse all ---- */
+var allExpanded=true;
+window.toggleAll=function(){
+  allExpanded=!allExpanded;
+  cards.forEach(function(c){c.classList.toggle("collapsed",!allExpanded);var b=c.querySelector('[data-act="fold"]');if(b)b.textContent=allExpanded?"Collapse":"Expand"});
+  $("#toggleAllBtn").textContent=allExpanded?"Collapse All":"Expand All";
+};
+
+/* ---- theme ---- */
+$("#themeBtn").addEventListener("click",function(){
+  var n=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",n);
+  try{localStorage.setItem("econ-theme",n)}catch(e){}
+});
+
+/* ---- topbar hide on scroll down + progress ---- */
+var lastY=0,ticking=false,bar=$(".topbar"),hovered=null;
+g.addEventListener("mouseover",function(e){hovered=e.target.closest(".c")});
+addEventListener("scroll",function(){
+  if(ticking)return;ticking=true;
+  (window.requestAnimationFrame||function(f){setTimeout(f,16)})(function(){
+    var y=Math.max(window.pageYOffset||0,0),typing=document.activeElement&&document.activeElement.tagName==="INPUT";
+    if(y<80||y<lastY-4||typing)bar.classList.remove("hide");else if(y>lastY+4)bar.classList.add("hide");
+    lastY=y;var h=document.documentElement.scrollHeight-innerHeight;
+    $("#progress").style.width=(h>0?y/h*100:0)+"%";ticking=false;
+  });
+},{passive:true});
+
+/* ---- keys ---- */
+addEventListener("keydown",function(e){
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  var k=(e.key||"").toLowerCase();
+  if(k==="a")scrollBy({top:-300,behavior:"smooth"});
+  else if(k==="d")scrollBy({top:300,behavior:"smooth"});
+  else if(k==="w"&&hovered){e.preventDefault();foldCard(hovered)}
+  else if(k==="r")goToResume();
+  else if(k==="n")jumpFlag(1);
+  else if(k==="p")jumpFlag(-1);
+  else if(k==="/"){e.preventDefault();q.focus()}
+});
+
+/* ---- export (flags / resume / collapsed state baked in) ---- */
+window.exportPage=function(){
+  var clone=document.documentElement.cloneNode(true);
+  var tb=clone.querySelector(".topbar");if(tb)tb.classList.remove("hide");
+  var gg=clone.querySelector("#g");if(gg)gg.classList.remove("reordered");
+  clone.querySelectorAll(".c").forEach(function(c){c.style.boxShadow="";if(!c.getAttribute("style"))c.removeAttribute("style")});
+  var blob=new Blob(["<!DOCTYPE html>\n"+clone.outerHTML],{type:"text/html"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  var n=decodeURIComponent(location.pathname.split("/").pop()||"page.html");
+  a.download=n.replace(/(\.[^.]+)?$/,"_marked$1");a.click();
+};
+
+/* ---- init ---- */
+cards.forEach(function(c){var col=ls.get("color_"+c.getAttribute("data-id"));if(col)applyColor(c,col)});
+var auto=ls.get("autoResume")!=="false";$("#autoResume").checked=auto;
+var rid=currentResume();paintResume(rid);
+applyFilter();
+if(auto&&rid&&!location.hash){setTimeout(function(){var c=$('.c[data-id="'+rid+'"]');if(c){c.scrollIntoView({block:"center"});toast("Auto-resumed at #"+rid)}},150)}
+})();
+</script></body></html>
