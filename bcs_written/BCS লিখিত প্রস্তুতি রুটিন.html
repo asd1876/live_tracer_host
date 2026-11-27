@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BCS লিখিত প্রস্তুতি রুটিন</title>
+<style>
+:root{--bg:#f7f7f4;--card:#fff;--tx:#1d2320;--mu:#68716c;--ac:#0f7b5f;--ac2:#e6f4ef;--bd:#dfe3df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121614;--card:#1b211e;--tx:#e8ece9;--mu:#9aa5a0;--ac:#3fc29a;--ac2:#1f3029;--bd:#2c3631}}
+:root[data-theme="dark"]{--bg:#121614;--card:#1b211e;--tx:#e8ece9;--mu:#9aa5a0;--ac:#3fc29a;--ac2:#1f3029;--bd:#2c3631}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hind Siliguri","Noto Sans Bengali","Kalpurush",system-ui,sans-serif;line-height:1.6}
+.w{max-width:920px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+.sub{color:var(--mu);margin:0 0 14px;font-size:.92rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.bar{height:10px;background:var(--ac2);border-radius:99px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.pm{font-size:.85rem;color:var(--mu)}
+label.t{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;border-top:1px dashed var(--bd)}
+label.t input{margin-top:6px;accent-color:var(--ac);width:17px;height:17px;flex:none}
+label.t input:checked+span{opacity:.55;text-decoration:line-through}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+th,td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--ac2)}
+.tag{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:6px;padding:0 7px;font-size:.8rem;margin-right:4px}
+.note{font-size:.85rem;color:var(--mu);margin-top:10px}
+ul{margin:6px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>📘 BCS লিখিত প্রস্তুতি রুটিন</h1>
+<p class="sub">টপিক ও সাব-টপিক ভিত্তিক চেকলিস্ট · টিক দিলে প্রগ্রেস আপডেট হবে</p>
+<div class="card"><div class="pm" id="tot"></div><div class="bar"><i id="totbar"></i></div></div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+<p class="note">⚠️ মার্ক বণ্টন ও সিলেবাস প্রতি বিসিএস বিজ্ঞপ্তিতে বদলাতে পারে। সর্বশেষ সার্কুলার ও পিএসসির সিলেবাস মিলিয়ে নিন।</p>
+</div>
+<script>
+const D={
+"বাংলা":{"ব্যাকরণ":["ধ্বনি, বর্ণ ও উচ্চারণ রীতি","সন্ধি ও সমাস","প্রত্যয় ও উপসর্গ","পদ ও পদান্তর, কারক-বিভক্তি","বাক্যতত্ত্ব ও বাক্য শুদ্ধি","বানান ও শব্দ শুদ্ধি","বাগধারা, প্রবাদ, এককথায় প্রকাশ"],
+"রচনা অংশ":["ভাব-সম্প্রসারণ","সারমর্ম/সারাংশ","পত্র/আবেদন লিখন","প্রতিবেদন (Report)","রচনা (সমকালীন ও জাতীয় বিষয়)","অনুবাদ (ইংরেজি→বাংলা)"],
+"সাহিত্য":["চর্যাপদ, শ্রীকৃষ্ণকীর্তন ও মধ্যযুগ","মঙ্গলকাব্য, বৈষ্ণব পদাবলি, আরাকান সাহিত্য","আধুনিক কবিতা (মাইকেল–রবীন্দ্র–নজরুল–জীবনানন্দ)","কথাসাহিত্য (উপন্যাস ও ছোটগল্প)","নাটক, প্রবন্ধ ও সাহিত্য সমালোচনা","সাহিত্য সংগঠন, পত্রিকা ও সাহিত্য পুরস্কার"]},
+"English":{"Grammar":["Tense & Subject-Verb Agreement","Voice, Narration, Transformation","Preposition, Article, Right form of verbs","Idioms, Phrases, Synonyms-Antonyms"],
+"Composition":["Precis Writing","Amplification & Paragraph","Report Writing & Letter/Application","Essay (current topics)","Translation (Bangla→English)","Dialogue Writing"],
+"Literature":["English Poetry (Shakespeare–Wordsworth–Keats)","Drama & Novel overview","Literary periods & movements","Literary terms, Authors & Works"]},
+"বাংলাদেশ বিষয়াবলি":{"ইতিহাস ও মুক্তিযুদ্ধ":["প্রাচীন–মধ্যযুগ ও ব্রিটিশ আমল","ভাষা আন্দোলন, ৬ দফা, ১১ দফা, ৬৯ গণঅভ্যুত্থান","৭০-এর নির্বাচন, মুক্তিযুদ্ধ, সেক্টর, মুজিবনগর সরকার","২০২৪ জুলাই গণঅভ্যুত্থান ও পরবর্তী পরিস্থিতি"],
+"ভূগোল ও পরিবেশ":["ভূপ্রকৃতি, নদী, জলবায়ু","প্রাকৃতিক সম্পদ ও দুর্যোগ ব্যবস্থাপনা","জলবায়ু পরিবর্তন ও পরিবেশ সংরক্ষণ"],
+"রাষ্ট্র ও সংবিধান":["সংবিধান (ভাগ, অনুচ্ছেদ, সংশোধনী)","সরকার ব্যবস্থা, সংসদ, বিচার বিভাগ","স্থানীয় সরকার, নির্বাচন কমিশন, সাংবিধানিক সংস্থা","সুশাসন, দুর্নীতি দমন, মানবাধিকার, তথ্য অধিকার"],
+"অর্থনীতি":["জিডিপি, বাজেট, মূল্যস্ফীতি, ব্যাংকিং","কৃষি, শিল্প, আরএমজি, রেমিট্যান্স","পরিকল্পনা (পঞ্চবার্ষিক, রূপকল্প ২০৪১), এসডিজি, মেগা প্রজেক্ট","এলডিসি উত্তরণ"],
+"সমাজ ও সংস্কৃতি":["জনসংখ্যা, নারী-শিশু ও সামাজিক সমস্যা","লোকসংস্কৃতি, উৎসব, শিল্প-সাহিত্য","শিক্ষা, স্বাস্থ্য ও সামাজিক নিরাপত্তা"]},
+"আন্তর্জাতিক বিষয়াবলি":{"সংস্থা ও সংগঠন":["জাতিসংঘ ও বিশেষায়িত সংস্থা","WTO, IMF, বিশ্বব্যাংক, ADB","SAARC, BIMSTEC, ASEAN, BRICS, EU, OIC"],
+"বৈশ্বিক ইস্যু":["জলবায়ু পরিবর্তন ও COP","রোহিঙ্গা সংকট","সন্ত্রাসবাদ, শরণার্থী, মানবাধিকার","প্রযুক্তি, এআই ও বৈশ্বিক অর্থনীতি"],
+"বৈদেশিক সম্পর্ক ও ভূরাজনীতি":["ভারত, চীন, মিয়ানমার, যুক্তরাষ্ট্রের সাথে সম্পর্ক","মধ্যপ্রাচ্য ও চলমান যুদ্ধ-সংঘাত","বিশ্ব ভূগোল ও গুরুত্বপূর্ণ স্থান","চুক্তি, ঘোষণা ও সম্মেলন"]},
+"গণিত ও মানসিক দক্ষতা":{"গণিত":["শতকরা, লাভ-ক্ষতি, সুদ","অনুপাত-সমানুপাত, গড়, সময়-কাজ","বীজগণিত ও সূচক-লগারিদম","জ্যামিতি ও ক্ষেত্রফল-আয়তন","পরিসংখ্যান ও সম্ভাবনা"],
+"মানসিক দক্ষতা":["ধারা, সিরিজ ও কোডিং-ডিকোডিং","রক্ত সম্পর্ক, দিক, ক্রম","যুক্তি (Syllogism), ভেনচিত্র","ডেটা ইন্টারপ্রিটেশন"]},
+"বিজ্ঞান ও ICT":{"সাধারণ বিজ্ঞান":["পদার্থ, রসায়ন, জীববিজ্ঞান মৌলিক ধারণা","আবিষ্কার ও বিজ্ঞানী","স্বাস্থ্য, পুষ্টি, রোগ ও পরিবেশ বিজ্ঞান"],
+"ICT ও প্রযুক্তি":["কম্পিউটার, ইন্টারনেট, নেটওয়ার্ক","সাইবার নিরাপত্তা, ই-গভর্ন্যান্স","এআই, রোবটিক্স, মহাকাশ প্রযুক্তি"]}
+};
+const R=`<div class="card"><h3>🗓️ ১২ সপ্তাহের রোডম্যাপ</h3><div class="sc"><table><tr><th>সপ্তাহ</th><th>ফোকাস</th></tr>
+<tr><td>১–২</td><td>বাংলা ব্যাকরণ + English Grammar</td></tr>
+<tr><td>৩–৪</td><td>বাংলা সাহিত্য + English Literature + রচনা-অংশ শুরু</td></tr>
+<tr><td>৫–৬</td><td>বাংলাদেশ বিষয়াবলি (ইতিহাস, সংবিধান, ভূগোল, অর্থনীতি)</td></tr>
+<tr><td>৭–৮</td><td>আন্তর্জাতিক বিষয়াবলি + কারেন্ট অ্যাফেয়ার্স</td></tr>
+<tr><td>৯</td><td>গণিত, মানসিক দক্ষতা + বিজ্ঞান ও ICT</td></tr>
+<tr><td>১০–১১</td><td>সব বিষয়ে রিভিশন + প্রতিদিন লিখে অনুশীলন</td></tr>
+<tr><td>১২</td><td>ফুল মডেল টেস্ট ×৩, দুর্বল টপিক ঝালাই</td></tr></table></div></div>
+<div class="card"><h3>⏰ দৈনিক রুটিন (নমুনা)</h3><div class="sc"><table><tr><th>সময়</th><th>কাজ</th></tr>
+<tr><td>ভোর ৫:৩০–৮:০০</td><td><span class="tag">নতুন পড়া</span>কঠিন বিষয় (ব্যাকরণ/সংবিধান/গণিত)</td></tr>
+<tr><td>৮:৩০–১১:০০</td><td><span class="tag">নতুন পড়া</span>আজকের নির্ধারিত টপিক</td></tr>
+<tr><td>১১:০০–১২:০০</td><td>বিরতি, গোসল, খাবার</td></tr>
+<tr><td>দুপুর ২:০০–৪:০০</td><td><span class="tag">লেখা</span>সময় ধরে উত্তর লেখা অনুশীলন</td></tr>
+<tr><td>বিকাল ৪:৩০–৫:৩০</td><td>ব্যায়াম/হাঁটা/বিশ্রাম</td></tr>
+<tr><td>সন্ধ্যা ৬:০০–৮:০০</td><td><span class="tag">কারেন্ট</span>পত্রিকা, কারেন্ট অ্যাফেয়ার্স, নোট</td></tr>
+<tr><td>রাত ৯:০০–১১:০০</td><td><span class="tag">রিভিশন</span>দিনের পড়া + আগের টপিক ঝালাই</td></tr></table></div>
+<ul><li>শুক্রবার: সাপ্তাহিক রিভিশন + মডেল টেস্ট</li><li>প্রতিদিন কমপক্ষে ২টি উত্তর হাতে লিখুন</li><li>৭–৮ ঘণ্টা ঘুম নিশ্চিত করুন</li></ul></div>
+<div class="card"><h3>✍️ লিখিত পরীক্ষার টিপস</h3><ul><li>ভূমিকা–মূল অংশ–উপসংহার কাঠামোয় লিখুন</li><li>নম্বর অনুযায়ী উত্তরের দৈর্ঘ্য ঠিক করুন</li><li>সময় ভাগ করে সব প্রশ্ন ধরার চেষ্টা করুন</li><li>বিগত ১০–১৫ বিসিএসের লিখিত প্রশ্ন সমাধান করুন</li></ul></div>`;
+const K="bcs-w-v1";let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+let cur=Object.keys(D)[0];const names=Object.keys(D).concat(["রুটিন"]);
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function stat(sub){let t=0,d=0;for(const g in D[sub])D[sub][g].forEach((_,i)=>{t++;if(S[sub+"|"+g+"|"+i])d++});return[d,t]}
+function render(){
+let tb="";names.forEach(n=>tb+=`<button class="${n==cur?'on':''}" data-n="${n}">${n}</button>`);
+document.getElementById("tabs").innerHTML=tb;
+let T=0,Dn=0;Object.keys(D).forEach(s=>{const[a,b]=stat(s);Dn+=a;T+=b});
+document.getElementById("tot").textContent=`মোট অগ্রগতি: ${Dn}/${T} টপিক (${T?Math.round(Dn/T*100):0}%)`;
+document.getElementById("totbar").style.width=(T?Dn/T*100:0)+"%";
+const v=document.getElementById("view");
+if(cur=="রুটিন"){v.innerHTML=R;return}
+const[a,b]=stat(cur);let h=`<div class="card"><div class="pm">${cur}: ${a}/${b} সম্পন্ন</div><div class="bar"><i style="width:${a/b*100}%"></i></div></div>`;
+for(const g in D[cur]){h+=`<div class="card"><h3>${g}</h3>`;D[cur][g].forEach((t,i)=>{const k=cur+"|"+g+"|"+i;h+=`<label class="t"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}><span>${t}</span></label>`});h+="</div>"}
+v.innerHTML=h}
+document.addEventListener("click",e=>{const n=e.target.dataset&&e.target.dataset.n;if(n){cur=n;render()}});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){S[k]=e.target.checked;save();render()}});
+render();
+</script>
+</body>
+</html>
