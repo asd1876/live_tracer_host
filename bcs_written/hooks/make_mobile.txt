@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""
+Convert the "Hooks" HTML files into a clean, Android/mobile-friendly HTML page.
+
+Usage (run inside the folder that has your .html files):
+    python make_mobile.py                 # converts every *.html here, replaces them, backs up originals
+    python make_mobile.py a.html b.html   # only these files
+    python make_mobile.py -o mobile       # keep originals, write results to folder "mobile"
+
+What it does
+  * Strips junk from "Save page as" files (ad-block <style>s, chrome-extension
+    <script>, saved-from comment, local font links, ...).
+  * Re-reads the content (h1 -> blocks -> meta + numbered hooks + usage note).
+  * Writes a new self-contained file with:
+      - viewport meta (this is what makes Android render at phone width)
+      - large readable Bengali text, comfortable line height
+      - card layout, meta line split into small chips
+      - collapsible cards (+ expand/collapse all)
+      - live search box, tap-to-copy on any hook
+      - automatic dark mode, safe-area padding, no horizontal scroll
+Requires: pip install beautifulsoup4 lxml
+"""
+import argparse
+import html
+import re
+import shutil
+import sys
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+CSS = r"""
+:root{
+  --bg:#f4f5f7; --card:#fff; --ink:#1b1d21; --muted:#6b7280; --line:#e3e6eb;
+  --accent:#b00020; --chip:#eef1f6; --chip-ink:#3a4150; --hook-bg:#fafbfc;
+  --ok:#0a7d3b; --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101215; --card:#1a1d22; --ink:#eceef2; --muted:#9aa3b2; --line:#2a2f37;
+    --accent:#ff6b81; --chip:#262b33; --chip-ink:#c9d0dc; --hook-bg:#15181c;
+    --ok:#4cd07d; --shadow:none;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans Bengali','Hind Siliguri','SolaimanLipi','Kalpurush',system-ui,sans-serif;
+  font-size:17px;line-height:1.75;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
+  overflow-x:hidden;word-wrap:break-word;overflow-wrap:anywhere;
+}
+header.top{
+  position:sticky;top:0;z-index:10;background:var(--bg);
+  padding:10px 14px 8px;border-bottom:1px solid var(--line);
+}
+header.top h1{font-size:1.1rem;line-height:1.4;margin:0 0 8px;text-align:center}
+.tools{display:flex;gap:8px;align-items:center;max-width:760px;margin:0 auto}
+.tools input{
+  flex:1;min-width:0;height:42px;padding:0 14px;border-radius:21px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;
+}
+.tools button{
+  height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-size:.85rem;white-space:nowrap;
+}
+.count{max-width:760px;margin:6px auto 0;font-size:.8rem;color:var(--muted);text-align:center}
+main{max-width:760px;margin:0 auto;padding:12px 12px 80px}
+details.block{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);margin:0 0 14px;overflow:hidden;
+}
+details.block>summary{
+  list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;
+}
+details.block>summary::-webkit-details-marker{display:none}
+.num{
+  flex:none;min-width:34px;height:34px;padding:0 8px;border-radius:17px;background:var(--accent);
+  color:#fff;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;
+}
+.chips{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  background:var(--chip);color:var(--chip-ink);font-size:.78rem;line-height:1.4;
+  padding:3px 10px;border-radius:12px;
+}
+.chev{flex:none;color:var(--muted);transition:transform .2s;margin-top:4px}
+details[open]>summary .chev{transform:rotate(180deg)}
+ol.hooks{list-style:none;margin:0;padding:0 10px 10px;counter-reset:h}
+ol.hooks>li{
+  counter-increment:h;position:relative;background:var(--hook-bg);border:1px solid var(--line);
+  border-radius:12px;padding:12px 14px 10px 40px;margin-top:8px;
+}
+ol.hooks>li::before{
+  content:counter(h);position:absolute;left:12px;top:12px;font-size:.8rem;font-weight:700;color:var(--accent);
+}
+.hook{margin:0;font-size:1.05rem;line-height:1.8}
+.use{margin:6px 0 0;color:var(--muted);font-size:.84rem;line-height:1.55}
+.copy{
+  float:right;margin:0 0 4px 8px;border:0;background:none;color:var(--muted);font-size:1.1rem;padding:2px 6px;
+}
+li.copied{outline:2px solid var(--ok)}
+li.copied .copy{color:var(--ok)}
+.hidden{display:none!important}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+mark{background:#ffe58a;color:#000;border-radius:3px;padding:0 1px}
+#toTop{
+  position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:23px;
+  border:0;background:var(--accent);color:#fff;font-size:1.2rem;box-shadow:0 2px 8px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+@media (min-width:700px){ body{font-size:18px} main{padding-top:20px} }
+@media print{ header.top,#toTop{display:none} details.block{break-inside:avoid;box-shadow:none} }
+"""
+
+JS = r"""
+(function(){
+  var q=document.getElementById('q'), blocks=[].slice.call(document.querySelectorAll('details.block'));
+  var cnt=document.getElementById('count'), empty=document.getElementById('empty');
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function clearMarks(el){
+    [].forEach.call(el.querySelectorAll('mark'),function(m){m.replaceWith(document.createTextNode(m.textContent));});
+    el.normalize();
+  }
+  function markText(el,re){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,list=[];
+    while(n=w.nextNode()) if(re.test(n.nodeValue)) list.push(n);
+    list.forEach(function(n){
+      var f=document.createDocumentFragment(),t=n.nodeValue,last=0,m;
+      re.lastIndex=0;
+      while((m=re.exec(t))){
+        f.appendChild(document.createTextNode(t.slice(last,m.index)));
+        var k=document.createElement('mark');k.textContent=m[0];f.appendChild(k);
+        last=m.index+m[0].length; if(m[0].length===0)break;
+      }
+      f.appendChild(document.createTextNode(t.slice(last)));
+      n.parentNode.replaceChild(f,n);
+    });
+  }
+  function filter(){
+    var term=q.value.trim(), shown=0, total=0, re=null;
+    if(term) re=new RegExp(esc(term),'gi');
+    blocks.forEach(function(b){
+      clearMarks(b);
+      var items=[].slice.call(b.querySelectorAll('ol.hooks>li')), any=false;
+      var metaHit=re && re.test(b.querySelector('summary').textContent); if(re)re.lastIndex=0;
+      items.forEach(function(li){
+        total++;
+        var hit=!re || metaHit || (re.lastIndex=0, re.test(li.textContent));
+        if(re)re.lastIndex=0;
+        li.classList.toggle('hidden',!hit);
+        if(hit){any=true;shown++;}
+      });
+      b.classList.toggle('hidden',!any);
+      if(re&&any){b.open=true;markText(b,new RegExp(esc(term),'gi'));}
+    });
+    cnt.textContent = term ? (shown+' / '+total) : (blocks.length+' ব্লক · '+total+' হুক');
+    empty.classList.toggle('hidden',shown>0);
+  }
+  var t; q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(filter,150);});
+  var all=document.getElementById('toggleAll'), openAll=false;
+  all.addEventListener('click',function(){
+    openAll=!openAll; blocks.forEach(function(b){b.open=openAll;});
+    all.textContent=openAll?'সব বন্ধ':'সব খুলুন';
+  });
+  document.addEventListener('click',function(e){
+    var li=e.target.closest&&e.target.closest('ol.hooks>li'); if(!li)return;
+    if(window.getSelection&&String(window.getSelection()))return; // user is selecting text
+    var txt=li.querySelector('.hook').textContent.trim();
+    function done(){li.classList.add('copied');setTimeout(function(){li.classList.remove('copied');},900);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,fallback);}
+    else fallback();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity=0;
+      document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(_){}
+      document.body.removeChild(ta);
+    }
+  });
+  var up=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){up.classList.toggle('show',window.scrollY>600);},{passive:true});
+  up.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  filter();
+})();
+"""
+
+
+def clean(text: str) -> str:
+    return re.sub(r"\s+", " ", text or "").strip()
+
+
+def parse(path: Path):
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    soup = BeautifulSoup(raw, "lxml")
+    body = soup.body or soup
+    h1 = body.find("h1")
+    title = clean(h1.get_text()) if h1 else clean(soup.title.get_text() if soup.title else path.stem)
+    blocks = []
+    for div in body.find_all("div", class_="block"):
+        meta_p = div.find("p", class_="meta")
+        meta = clean(meta_p.get_text()) if meta_p else ""
+        items = []
+        for li in div.find_all("li"):
+            hook = li.find("p", class_="hook")
+            use = li.find("p", class_="use")
+            if not hook:
+                continue
+            items.append((clean(hook.get_text()), clean(use.get_text()) if use else ""))
+        if items:
+            blocks.append((meta, items))
+    return title, blocks
+
+
+def render(title: str, blocks) -> str:
+    e = html.escape
+    out = []
+    for i, (meta, items) in enumerate(blocks, 1):
+        parts = [p.strip() for p in meta.split("|") if p.strip()]
+        num = i
+        if parts and parts[0].startswith("#"):
+            num = parts.pop(0)
+        else:
+            num = f"#{i}"
+        chips = "".join(f'<span class="chip">{e(p)}</span>' for p in parts)
+        lis = "".join(
+            f'<li><button class="copy" aria-label="কপি" tabindex="-1">⧉</button>'
+            f'<p class="hook">{e(h)}</p>' + (f'<p class="use">{e(u)}</p>' if u else "") + "</li>"
+            for h, u in items
+        )
+        # first card open, rest collapsed -> quick scroll on phones
+        op = " open" if i == 1 else ""
+        out.append(
+            f'<details class="block"{op}><summary><span class="num">{e(str(num))}</span>'
+            f'<span class="chips">{chips}</span><span class="chev">▾</span></summary>'
+            f'<ol class="hooks">{lis}</ol></details>'
+        )
+    return f"""<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b00020">
+<title>{e(title)}</title>
+<style>{CSS}</style>
+</head>
+<body>
+<header class="top">
+  <h1>{e(title)}</h1>
+  <div class="tools">
+    <input id="q" type="search" placeholder="খুঁজুন…" autocomplete="off" enterkeyhint="search">
+    <button id="toggleAll" type="button">সব খুলুন</button>
+  </div>
+  <div class="count" id="count"></div>
+</header>
+<main>
+{chr(10).join(out)}
+<p class="empty hidden" id="empty">কিছু পাওয়া যায়নি</p>
+</main>
+<button id="toTop" type="button" aria-label="উপরে">↑</button>
+<script>{JS}</script>
+</body>
+</html>
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("files", nargs="*", type=Path, help="HTML files (default: all *.html in current folder)")
+    ap.add_argument("-o", "--out", type=Path, help="write to this folder instead of replacing originals")
+    ap.add_argument("--no-backup", action="store_true", help="do not keep a copy of originals")
+    a = ap.parse_args()
+    files = a.files or sorted(Path.cwd().glob("*.html"))
+    if not files:
+        print("No .html files found in this folder.")
+        return
+    backup = Path.cwd() / "original_backup"
+    for f in files:
+        if "__MOBILE__" in f.read_text(encoding="utf-8", errors="ignore")[:3000]:
+            print(f"skip (already converted): {f.name}")
+            continue
+        title, blocks = parse(f)
+        if not blocks:
+            print(f"!! {f.name}: no blocks found", file=sys.stderr)
+            continue
+        result = render(title, blocks).replace("<head>", "<head>\n<!-- __MOBILE__ -->", 1)
+        if a.out:
+            a.out.mkdir(parents=True, exist_ok=True)
+            dest = a.out / f.name
+        else:
+            dest = f
+            if not a.no_backup:
+                backup.mkdir(exist_ok=True)
+                shutil.copy2(f, backup / f.name)
+        dest.write_text(result, encoding="utf-8")
+        n = sum(len(b[1]) for b in blocks)
+        print(f"OK {f.name}: {len(blocks)} blocks, {n} hooks -> {dest}")
+
+
+if __name__ == "__main__":
+    main()
