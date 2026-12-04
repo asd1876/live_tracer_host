@@ -43,6 +43,30 @@ def human_size(n):
         n /= 1024
 
 
+def folder_size(root, skip=()):
+    """Real size of everything under root (ignored/hidden files included).
+
+    Returns (apparent_bytes, size_on_disk_bytes). 'Apparent' matches what a file
+    manager shows as Size; 'on disk' counts whole allocated blocks/clusters.
+    """
+    apparent = disk = 0
+    for dirpath, _dirs, names in os.walk(root, followlinks=False, onerror=lambda e: None):
+        for name in names:
+            fp = os.path.join(dirpath, name)
+            if Path(fp).resolve() in skip:
+                continue
+            try:
+                st = os.lstat(fp)
+            except OSError:
+                continue
+            if os.path.islink(fp):
+                continue
+            apparent += st.st_size
+            blocks = getattr(st, "st_blocks", None)
+            disk += blocks * 512 if blocks is not None else -(-st.st_size // 4096) * 4096
+    return apparent, disk
+
+
 def load_ignore(root, extra, use_default):
     patterns = list(DEFAULT_IGNORE) if use_default else []
     patterns += extra
@@ -204,6 +228,9 @@ a.download { display:inline-flex; align-items:center; gap:5px; flex-shrink:0;
 a.download:hover { background:var(--accent); border-color:var(--accent); color:var(--bg); }
 mark { background:var(--mark); color:inherit; border-radius:2px; }
 .empty { color:var(--muted); padding:24px 8px; display:none; }
+.total { margin-top:20px; padding:12px 8px; border-top:1px solid var(--line); color:var(--muted);
+  font-size:.875rem; display:flex; flex-wrap:wrap; gap:4px 16px; justify-content:space-between; }
+.total strong { color:var(--fg); }
 @media (max-width:560px) { .date, a.download span { display:none; } ul { padding-left:14px; } }
 @media (prefers-reduced-motion: reduce) { summary::before { transition:none; } }
 </style>
@@ -226,6 +253,7 @@ mark { background:var(--mark); color:inherit; border-radius:2px; }
 </div>
 <div id="tree">__TREE__</div>
 <div class="empty" id="empty">No files match your search. Try a shorter term or clear the search box.</div>
+__TOTAL__
 </main>
 <script>
 (function () {
@@ -236,6 +264,12 @@ mark { background:var(--mark); color:inherit; border-radius:2px; }
   const total = files.length;
   let saved = null, timer;
 
+  function fmt(n) {
+    const u = ['B', 'KB', 'MB', 'GB', 'TB']; let i = 0;
+    while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+    return (i ? n.toFixed(1) : Math.round(n)) + ' ' + u[i];
+  }
+
   function setStatus(n, searching) {
     status.textContent = searching ? n + ' of ' + total + ' files match' : total + ' files';
   }
@@ -244,11 +278,13 @@ mark { background:var(--mark); color:inherit; border-radius:2px; }
     const term = q.value.trim().toLowerCase();
     const words = term.split(/\\s+/).filter(Boolean);
     if (words.length && !saved) saved = dirs.map(d => d.firstChild.open);
-    let shown = 0;
+    let shown = 0, bytes = 0;
     files.forEach(li => {
       const ok = words.every(w => li.dataset.path.includes(w));
-      li.hidden = !ok; if (ok) shown++;
+      li.hidden = !ok; if (ok) { shown++; bytes += +li.dataset.size; }
     });
+    const ms = document.getElementById('matchSize');
+    if (ms) ms.textContent = words.length ? 'Matching files: ' + fmt(bytes) : '';
     dirs.forEach(li => {
       const has = !words.length || li.querySelector('li.file:not([hidden])');
       li.hidden = !has;
@@ -306,15 +342,26 @@ def generate(args):
         return sum(1 + count_dirs(d) for d in node["dirs"])
 
     n_dirs = count_dirs(tree)
+    indexed_size = sum(f["size"] for f in tree["files"]) + sum(d["size"] for d in tree["dirs"])
+    real_size, disk_size = folder_size(root, skip={output})
+    total_html = (
+        f'<footer class="total" id="total"><span>Total size of repo (all files, incl. ignored/hidden): '
+        f'<strong>{human_size(real_size)}</strong> ({real_size:,} bytes) · '
+        f'size on disk: <strong>{human_size(disk_size)}</strong></span>'
+        f'<span>Listed above: {human_size(indexed_size)} ({n_files} files in {n_dirs} folders)</span>'
+        f'<span id="matchSize"></span></footer>'
+        if args.sizes else ""
+    )
     title = args.title or f"{root.name} index"
     summary = (f"{n_files} files in {n_dirs} folders · generated "
                f"{datetime.now():%Y-%m-%d %H:%M}")
     page = (TEMPLATE
             .replace("__TITLE__", html.escape(title))
             .replace("__SUMMARY__", html.escape(summary))
-            .replace("__TREE__", render(tree, output.parent, args)))
+            .replace("__TREE__", render(tree, output.parent, args))
+            .replace("__TOTAL__", total_html))
     output.write_text(page, encoding="utf-8")
-    print(f"Wrote {output} ({n_files} files, {n_dirs} folders)")
+    print(f"Wrote {output} ({n_files} files, {n_dirs} folders, repo {human_size(real_size)}, on disk {human_size(disk_size)}, listed {human_size(indexed_size)})")
 
 
 def main():
