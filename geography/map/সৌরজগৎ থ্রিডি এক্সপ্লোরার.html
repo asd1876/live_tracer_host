@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সৌরজগৎ থ্রিডি এক্সপ্লোরার</title>
+<meta name="claude:search" content="An interactive 3D solar system explorer in Bengali, built with Three.js and procedural textures. Click any planet, the Moon, the asteroid belt or Halley's comet and the camera flies in and tracks it while a side panel shows Bengali facts from the SSC geography textbook. Drag to orbit, scroll to zoom, change orbit speed, pause, and toggle orbits and labels. Space-themed, like a planetarium or a Google Earth for planets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#03040a;--ink:#eef1f8;--mute:#9aa3b8;--line:rgba(255,255,255,.14);--glass:rgba(4,8,20,.78);--gold:#f2c46d;--gold2:#ffdf9e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri","Noto Sans Bengali","Vrinda",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.glass{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block}
+#loader{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#14111f 0,#03040a 70%);z-index:50;transition:opacity .8s}
+#loader div{text-align:center}
+#loader b{display:block;font-size:clamp(28px,5vw,44px);line-height:1.1;color:var(--gold2);font-weight:700}
+#loader span{color:var(--mute);font-size:15px}
+#loader i{display:block;width:220px;height:3px;margin:18px auto 0;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+#loader i em{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+</style>
+<div id="stage"></div>
+<div id="loader"><div><b>সৌরজগৎ থ্রিডি এক্সপ্লোরার</b><span id="ldt">মহাকাশ প্রস্তুত হচ্ছে…</span><i><em id="ldb"></em></i></div></div>
+
+<style>
+#labels{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.lab{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:rgba(5,9,22,.55);color:#dfe5f2;font-size:13px;font-weight:500;padding:1px 9px 2px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,.12);transition:background .2s,color .2s,border-color .2s;will-change:transform}
+.lab::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:8px;background:rgba(255,255,255,.35)}
+.lab.hov,.lab:hover{background:var(--gold);color:#1b1305;border-color:var(--gold)}
+.lab.on{background:#fff;color:#0a0f1e;border-color:#fff}
+.lab.sm{font-size:12px;padding:0 7px}
+.lab em{font-style:normal;margin-left:6px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.16);font-size:11.5px;font-weight:600}
+.lab.on em,.lab.hov em{background:rgba(0,0,0,.15)}
+.lab.mlab{font-size:12px;padding:0 7px;background:rgba(5,9,22,.45);color:#d3daea;pointer-events:none}
+.lab.mlab::after{height:5px}
+body.nolab .lab{display:none!important}
+body.nonum .lab em{display:none}
+body.nonum .hn{display:none}
+</style>
+<div id="labels"></div>
+
+<style>
+header{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:10;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;pointer-events:auto;align-self:flex-start;padding:8px 16px 8px 10px;border-radius:16px}
+.brand .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 35% 35%,#ffe7a8,#e3a43c 60%,#8a5a12);color:#2a1a02}
+.brand .logo svg{width:24px;height:24px}
+.brand h1{margin:0;font-size:clamp(17px,2.4vw,22px);line-height:1.15;font-weight:700}
+.brand p{margin:0;color:var(--mute);font-size:13px}
+#pills{display:flex;gap:6px;overflow-x:auto;pointer-events:auto;padding:6px;border-radius:999px;scrollbar-width:none;align-self:flex-start;max-width:100%;scroll-snap-type:x proximity}
+#pills::-webkit-scrollbar{display:none}
+.pill{flex:none;display:flex;align-items:center;gap:7px;border:1px solid transparent;background:transparent;border-radius:999px;padding:6px 13px;font-size:15px;font-weight:500;min-height:38px;color:#d6dced;transition:background .2s,border-color .2s;scroll-snap-align:start}
+.pill i{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+.pill:hover{background:rgba(255,255,255,.08)}
+.pill.on{background:rgba(242,196,109,.16);border-color:rgba(242,196,109,.6);color:#fff}
+.pill.hint{animation:pulse 1.6s ease-in-out 4}
+@keyframes pulse{50%{background:rgba(242,196,109,.28)}}
+</style>
+<header>
+  <div class="brand glass">
+    <div class="logo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10.5" ry="4" transform="rotate(-20 12 12)"/></svg></div>
+    <div><h1>সৌরজগৎ থ্রিডি এক্সপ্লোরার</h1><p>যেকোনো জ্যোতিষ্কে ক্লিক করুন — ক্যামেরা উড়ে গিয়ে কাছ থেকে দেখাবে</p></div>
+  </div>
+  <nav id="pills" class="glass" aria-label="দ্রুত যান"></nav>
+</header>
+
+<style>
+.ctrl{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;border-radius:18px;max-width:calc(100% - 24px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:15px;font-weight:500}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn.tog.on{background:rgba(120,170,255,.16);border-color:rgba(140,180,255,.5)}
+.btn.primary{background:var(--gold);color:#1d1404;border-color:var(--gold);font-weight:600}
+.btn.primary:hover{background:var(--gold2)}
+.spd{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);font-size:15px}
+.spd input{width:130px;accent-color:var(--gold);height:28px}
+.spd output{min-width:3.2em;font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:600}
+#hint{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:4;color:rgba(220,228,245,.55);font-size:13px;text-align:right;pointer-events:none;transition:opacity .3s}
+body.drawer #hint{opacity:0}
+@media (max-width:760px){
+  .brand p{display:none}
+  .spd input{width:90px}
+  .btn{padding:0 11px}
+  .btn span.t{display:none}
+  #hint{display:none}
+  body.drawer .ctrl{display:none}
+}
+</style>
+<div class="ctrl glass">
+  <button class="btn" id="play" aria-label="পজ"><svg class="i" viewBox="0 0 24 24" id="playIco"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span class="t" id="playTxt">পজ</span></button>
+  <label class="spd"><svg class="i" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span class="t">গতি</span><input type="range" id="spd" min="0" max="5" step="0.1" value="1" aria-label="কক্ষপথ গতি"><output id="spdv">১.০x</output></label>
+  <button class="btn tog on" id="tOrb" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="3" r="1.6" fill="currentColor"/></svg><span>কক্ষপথ</span></button>
+  <button class="btn tog on" id="tLab" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1" fill="currentColor"/></svg><span>নাম</span></button>
+  <button class="btn tog on" id="tNum" aria-pressed="true" title="নামের পাশে উপগ্রহের সংখ্যা দেখান বা লুকান"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="19" cy="6" r="2"/><circle cx="18" cy="17" r="1.5"/></svg><span>উপগ্রহ সংখ্যা</span></button>
+  <button class="btn primary" id="reset"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2"/></svg><span>সৌরজগৎ ভিউ</span></button>
+</div>
+<div id="hint">টেনে ঘোরান · স্ক্রল বা পিঞ্চ করে জুম<br><span class="hn">নামের পাশের সংখ্যা = উপগ্রহের সংখ্যা<br></span>দূরত্ব ও আকার বাস্তব অনুপাতে নয়</div>
+
+<style>
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(410px,100%);z-index:20;background:rgba(2,6,23,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-left:1px solid rgba(255,255,255,.15);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+body.drawer #drawer{transform:none}
+.dh{position:relative;padding:22px 22px 16px;border-bottom:1px solid rgba(255,255,255,.08);flex:none}
+.dh .sw{position:absolute;inset:0;opacity:.35;pointer-events:none}
+.dh h2{position:relative;margin:0;font-size:clamp(30px,4vw,40px);line-height:1.05;font-weight:700}
+.dh h2 small{font-size:.5em;font-weight:500;color:var(--mute);margin-left:6px}
+.dh p{position:relative;margin:8px 0 0;color:var(--gold2);font-weight:500;font-size:15px}
+.dx{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);display:grid;place-items:center;z-index:2}
+.db{overflow-y:auto;padding:16px 22px 24px;flex:1;overscroll-behavior:contain}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.st{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.st span{display:block;font-size:13px;color:var(--mute);line-height:1.3}
+.st b{display:block;font-size:16px;font-weight:600;line-height:1.35;margin-top:3px}
+.db h3{margin:18px 0 8px;font-size:17px;font-weight:600;color:#fff}
+.db p.d{margin:0;color:#d5dbea;font-size:16px}
+.db ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.db li{position:relative;padding-left:20px;color:#d5dbea;font-size:15.5px}
+.db li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--acc,var(--gold))}
+.mb{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mb b{font-size:44px;line-height:1;font-weight:700;color:var(--acc)}
+.mb span{color:var(--mute);font-size:15px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 8px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.24)}
+.dots i.m{background:var(--acc);width:9px;height:9px;margin-top:-1px}
+.mn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.mn span{font-size:14px;padding:2px 10px;border-radius:999px;border:1px solid var(--acc);color:#fff}
+.cap{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+.bars{display:grid;gap:5px;margin-top:4px}
+.bar{display:grid;grid-template-columns:5.2em minmax(0,1fr) 2.6em;align-items:center;gap:8px;font-size:14px;color:#c4cbdc}
+.bar s{display:block;height:9px;border-radius:5px;background:rgba(255,255,255,.22);min-width:3px;text-decoration:none}
+.bar s.z{background:transparent;border:1px dashed rgba(255,255,255,.3);width:9px!important}
+.bar b{font-weight:600;text-align:right}
+.bar.cur{color:#fff;font-weight:600}.bar.cur s{background:var(--acc)}
+.note{margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(242,196,109,.08);border:1px solid rgba(242,196,109,.25);font-size:14.5px;color:#eadbb8}
+.note b{color:var(--gold2)}
+.df{display:flex;gap:8px;padding:12px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08);flex:none}
+.df .btn{flex:1;justify-content:center}
+@media (max-width:760px){
+  #drawer{top:auto;width:100%;height:62vh;border-left:0;border-top:1px solid rgba(255,255,255,.15);border-radius:20px 20px 0 0;transform:translateY(105%)}
+  .dh{padding:18px 18px 12px}.db{padding:14px 18px 20px}.df{padding-left:18px;padding-right:18px}
+}
+</style>
+<aside id="drawer" aria-live="polite">
+  <button class="dx" id="dclose" aria-label="বন্ধ করুন"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="dh"><div class="sw" id="dsw"></div><h2 id="dt"></h2><p id="dc"></p></div>
+  <div class="db" id="dbody"></div>
+  <div class="df">
+    <button class="btn" id="dprev"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span id="dprevT"></span></button>
+    <button class="btn" id="dnext"><span id="dnextT"></span><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</aside>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+{
+const bn = s => String(s).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const $ = id => document.getElementById(id);
+
+/* ---------------- Bengali data ---------------- */
+const STD = ['সূর্য থেকে গড় দূরত্ব','ব্যাস','সূর্য প্রদক্ষিণকাল','নিজ অক্ষে আবর্তন','গড় তাপমাত্রা','উপগ্রহ'];
+const S = (...v) => v.map((x,i)=>[STD[i],x]);
+const INFO = {
+ sun:{bn:'সূর্য',en:'Sun',col:'#ffb43a',cls:'নক্ষত্র — সৌরজগতের কেন্দ্র',
+  stats:[['পৃথিবী থেকে গড় দূরত্ব','প্রায় ১৫ কোটি কি.মি.'],['ব্যাস','প্রায় ১৪,০০,০০০ কি.মি.'],['গ্যালাক্সি প্রদক্ষিণ','২০ কোটি বছরে একবার'],['নিজ অক্ষে আবর্তন','প্রায় ২৫ দিন'],['পৃষ্ঠের তাপমাত্রা','প্রায় ৫,৭০০° সে.'],['কেন্দ্রের তাপমাত্রা','৮–৪০ মিলিয়ন° সে.']],
+  desc:'সূর্য সৌরজগতের কেন্দ্রে থাকা একটি মাঝারি আয়তনের নক্ষত্র। এর নিজস্ব আলো ও তাপ আছে। গ্রহ, উপগ্রহ, গ্রহাণু ও ধূমকেতু সবাই একে কেন্দ্র করে উপবৃত্তাকার পথে ঘোরে।',
+  facts:['আয়তনে পৃথিবীর চেয়ে প্রায় ১৩ লক্ষ গুণ বড়','নিজ অক্ষে প্রায় ২৫ দিনে একবার আবর্তন করে','নিজ গ্যালাক্সির চারদিকে ২০ কোটি বছরে একবার প্রদক্ষিণ করে','বিকিরিত তাপের মাত্র ২০০ কোটি ভাগের ১ ভাগ পৃথিবীতে আসে — তাতেই উদ্ভিদ ও প্রাণী বেঁচে থাকে']},
+ mercury:{bn:'বুধ',en:'Mercury',col:'#b9aea2',cls:'পার্থিব গ্রহ — সূর্যের নিকটতম ও ক্ষুদ্রতম',
+  stats:S('প্রায় ৫.৮ কোটি কি.মি.','৪,৮৫০ কি.মি.','৮৮ দিন','প্রায় ৫৯ দিন','দিনে প্রায় ৪০০° সে., রাতে হিমাঙ্কের নিচে','নেই'),
+  desc:'বুধ সূর্যের সবচেয়ে কাছের এবং সৌরজগতের সবচেয়ে ছোট গ্রহ। উল্লেখযোগ্য বায়ুমণ্ডল না থাকায় এটি তাপ ধরে রাখতে পারে না, তাই দিন ও রাতের তাপমাত্রায় বিশাল পার্থক্য।',
+  facts:['সূর্যকে একবার ঘুরে আসতে লাগে মাত্র ৮৮ দিন','বায়ুমণ্ডল, পানি ও জীবজন্তু নেই','চাঁদের মতো অসংখ্য গর্তে ভরা পৃষ্ঠ','কোনো উপগ্রহ নেই']},
+ venus:{bn:'শুক্র',en:'Venus',col:'#e8c98a',cls:'পার্থিব গ্রহ — সবচেয়ে উত্তপ্ত গ্রহ',
+  stats:S('প্রায় ১০.৮ কোটি কি.মি.','প্রায় ১২,১০০ কি.মি.','২২৫ দিন','২৪৩ দিন (উল্টো দিকে)','প্রায় ৪৬৫° সে.','নেই'),
+  desc:'শুক্র আকারে প্রায় পৃথিবীর মতো। কিন্তু ঘন কার্বন ডাই-অক্সাইডের বায়ুমণ্ডল ও মেঘ তাপ আটকে রাখে, তাই বুধের চেয়ে দূরে থেকেও এটি সৌরজগতের সবচেয়ে উত্তপ্ত গ্রহ।',
+  facts:['ভোররাতে পূর্ব আকাশে একে বলা হয় ‘শুকতারা’','সন্ধ্যায় পশ্চিম আকাশে একে বলা হয় ‘সন্ধ্যাতারা’','চাঁদের পর রাতের আকাশের সবচেয়ে উজ্জ্বল জ্যোতিষ্ক','অধিকাংশ গ্রহের উল্টো দিকে নিজ অক্ষে ঘোরে','কোনো উপগ্রহ নেই']},
+ earth:{bn:'পৃথিবী',en:'Earth',col:'#4ea3ff',cls:'পার্থিব গ্রহ — আদর্শ গ্রহ',
+  stats:S('প্রায় ১৫ কোটি কি.মি.','প্রায় ১৩,০০০ কি.মি.','৩৬৫ দিন ৫ ঘণ্টা ৪৮ মিনিট ৪৬ সেকেন্ড','প্রায় ২৪ ঘণ্টা','প্রায় ১৫° সে.','১টি (চাঁদ)'),
+  desc:'পৃথিবীকে বলা হয় আদর্শ গ্রহ, কারণ একমাত্র এখানেই উদ্ভিদ ও প্রাণীর বসবাসের উপযোগী পরিবেশ আছে — তরল পানি, অক্সিজেনসমৃদ্ধ বায়ুমণ্ডল ও সহনীয় তাপমাত্রা।',
+  facts:['সূর্য থেকে দূরত্বের দিক থেকে তৃতীয় গ্রহ','অক্ষ প্রায় ২৩.৫° হেলে আছে — এ কারণেই ঋতু পরিবর্তন হয়','পৃষ্ঠের প্রায় ৭১% পানিতে ঢাকা','একমাত্র উপগ্রহ চাঁদ']},
+ moon:{bn:'চাঁদ',en:'Moon',col:'#d9d6cf',cls:'উপগ্রহ — পৃথিবীর একমাত্র উপগ্রহ',
+  stats:[['পৃথিবী থেকে গড় দূরত্ব','৩,৮১,৫০০ কি.মি.'],['ব্যাস','৩,৪৭৫ কি.মি.'],['পৃথিবী প্রদক্ষিণ','প্রায় ২৯.৫ দিন (চান্দ্রমাস)'],['নিজ অক্ষে আবর্তন','প্রায় ২৭.৩ দিন'],['তাপমাত্রা','আলোকিত পিঠে ১০০° সে.-এর বেশি, অন্ধকার পিঠে হিমাঙ্কের ১৫০° নিচে'],['প্রথম মানুষের অবতরণ','২১ জুলাই ১৯৬৯']],
+  desc:'চাঁদের নিজস্ব আলো নেই; সূর্যের আলোয় এটি আলোকিত হয়। এখানে পানি, বায়ু, উদ্ভিদ বা প্রাণী নেই। নিজ অক্ষে ও পৃথিবীর চারদিকে প্রায় একই সময়ে ঘোরে বলে আমরা সবসময় চাঁদের একই পিঠ দেখি।',
+  facts:['১৯৬৯ সালের ২১ জুলাই প্রথম মানুষ চাঁদে অবতরণ করে','সবচেয়ে বড় গহ্বরের নাম ‘ক্লেভিউস’','সমতলভূমি, পাহাড়-পর্বত ও বিশাল গর্তে ভরা পৃষ্ঠ','বায়ুমণ্ডল নেই বলে চাঁদের আকাশ দিনে-রাতে একই রকম কালো'],
+  note:'পাঠ্যবইয়ে গড় দূরত্ব ৩,৮১,৫০০ কি.মি. লেখা; আধুনিক পরিমাপে তা প্রায় ৩,৮৪,৪০০ কি.মি.।'},
+ mars:{bn:'মঙ্গল',en:'Mars',col:'#e0673a',cls:'পার্থিব গ্রহ — লাল গ্রহ',
+  stats:S('২২.৮ কোটি কি.মি.','৬,৭৮৭ কি.মি.','৬৮৭ দিন','প্রায় ২৪ ঘণ্টা ৩৭ মিনিট','প্রায় −৬০° সে. (দিনে সর্বোচ্চ ~২০° সে.)','২টি (ফোবস ও ডিমোস)'),
+  desc:'মাটিতে আয়রন অক্সাইড (মরিচা) বেশি থাকায় মঙ্গলকে লাল দেখায়। এর মাটি লাল ও শুষ্ক; পাতলা বায়ুমণ্ডলে কার্বন ডাই-অক্সাইড, নাইট্রোজেন, আর্গন ও সামান্য অক্সিজেন আছে।',
+  facts:['সৌরজগতের বৃহত্তম আগ্নেয়গিরি ‘নিকস অলিম্পিকা’ (অলিম্পাস মন্স) মঙ্গলে অবস্থিত','উপগ্রহ ফোবস ৭ ঘণ্টা ৩৯ মিনিট ১৪ সেকেন্ডে মঙ্গলকে একবার ঘোরে','উপগ্রহ ডিমোস ৩০ ঘণ্টা ১৭ মিনিট ৫৫ সেকেন্ডে একবার ঘোরে','দুই মেরুতে বরফের টুপি দেখা যায়']},
+ jupiter:{bn:'বৃহস্পতি',en:'Jupiter',col:'#d8a26e',cls:'গ্যাসীয় দৈত্য — গ্রহরাজ',
+  stats:S('প্রায় ৭৭ কোটি কি.মি.','প্রায় ১,৪৩,০০০ কি.মি.','প্রায় ১২ বছর','প্রায় ৯ ঘণ্টা ৫৬ মিনিট','প্রায় −১১০° সে. (মেঘের উপরিভাগ)','৯৫টি'),
+  desc:'বৃহস্পতি সৌরজগতের বৃহত্তম গ্রহ, তাই একে ‘গ্রহরাজ’ বলা হয়। আয়তনে এটি পৃথিবীর চেয়ে প্রায় ১,৩০০ গুণ বড়। এর বায়ুমণ্ডলে হাইড্রোজেন, হিলিয়াম, মিথেন ও অ্যামোনিয়া রয়েছে।',
+  facts:['মেঘের ডোরাকাটা বলয় আর ‘বৃহৎ লাল দাগ’ — পৃথিবীর চেয়েও বড় এক বিশাল ঝড়','সব গ্রহের মধ্যে সবচেয়ে দ্রুত নিজ অক্ষে ঘোরে','চারটি বড় গ্যালিলীয় উপগ্রহ: আইও, ইউরোপা, গ্যানিমিড ও ক্যালিস্টো','গ্যানিমিড সৌরজগতের বৃহত্তম উপগ্রহ'],
+  note:'পাঠ্যবই অনুযায়ী উপগ্রহ ১৬টি; বর্তমানে নিশ্চিত উপগ্রহের সংখ্যা ৯৫।'},
+ saturn:{bn:'শনি',en:'Saturn',col:'#f2c46d',cls:'গ্যাসীয় দৈত্য ও বলয়যুক্ত গ্রহ',
+  stats:S('১৪৩ কোটি কি.মি.','প্রায় ১,২০,০০০ কি.মি.','২৯.৫ বছর','প্রায় ১০ ঘণ্টা ৩৩ মিনিট','প্রায় −১৪০° সে.','২৭৪টি (বৃহত্তম টাইটান)'),
+  desc:'শনি সৌরজগতের দ্বিতীয় বৃহত্তম এবং সবচেয়ে দৃষ্টিনন্দন গ্রহ। বরফ, ধূলিকণা ও শিলাখণ্ডে তৈরি উজ্জ্বল বলয় একে ঘিরে রেখেছে। এর গড় ঘনত্ব পানির চেয়েও কম — যথেষ্ট বড় সমুদ্র থাকলে শনি তাতে ভেসে থাকত।',
+  facts:['বলয়গুলো লক্ষাধিক কি.মি. চওড়া, কিন্তু বেশিরভাগ জায়গায় পুরুত্ব ১ কি.মি.-এরও কম','A ও B বলয়ের মাঝের অন্ধকার ফাঁকটির নাম ‘ক্যাসিনি বিভাজিকা’ — থ্রিডি মডেলে খুঁজে দেখুন','বলয়ের ওপর শনির ছায়া আর গ্রহের গায়ে বলয়ের ছায়া — দুটোই এখানে দেখা যায়','সবচেয়ে বড় উপগ্রহ টাইটান; এর ঘন বায়ুমণ্ডল আছে','অক্ষ প্রায় ২৬.৭° হেলে আছে, তাই পৃথিবী থেকে বলয়ের কোণ বছরভেদে বদলায়'],
+  note:'পাঠ্যবইয়ে প্রদক্ষিণকাল ২৯ বছর লেখা। ২০২৩ সালে উপগ্রহ ছিল ১৪৬টি; ২০২৫ সালে আরও ১২৮টি স্বীকৃত হয়ে মোট দাঁড়িয়েছে ২৭৪টিতে।'},
+ uranus:{bn:'ইউরেনাস',en:'Uranus',col:'#9fe0e6',cls:'বরফ দৈত্য — কাত হয়ে ঘোরা গ্রহ',
+  stats:S('২৯০ কোটি কি.মি.','প্রায় ৫১,০০০ কি.মি.','৮৪ বছর','প্রায় ১৭ ঘণ্টা ১৪ মিনিট','প্রায় −১৯৫° সে.','২৮টি'),
+  desc:'দূরত্বের দিক থেকে সপ্তম এবং আকারে তৃতীয় বৃহত্তম গ্রহ। অক্ষ প্রায় ৯৮° হেলে থাকায় ইউরেনাস যেন পাশ ফিরে গড়িয়ে গড়িয়ে সূর্যকে প্রদক্ষিণ করে। বায়ুমণ্ডলের মিথেন একে নীলচে-সবুজ রং দেয়।',
+  facts:['শনির মতো এরও বলয় আছে, তবে বলয়গুলো উজ্জ্বল নয়','সৌরজগতের একমাত্র গ্রহ যার নাম গ্রিক পুরাণ থেকে নেওয়া','১৭৮১ সালে টেলিস্কোপে আবিষ্কৃত'],
+  note:'পাঠ্যবই অনুযায়ী উপগ্রহ ২৭টি; বর্তমানে স্বীকৃত সংখ্যা ২৮।'},
+ neptune:{bn:'নেপচুন',en:'Neptune',col:'#4f7cff',cls:'বরফ দৈত্য — সবচেয়ে দূরের প্রধান গ্রহ',
+  stats:S('প্রায় ৪৫০ কোটি কি.মি.','প্রায় ৪৮,০০০ কি.মি.','১৬৫ বছর','প্রায় ১৬ ঘণ্টা','প্রায় −২০০° সে.','১৬টি (প্রধান ট্রাইটন)'),
+  desc:'দূরত্বের দিক থেকে অষ্টম এবং সূর্য থেকে সবচেয়ে দূরের প্রধান গ্রহ। গাঢ় নীল এ গ্রহে সৌরজগতের সবচেয়ে প্রচণ্ড ঝোড়ো বাতাস বয়।',
+  facts:['প্রধান উপগ্রহ ট্রাইটন নেপচুনকে উল্টো দিকে প্রদক্ষিণ করে','খালি চোখে দেখা যায় না; গাণিতিক হিসাব থেকে ১৮৪৬ সালে আবিষ্কৃত','অনুজ্জ্বল সরু বলয় রয়েছে'],
+  note:'পাঠ্যবই অনুযায়ী উপগ্রহ ১৪টি; বর্তমানে স্বীকৃত সংখ্যা ১৬।'},
+ pluto:{bn:'প্লুটো',en:'Pluto',col:'#d6b79a',cls:'বামন গ্রহ — একসময়ের নবম গ্রহ',
+  stats:S('প্রায় ৫৯০ কোটি কি.মি.','প্রায় ২,৩৭৭ কি.মি.','২৪৮ বছর','প্রায় ৬.৪ দিন','প্রায় −২৩০° সে.','৫টি (বৃহত্তম শ্যারন)'),
+  desc:'প্লুটোকে আগে সৌরজগতের নবম গ্রহ বলা হতো। প্রধান গ্রহগুলোর বৈশিষ্ট্যের সঙ্গে মেলে না বলে ২০০৬ সালে একে ‘বামন গ্রহ’ ঘোষণা করা হয়।',
+  facts:['কক্ষপথ বেশ হেলানো ও লম্বাটে; কিছু সময় নেপচুনের চেয়েও সূর্যের কাছে আসে','পৃষ্ঠে হৃদয় আকৃতির উজ্জ্বল বরফ-সমভূমি দেখা যায়','২০১৫ সালে নিউ হরাইজনস মহাকাশযান প্রথম কাছ থেকে ছবি তোলে'],
+  note:'পাঠ্যবইয়ে ব্যাস প্রায় ৬,০০০ কি.মি. ও প্রদক্ষিণকাল ২৮৪ বছর লেখা; আধুনিক পরিমাপে ব্যাস প্রায় ২,৩৭৭ কি.মি. ও প্রদক্ষিণকাল প্রায় ২৪৮ বছর।'},
+ belt:{bn:'গ্রহাণুপুঞ্জ',en:'Asteroid Belt',col:'#a89c8c',cls:'ক্ষুদ্র গ্রহের বলয় — মঙ্গল ও বৃহস্পতির মাঝে',
+  stats:[['সূর্য থেকে দূরত্ব','প্রায় ৩৩–৪৮ কোটি কি.মি.'],['গ্রহাণুর ব্যাস','১.৬ থেকে ৮০৫ কি.মি. পর্যন্ত'],['সূর্য প্রদক্ষিণকাল','প্রায় ৩–৬ বছর'],['গঠন','শিলা, ধাতু ও কার্বনসমৃদ্ধ পাথর'],['সংখ্যা','লক্ষ লক্ষ'],['সবচেয়ে বড় সদস্য','সেরেস (এখন বামন গ্রহ)']],
+  desc:'মঙ্গল ও বৃহস্পতির কক্ষপথের মাঝখানে অসংখ্য ক্ষুদ্র ক্ষুদ্র গ্রহ সূর্যের চারদিকে আবর্তন করছে। এদের একত্রে গ্রহাণুপুঞ্জ বলে।',
+  facts:['গ্রহাণুগুলোর মাঝে গড়ে লক্ষ কি.মি.-এর মতো ফাঁকা জায়গা — তাই মহাকাশযান নিরাপদে পার হয়ে যায়','বৃহস্পতির প্রবল মহাকর্ষের টানে এগুলো জোড়া লেগে গ্রহ হতে পারেনি বলে ধারণা করা হয়']},
+ comet:{bn:'ধূমকেতু',en:"Halley's Comet",col:'#9fd8ff',cls:'বরফ ও ধূলির জ্যোতিষ্ক — হ্যালির ধূমকেতু',
+  stats:[['সূর্য প্রদক্ষিণকাল','৭৫–৭৬ বছর'],['সর্বশেষ দেখা গেছে','১৯৮৬ সালে'],['আবার দেখা যাবে','২০৬১ সালে'],['গঠন','বরফ, ধূলিকণা ও পাথর'],['অংশ','মাথা ও লেজ'],['লেজের দৈর্ঘ্য','লক্ষ লক্ষ কি.মি.']],
+  desc:'ধূমকেতু সূর্যের চারপাশে লম্বা উপবৃত্তাকার পথে ঘোরে। সূর্যের কাছে এলে বরফ বাষ্প হয়ে প্রথমে মেঘের মতো দেখায়, তারপর উজ্জ্বল মাথা আর ঝাঁটার মতো দীর্ঘ লেজ বেরিয়ে আসে।',
+  facts:['লেজ সবসময় সূর্যের উল্টো দিকে থাকে — সৌরবায়ুর ধাক্কায়; মডেলে লক্ষ করুন','সূর্যের যত কাছে আসে, লেজ তত লম্বা ও উজ্জ্বল হয়','হ্যালির ধূমকেতু প্রতি ৭৫–৭৬ বছর পরপর পৃথিবী থেকে খালি চোখে দেখা যায়']}
+};
+const MC={mercury:0,venus:0,earth:1,mars:2,jupiter:95,saturn:274,uranus:28,neptune:16,pluto:5};
+// name, size, orbit radius (scene), period (days), texture, retrograde
+const MOONS={
+ mars:[['ফোবস',.28,2.7,.32,'mrock'],['ডিমোস',.2,3.9,1.26,'mrock']],
+ jupiter:[['আইও',.55,11,1.77,'io'],['ইউরোপা',.47,13.6,3.55,'mice'],['গ্যানিমিড',.8,17,7.15,'mrock'],['ক্যালিস্টো',.74,21.5,16.7,'mrock']],
+ saturn:[['মাইমাস',.22,15.6,.94,'mice'],['এনসেলাডাস',.25,17,1.37,'mice'],['টেথিস',.36,18.8,1.89,'mice'],['ডায়োনি',.38,21,2.74,'mice'],['রিয়া',.48,24,4.52,'mice'],['টাইটান',.95,31,15.9,'titan'],['আইয়াপেটাস',.45,42,79.3,'mrock']],
+ uranus:[['মিরান্ডা',.2,8.6,1.41,'mice'],['এরিয়েল',.34,10,2.52,'mice'],['আমব্রিয়েল',.34,11.6,4.14,'mrock'],['টাইটানিয়া',.44,14,8.7,'mice'],['ওবেরন',.42,16.6,13.5,'mrock']],
+ neptune:[['প্রোটিয়াস',.24,6.6,1.12,'mrock'],['ট্রাইটন',.56,9.6,5.88,'mice',1],['নেরিড',.16,20,360,'mrock']],
+ pluto:[['শ্যারন',.5,3.2,6.39,'mice'],['নিক্স',.09,5.2,24.9,'mice'],['হাইড্রা',.1,6.2,38.2,'mice']]
+};
+const ORDER = ['sun','mercury','venus','earth','moon','mars','belt','jupiter','saturn','uranus','neptune','pluto','comet'];
+const PILLS = ['sun','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune','pluto','belt','comet'];
+
+/* ---------------- UI shell first ---------------- */
+$('pills').innerHTML = PILLS.map(k => `<button class="pill${k==='saturn'?' hint':''}" data-k="${k}"><i style="color:${INFO[k].col};background:${INFO[k].col}"></i>${INFO[k].bn}</button>`).join('');
+$('labels').innerHTML = ORDER.map(k => `<button class="lab${k==='moon'?' sm':''}" data-k="${k}" title="${k in MC?'উপগ্রহ: '+bn(MC[k])+'টি':''}">${k==='comet'?'হ্যালির ধূমকেতু':INFO[k].bn}${k in MC?`<em>${bn(MC[k])}</em>`:''}</button>`).join('');
+const labEls = {}; document.querySelectorAll('.lab').forEach(b => labEls[b.dataset.k] = b);
+
+const ld = (t, p) => { $('ldt').textContent = t; $('ldb').style.width = (p*100)+'%'; };
+const tick = () => new Promise(r => setTimeout(r, 0));
+
+/* ---------------- noise ---------------- */
+let seed = 1337; const rnd = () => (seed = (seed*16807) % 2147483647, (seed-1)/2147483646);
+const perm = new Uint8Array(512); { const p=[...Array(256).keys()]; for(let i=255;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]];} for(let i=0;i<512;i++)perm[i]=p[i&255]; }
+function vn(x,y,z){
+  const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);
+  let xf=x-xi,yf=y-yi,zf=z-zi; const u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf);
+  const X=xi&255,Y=yi&255,Z=zi&255;
+  const a=perm[X]+Y,b=perm[X+1]+Y, aa=perm[a]+Z,ab=perm[a+1]+Z,ba=perm[b]+Z,bb=perm[b+1]+Z;
+  const l=(p,q,t)=>p+(q-p)*t;
+  return l(l(l(perm[aa],perm[ba],u),l(perm[ab],perm[bb],u),v),l(l(perm[aa+1],perm[ba+1],u),l(perm[ab+1],perm[bb+1],u),v),w)/255;
+}
+function fbm(x,y,z,o){let s=0,a=.5,f=1,n=0;for(let i=0;i<o;i++){s+=a*vn(x*f,y*f,z*f);n+=a;a*=.5;f*=2.03;}return s/n;}
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const sm=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)};
+const mix=(a,b,t,o)=>{o[0]=a[0]+(b[0]-a[0])*t;o[1]=a[1]+(b[1]-a[1])*t;o[2]=a[2]+(b[2]-a[2])*t;return o};
+const hx=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+const sph=(lat,lon)=>[Math.cos(lat)*Math.cos(lon),Math.sin(lat),Math.cos(lat)*Math.sin(lon)];
+const adist=(x,y,z,q)=>Math.acos(cl(x*q[0]+y*q[1]+z*q[2],-1,1));
+
+function sphereTex(W,H,fn,alpha=false){
+  const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');
+  const img=ctx.createImageData(W,H),d=img.data,o=[0,0,0,255];
+  for(let y=0;y<H;y++){const lat=(.5-(y+.5)/H)*Math.PI,cl_=Math.cos(lat),sl=Math.sin(lat);
+    for(let x=0;x<W;x++){const lon=(x+.5)/W*Math.PI*2;o[3]=255;
+      fn(o,cl_*Math.cos(lon),sl,cl_*Math.sin(lon),lat,lon);
+      const i=(y*W+x)*4;d[i]=o[0];d[i+1]=o[1];d[i+2]=o[2];d[i+3]=alpha?o[3]:255;}}
+  ctx.putImageData(img,0,0);return {c,ctx};
+}
+function craters(ctx,W,H,n,rmin,rmax,str=1){
+  for(let k=0;k<n;k++){const x=rnd()*W,y=H*(.08+rnd()*.84),r=rmin+Math.pow(rnd(),2.2)*(rmax-rmin);
+    const g=ctx.createRadialGradient(x-r*.15,y-r*.15,0,x,y,r);
+    g.addColorStop(0,`rgba(0,0,0,${.28*str})`);g.addColorStop(.7,`rgba(0,0,0,${.12*str})`);g.addColorStop(.86,`rgba(255,255,255,${.16*str})`);g.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,r,r,0,0,Math.PI*2);ctx.fill();}
+}
+const toTex=(c,srgb=true)=>{const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+function glowTex(stops){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const g=x.createRadialGradient(128,128,0,128,128,128);stops.forEach(([p,col])=>g.addColorStop(p,col));x.fillStyle=g;x.fillRect(0,0,256,256);return toTex(c);}
+
+/* ---------------- texture recipes ---------------- */
+const T = {};
+const RECIPES = [
+ ['sun',()=>{const a=hx('#ff6a00'),b=hx('#ffd36b'),w=[255,246,210];const o2=[0,0,0];
+   const t=sphereTex(1024,512,(o,x,y,z)=>{const n=fbm(x*5,y*5,z*5,5),g=fbm(x*40,y*40,z*40,2);mix(a,b,cl(n*.9+g*.55-.15),o);if(g>.62)mix(o,w,(g-.62)*1.6,o);});return toTex(t.c);}],
+ ['mercury',()=>{const a=hx('#5f5a55'),b=hx('#b8afa5');const t=sphereTex(512,256,(o,x,y,z)=>{mix(a,b,fbm(x*5+9,y*5,z*5,5),o)});craters(t.ctx,512,256,260,2,20,1.1);return toTex(t.c);}],
+ ['venus',()=>{const a=hx('#c7964f'),b=hx('#f6e2b0');const t=sphereTex(512,256,(o,x,y,z,lat)=>{const q=fbm(x*2,y*2,z*2,4);mix(a,b,cl(fbm(x*2.5+q*2.4,y*7,z*2.5+q*2.4,5)*1.3-.15+.1*Math.sin(lat*9)),o)});return toTex(t.c);}],
+ ['earth',()=>{
+   const deep=hx('#06204f'),sea=hx('#11508f'),shal=hx('#2b86b0'),gr=hx('#4f8a3c'),fo=hx('#25562a'),de=hx('#cdb27a'),mt=hx('#7d6a55'),ice=[238,243,248],tu=hx('#8c8f7a');const t1=[0,0,0];
+   const t=sphereTex(1024,512,(o,x,y,z,lat)=>{const e=fbm(x*1.7+3.1,y*1.7+1.2,z*1.7,6),al=Math.abs(lat);
+     if(e<.52){const dd=.52-e;mix(sea,deep,cl(dd*7),o);if(dd<.025)mix(shal,o,dd/.025,o);}
+     else{const h=(e-.52)*6,dr=fbm(x*4+7,y*4,z*4,4);mix(gr,fo,cl(dr*1.4-.2),o);
+       const des=sm(.18,.38,al)*(1-sm(.6,.75,al))*sm(.45,.6,dr);mix(o,de,des,o);
+       if(h>.45)mix(o,mt,cl((h-.45)*2),o);if(al>.95)mix(o,tu,sm(.95,1.15,al),o);}
+     const ic=sm(1.18,1.28,al+fbm(x*6,y*6,z*6,3)*.18-.09);if(ic>0)mix(o,ice,ic,o);});
+   T.earthClouds=toTex(sphereTex(1024,512,(o,x,y,z,lat)=>{const q=fbm(x*2,y*2,z*2,3);const n=fbm(x*3+q*1.8,y*5,z*3+q*1.8,5);o[0]=o[1]=o[2]=255;o[3]=255*cl(sm(.5,.72,n)*.95+sm(1.2,1.45,Math.abs(lat))*.3);},true).c);
+   return toTex(t.c);}],
+ ['moon',()=>{const hi=hx('#bdb8ae'),ma=hx('#5d5c5f');const t=sphereTex(512,256,(o,x,y,z)=>{const m=fbm(x*1.6+10,y*1.6,z*1.6,4),f=fbm(x*9,y*9,z*9,3);mix(hi,ma,sm(.5,.6,m),o);const k=.85+f*.3;o[0]*=k;o[1]*=k;o[2]*=k;});craters(t.ctx,512,256,320,1.5,16,1.2);return toTex(t.c);}],
+ ['mars',()=>{const a=hx('#c4602f'),b=hx('#8e3e22'),dk=hx('#5e2d1c'),ice=[240,236,230];const t=sphereTex(512,256,(o,x,y,z,lat)=>{mix(a,b,fbm(x*3,y*3,z*3,5),o);mix(o,dk,sm(.55,.65,fbm(x*1.5+4,y*1.5,z*1.5,4))*.8,o);mix(o,ice,sm(1.3,1.38,Math.abs(lat)+fbm(x*8,y*8,z*8,2)*.1),o);});craters(t.ctx,512,256,60,1.5,9,.7);return toTex(t.c);}],
+ ['jupiter',()=>{const P=['#efe4cf','#d9b48c','#a8714c','#f3ebdc','#c58d5f','#8a5a3e'].map(hx),grs=hx('#c2502e'),grs2=hx('#e48a5a');const q=sph(-.39,1.2);
+   const t=sphereTex(1024,512,(o,x,y,z,lat,lon)=>{const tu=fbm(x*7,y*2.5,z*7,5);const s=lat*2.2+(tu-.5)*.22;
+     const k=(Math.sin(s*7)+.55*Math.sin(s*15.3+1.3)+.3*Math.sin(s*3.1))*.5+.5;const idx=cl(k,0,.999)*(P.length-1),i0=Math.floor(idx);mix(P[i0],P[i0+1],idx-i0,o);
+     const f=.88+fbm(x*22,y*6,z*22,3)*.24;o[0]*=f;o[1]*=f;o[2]*=f;
+     const dl=lat+.39,dx=((lon-1.2+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;const e=Math.hypot(dx/.2,dl/.085);
+     if(e<1.25){const sw=Math.sin(e*14+fbm(x*12,y*12,z*12,2)*6)*.5+.5;const tg=mix(grs,grs2,sw*.6,[0,0,0]);mix(o,tg,sm(1.25,.85,e),o);}});
+   return toTex(t.c);}],
+ ['saturn',()=>{const P=['#f1e3bf','#dcc38f','#c9a66b','#efdcae','#b9965f','#e6cf9c'].map(hx),pole=hx('#7e8a86');
+   const t=sphereTex(1024,512,(o,x,y,z,lat)=>{const tu=fbm(x*6,y*2,z*6,4);const s=lat*2+(tu-.5)*.06;
+     const k=(Math.sin(s*9)+.6*Math.sin(s*21+.7)+.35*Math.sin(s*4.2))*.5+.5;const idx=cl(k,0,.999)*(P.length-1),i0=Math.floor(idx);mix(P[i0],P[i0+1],idx-i0,o);
+     const f=.93+fbm(x*30,y*4,z*30,2)*.12;o[0]*=f;o[1]*=f;o[2]*=f;mix(o,pole,sm(1.2,1.45,lat)*.7,o);mix(o,pole,sm(1.3,1.5,-lat)*.4,o);});
+   return toTex(t.c);}],
+ ['uranus',()=>{const a=hx('#9fd9df'),b=hx('#c6eef0');const t=sphereTex(512,256,(o,x,y,z,lat)=>{mix(a,b,cl(.4+.12*Math.sin(lat*9)+fbm(x*4,y*8,z*4,3)*.25+sm(.9,1.4,lat)*.3),o)});return toTex(t.c);}],
+ ['neptune',()=>{const a=hx('#2c4fc4'),b=hx('#5b8bf0'),dk=hx('#162a7a'),wh=[235,242,255];const q=sph(-.35,2.1),q2=sph(-.28,2.45);
+   const t=sphereTex(512,256,(o,x,y,z,lat)=>{mix(a,b,cl(fbm(x*3,y*9,z*3,5)*1.2-.1+.1*Math.sin(lat*7)),o);const d=adist(x,y,z,q);mix(o,dk,sm(.2,.11,d),o);
+     const d2=adist(x,y,z,q2);mix(o,wh,sm(.09,.02,d2)*.9,o);mix(o,wh,sm(.66,.78,fbm(x*6,y*30,z*6,3))*.55,o);});return toTex(t.c);}],
+ ['pluto',()=>{const a=hx('#c9a888'),b=hx('#86573e'),lt=hx('#f1e6d6'),dk=hx('#5a2e22');const h1=sph(.32,-.25),h2=sph(.12,.28),cz=sph(-.12,2.6);
+   const t=sphereTex(512,256,(o,x,y,z,lat)=>{mix(a,b,fbm(x*4,y*4,z*4,5),o);const ht=Math.max(sm(.36,.26,adist(x,y,z,h1)),sm(.46,.34,adist(x,y,z,h2)));mix(o,lt,ht,o);
+     mix(o,dk,sm(.75,.45,adist(x,y,z,cz))*sm(.3,.1,Math.abs(lat+.12))*.9,o);});craters(t.ctx,512,256,40,1,6,.6);return toTex(t.c);}],
+
+ ['mrock',()=>{const a=hx('#5a5650'),b=hx('#a39a8e');const t=sphereTex(256,128,(o,x,y,z)=>{mix(a,b,fbm(x*4+20,y*4,z*4,4),o)});craters(t.ctx,256,128,60,1,7,1);return toTex(t.c);}],
+ ['mice',()=>{const a=hx('#a9b0b6'),b=hx('#f2f4f6');const t=sphereTex(256,128,(o,x,y,z)=>{mix(a,b,fbm(x*4+40,y*4,z*4,4),o)});craters(t.ctx,256,128,40,1,6,.6);return toTex(t.c);}],
+ ['io',()=>{const a=hx('#e8d25a'),b=hx('#c2762e'),c=hx('#3b2a1a');const t=sphereTex(256,128,(o,x,y,z)=>{mix(a,b,fbm(x*3+60,y*3,z*3,4),o);mix(o,c,sm(.68,.75,fbm(x*9,y*9,z*9,2)),o)});return toTex(t.c);}],
+ ['titan',()=>{const a=hx('#c98a3a'),b=hx('#e8b464');const t=sphereTex(256,128,(o,x,y,z,lat)=>{mix(a,b,cl(.4+.25*Math.sin(lat*3)+fbm(x*3,y*3,z*3,3)*.2),o)});return toTex(t.c);}],
+];
+
+function ringTex(kind){
+  const W=2048,c=document.createElement('canvas');c.width=W;c.height=4;const x=c.getContext('2d'),img=x.createImageData(W,4),d=img.data;
+  const fine=[...Array(W)].map(()=>rnd());
+  for(let i=0;i<W;i++){const t=i/W;let r,g,b,a;
+    if(kind==='saturn'){const R=1.24+t*(2.35-1.24);const fn=.75+.25*(fine[i]*.6+.4*fine[(i*7)%W]);
+      if(R<1.53){a=.18+.12*Math.sin(R*90);[r,g,b]=[140,124,98];}
+      else if(R<1.95){const k=(R-1.53)/.42;a=.72+.22*Math.sin(k*3.1);[r,g,b]=[238,218,176];}
+      else if(R<2.03){a=.04+(R>1.99&&R<2.0?.08:0);[r,g,b]=[120,110,90];}
+      else if(R<2.27){a=(R>2.2&&R<2.212)?.04:.62-.15*((R-2.03)/.24);[r,g,b]=[214,196,158];}
+      else if(R<2.31){a=0;[r,g,b]=[0,0,0];}
+      else if(R<2.33){a=.45;[r,g,b]=[225,215,190];}else{a=0;[r,g,b]=[0,0,0];}
+      a*=fn;const e=sm(0,.01,t)*sm(1,.99,t);a*=e;
+    }else{const R=t;a=0;[r,g,b]=[170,200,205];[.12,.2,.3,.45,.62,.9].forEach(p=>{if(Math.abs(R-p)<.006)a=.25});if(Math.abs(R-.9)<.012)a=.42;}
+    for(let row=0;row<4;row++){const k=(row*W+i)*4;d[k]=r;d[k+1]=g;d[k+2]=b;d[k+3]=cl(a)*255;}}
+  x.putImageData(img,0,0);const tx=toTex(c);tx.wrapS=THREE.ClampToEdgeWrapping;return tx;
+}
+
+/* ---------------- scene ---------------- */
+const stage=$('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,9000);
+const OVER_POS=new THREE.Vector3(0,250,400),OVER_TGT=new THREE.Vector3(0,0,0);
+camera.position.set(0,700,1200);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=.08;controls.rotateSpeed=.6;controls.zoomSpeed=.9;
+controls.minDistance=20;controls.maxDistance=1600;
+
+scene.add(new THREE.AmbientLight(0xffffff,.42));
+const sunLight=new THREE.PointLight(0xfff4e0,3.4,0,0);scene.add(sunLight);
+const SUN=new THREE.Vector3(0,0,0);
+
+/* starfield */
+function stars(){
+  const dot=glowTex([[0,'rgba(255,255,255,1)'],[.25,'rgba(255,255,255,.8)'],[1,'rgba(255,255,255,0)']]);
+  const layer=(n,size,rad,band)=>{const p=new Float32Array(n*3),c=new Float32Array(n*3);const tilt=new THREE.Euler(.9,0,.45);const v=new THREE.Vector3();
+    for(let i=0;i<n;i++){if(band){const th=rnd()*Math.PI*2,sp=(rnd()+rnd()+rnd()-1.5)*.16;v.set(Math.cos(th),sp,Math.sin(th)).normalize().applyEuler(tilt);}
+      else{v.set(rnd()*2-1,rnd()*2-1,rnd()*2-1);if(v.lengthSq()>1||v.lengthSq()<.01){i--;continue;}v.normalize();}
+      v.multiplyScalar(rad*(.85+rnd()*.3));p.set([v.x,v.y,v.z],i*3);
+      const t=rnd(),w=band?.55+rnd()*.35:.6+rnd()*.4;const col=t<.15?[1,.82,.65]:t<.3?[.7,.8,1]:[1,1,1];c.set(col.map(k=>k*w),i*3);}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));
+    const m=new THREE.PointsMaterial({size,map:dot,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:false,opacity:band?.55:1});
+    scene.add(new THREE.Points(g,m));};
+  layer(7000,1.6,4200);layer(1600,2.6,4000);layer(260,4.2,3800);layer(14000,1.4,4300,true);
+  const neb=sphereTex(512,256,(o,x,y,z)=>{const n=fbm(x*2.2,y*2.2,z*2.2,5),m=fbm(x*1.3+5,y*1.3,z*1.3,4);const k=sm(.5,.8,n);o[0]=10+60*k*m;o[1]=8+25*k;o[2]=22+70*k*(1-m*.5);});
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(5000,48,24),new THREE.MeshBasicMaterial({map:toTex(neb.c),side:THREE.BackSide,depthWrite:false}));sky.rotation.set(.9,0,.45);scene.add(sky);
+}
+
+/* shaders */
+const sunU={value:SUN};
+const COLOR_END=`
+#include <colorspace_fragment>
+`;
+function atmo(color,power,strength){
+  return new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(color)},sunPos:sunU,p:{value:power},s:{value:strength}},
+   vertexShader:`varying vec3 vN;varying vec3 vW;void main(){vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+   fragmentShader:`uniform vec3 c;uniform vec3 sunPos;uniform float p;uniform float s;varying vec3 vN;varying vec3 vW;void main(){vec3 N=normalize(vN);vec3 V=normalize(cameraPosition-vW);float f=pow(1.-max(dot(N,V),0.),p)*s;float l=smoothstep(-.3,.45,dot(N,normalize(sunPos-vW)));gl_FragColor=vec4(c*f*l,1.);${COLOR_END}}`,
+   transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});
+}
+function ringMat(map,planetR){
+  return new THREE.ShaderMaterial({uniforms:{map:{value:map},sunPos:sunU,center:{value:new THREE.Vector3()},rn:{value:new THREE.Vector3(0,1,0)},pR:{value:planetR}},
+   vertexShader:`varying vec2 vUv;varying vec3 vW;void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+   fragmentShader:`uniform sampler2D map;uniform vec3 sunPos;uniform vec3 center;uniform vec3 rn;uniform float pR;varying vec2 vUv;varying vec3 vW;
+   void main(){vec4 t=texture2D(map,vec2(vUv.x,.5));if(t.a<.004)discard;vec3 L=normalize(sunPos-vW);vec3 V=normalize(cameraPosition-vW);
+   float s=dot(rn,L)*dot(rn,V);float lit=s>0.?1.:mix(.28,.85,1.-t.a);
+   vec3 oc=vW-center;float b=dot(oc,L);float c=dot(oc,oc)-pR*pR;float sh=1.;if(b<0.)sh=mix(1.,.1,smoothstep(-pR*.04,pR*.04,b*b-c));
+   gl_FragColor=vec4(t.rgb*lit*sh*1.08,t.a);${COLOR_END}}`,
+   transparent:true,depthWrite:false,side:THREE.DoubleSide});
+}
+function saturnMat(map,ring,rIn,rOut){
+  return new THREE.ShaderMaterial({uniforms:{map:{value:map},ringMap:{value:ring},sunPos:sunU,center:{value:new THREE.Vector3()},rn:{value:new THREE.Vector3(0,1,0)},rIn:{value:rIn},rOut:{value:rOut}},
+   vertexShader:`varying vec2 vUv;varying vec3 vN;varying vec3 vW;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+   fragmentShader:`uniform sampler2D map;uniform sampler2D ringMap;uniform vec3 sunPos;uniform vec3 center;uniform vec3 rn;uniform float rIn;uniform float rOut;varying vec2 vUv;varying vec3 vN;varying vec3 vW;
+   void main(){vec3 L=normalize(sunPos-vW);vec3 N=normalize(vN);float d=max(dot(N,L),0.);float sh=1.;float dn=dot(L,rn);
+   if(abs(dn)>1e-4){float t=dot(center-vW,rn)/dn;if(t>0.){vec3 h=vW+L*t;float r=length(h-center);float x=(r-rIn)/(rOut-rIn);if(x>0.&&x<1.)sh=1.-texture2D(ringMap,vec2(x,.5)).a*.88;}}
+   vec3 c=texture2D(map,vUv).rgb;vec3 V=normalize(cameraPosition-vW);float rim=pow(1.-max(dot(N,V),0.),3.)*.25*d;
+   gl_FragColor=vec4(c*(.07+1.02*d*sh)+vec3(1.,.9,.7)*rim,1.);${COLOR_END}}`});
+}
+
+/* bodies */
+const B={};
+const pickers=[];
+const orbitLines={};
+function orbitLine(key,r,color,incl=0,parent=scene){
+  const pts=[];for(let i=0;i<=256;i++){const a=i/256*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*r,0,-Math.sin(a)*r));}
+  const g=new THREE.BufferGeometry().setFromPoints(pts);const m=new THREE.LineBasicMaterial({color,transparent:true,opacity:.2,depthWrite:false});
+  const l=new THREE.Line(g,m);l.rotation.x=incl;parent.add(l);orbitLines[key]=l;return l;
+}
+function picker(key,r,parent){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));m.userData.k=key;parent.add(m);pickers.push(m);return m;}
+
+const DEF=[ // key, orbitR, size, periodYears, tilt(deg), spin, view distance, elev
+ ['mercury',30,1.25,.24,.03,.05,7,.25],
+ ['venus',43,2.25,.615,177,-.03,11,.25],
+ ['earth',58,2.4,1,23.4,.6,14,.3],
+ ['mars',75,1.7,1.88,25,.58,9,.3],
+ ['jupiter',125,7.2,11.86,3,1.2,36,.25],
+ ['saturn',168,6,29.5,26.7,1.1,46,.42],
+ ['uranus',210,4,84,97.8,-.8,24,.35],
+ ['neptune',245,3.9,165,28,.8,22,.3],
+ ['pluto',275,1,248,120,-.15,7,.3],
+];
+const EARTH_T=34; // seconds per Earth year at 1x
+
+function build(){
+  // Sun
+  const sun=new THREE.Group();scene.add(sun);
+  const sunMesh=new THREE.Mesh(new THREE.SphereGeometry(12,96,64),new THREE.MeshBasicMaterial({map:T.sun}));sun.add(sunMesh);
+  const corona=(scale,tex,op)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:op}));s.scale.setScalar(scale);sun.add(s);return s;};
+  const c1=corona(46,glowTex([[0,'rgba(255,240,200,1)'],[.22,'rgba(255,200,90,.9)'],[.32,'rgba(255,150,40,.35)'],[.6,'rgba(255,110,20,.08)'],[1,'rgba(255,90,0,0)']]),.95);
+  const c2=corona(150,glowTex([[0,'rgba(255,190,90,.5)'],[.15,'rgba(255,150,60,.18)'],[.5,'rgba(255,120,40,.04)'],[1,'rgba(0,0,0,0)']]),.8);
+  B.sun={obj:sun,spin:sunMesh,r:12,view:48,elev:.25,sp:.05,c1,c2};picker('sun',13,sun);
+
+  for(const [k,R,size,per,tilt,spin,view,elev] of DEF){
+    const g=new THREE.Group();scene.add(g);
+    const tg=new THREE.Group();tg.rotation.z=THREE.MathUtils.degToRad(tilt);g.add(tg);
+    let mat;const geo=new THREE.SphereGeometry(size,k==='saturn'||k==='jupiter'||k==='earth'?128:64,k==='saturn'||k==='jupiter'||k==='earth'?96:48);
+    const b={obj:g,tilt:tg,r:size,R,per,sp:spin,view,elev,phase:rnd()*Math.PI*2,incl:k==='pluto'?THREE.MathUtils.degToRad(17):0};
+    if(k==='saturn'){
+      const rIn=size*1.24,rOut=size*2.35,rt=ringTex('saturn');
+      mat=saturnMat(T.saturn,rt,rIn,rOut);
+      const rg=new THREE.RingGeometry(rIn,rOut,256,4);const p=rg.attributes.position,uv=rg.attributes.uv;
+      for(let i=0;i<p.count;i++){const r=Math.hypot(p.getX(i),p.getY(i));uv.setXY(i,(r-rIn)/(rOut-rIn),.5);}rg.rotateX(-Math.PI/2);
+      const rm=ringMat(rt,size);const ring=new THREE.Mesh(rg,rm);ring.renderOrder=2;tg.add(ring);b.ring=ring;b.ringMats=[rm,mat];
+    }else{
+      mat=new THREE.MeshStandardMaterial({map:T[k],roughness:k==='earth'?.75:.95,metalness:0});
+    }
+    if(k==='uranus'){const rIn=size*1.6,rOut=size*2.05,rg=new THREE.RingGeometry(rIn,rOut,128,1);const p=rg.attributes.position,uv=rg.attributes.uv;
+      for(let i=0;i<p.count;i++){const r=Math.hypot(p.getX(i),p.getY(i));uv.setXY(i,(r-rIn)/(rOut-rIn),.5);}rg.rotateX(-Math.PI/2);
+      const rm=ringMat(ringTex('uranus'),size);const ring=new THREE.Mesh(rg,rm);tg.add(ring);b.ring=ring;b.ringMats=[rm];}
+    const mesh=new THREE.Mesh(geo,mat);tg.add(mesh);b.spin=mesh;
+    if(k==='earth'){const cl_=new THREE.Mesh(new THREE.SphereGeometry(size*1.012,96,64),new THREE.MeshStandardMaterial({map:T.earthClouds,transparent:true,depthWrite:false,roughness:1}));tg.add(cl_);b.clouds=cl_;
+      tg.add(new THREE.Mesh(new THREE.SphereGeometry(size*1.06,64,48),atmo('#5ea8ff',2.6,1.5)));}
+    if(k==='venus')tg.add(new THREE.Mesh(new THREE.SphereGeometry(size*1.05,64,48),atmo('#ffd99a',2.4,1.1)));
+    if(k==='mars')tg.add(new THREE.Mesh(new THREE.SphereGeometry(size*1.03,48,32),atmo('#ff9a6a',3,.6)));
+    if(k==='jupiter')tg.add(new THREE.Mesh(new THREE.SphereGeometry(size*1.025,64,48),atmo('#ffe0b8',3.2,.55)));
+    if(k==='saturn')tg.add(new THREE.Mesh(new THREE.SphereGeometry(size*1.025,64,48),atmo('#ffe6b0',3.2,.5)));
+    if(k==='uranus')tg.add(new THREE.Mesh(new THREE.SphereGeometry(size*1.04,64,48),atmo('#a8f4ff',2.6,.9)));
+    if(k==='neptune')tg.add(new THREE.Mesh(new THREE.SphereGeometry(size*1.04,64,48),atmo('#6f9dff',2.6,1)));
+    picker(k,Math.max(size*1.5,2.6),g);
+    orbitLine(k,R,INFO[k].col,b.incl);
+    B[k]=b;
+  }
+  // Moon
+  const piv=new THREE.Group();B.earth.obj.add(piv);
+  const moonG=new THREE.Group();moonG.position.set(5.6,0,0);piv.add(moonG);
+  const mm=new THREE.Mesh(new THREE.SphereGeometry(.65,48,32),new THREE.MeshStandardMaterial({map:T.moon,roughness:1}));mm.rotation.y=Math.PI;moonG.add(mm);
+  orbitLine('moon',5.6,'#cfcfcf',0,B.earth.obj);picker('moon',1.3,moonG);
+  B.moon={obj:moonG,piv,r:.65,view:4.2,elev:.25,sp:0};
+
+  // Asteroid belt
+  const belt=new THREE.Group();scene.add(belt);
+  const N=2200,geo=new THREE.IcosahedronGeometry(.22,0);const pos=geo.attributes.position;for(let i=0;i<pos.count;i++)pos.setXYZ(i,pos.getX(i)*(.7+rnd()*.6),pos.getY(i)*(.7+rnd()*.6),pos.getZ(i)*(.7+rnd()*.6));geo.computeVertexNormals();
+  const im=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0x9b8f80,roughness:1,flatShading:true}),N);
+  const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),s=new THREE.Vector3(),col=new THREE.Color();
+  for(let i=0;i<N;i++){const a=rnd()*Math.PI*2,r=86+(rnd()+rnd()+rnd())/3*22-3;v.set(Math.cos(a)*r,(rnd()-.5)*3.2,-Math.sin(a)*r);
+    e.set(rnd()*6,rnd()*6,rnd()*6);q.setFromEuler(e);const sc=.4+Math.pow(rnd(),3)*2.6;s.set(sc,sc,sc);m4.compose(v,q,s);im.setMatrixAt(i,m4);
+    col.setHSL(.07+rnd()*.05,.12+rnd()*.15,.38+rnd()*.25);im.setColorAt(i,col);}
+  belt.add(im);
+  const marker=new THREE.Object3D();marker.position.set(Math.cos(.6)*95,0,-Math.sin(.6)*95);belt.add(marker);
+  const bp=new THREE.Mesh(new THREE.RingGeometry(80,104,96,1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));bp.userData.k='belt';belt.add(bp);pickers.push(bp);
+  B.belt={obj:marker,group:belt,r:4,view:46,elev:.75,sp:0};
+
+  // major moons + swarm of small moons for each planet
+  const labBox=$('labels');
+  for(const pk in MOONS){const b=B[pk];b.moons=[];b.moonLines=[];let maxR=0;
+    for(const [name,size,r,per,tex,retro] of MOONS[pk]){
+      const piv=new THREE.Group();piv.rotation.y=rnd()*Math.PI*2;b.tilt.add(piv);
+      const m=new THREE.Mesh(new THREE.SphereGeometry(size,32,24),new THREE.MeshStandardMaterial({map:T[tex],roughness:1}));m.position.set(r,0,0);piv.add(m);
+      const pts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r));}
+      const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:INFO[pk].col,transparent:true,opacity:.28,depthWrite:false}));ln.visible=false;b.tilt.add(ln);b.moonLines.push(ln);
+      const el=document.createElement('button');el.className='lab mlab';el.tabIndex=-1;el.textContent=name;el.style.visibility='hidden';labBox.appendChild(el);
+      b.moons.push({piv,mesh:m,per,dir:retro?-1:1,el,size});maxR=Math.max(maxR,r);}
+    const rest=MC[pk]-MOONS[pk].length;
+    if(rest>0){const p=new Float32Array(rest*3),v=new THREE.Vector3();
+      for(let i=0;i<rest;i++){v.set(rnd()*2-1,(rnd()*2-1)*.6,rnd()*2-1).normalize().multiplyScalar(maxR*(1.15+rnd()*1.1));p.set([v.x,v.y,v.z],i*3);}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+      const sw=new THREE.Points(g,new THREE.PointsMaterial({color:0xcfd8ea,size:2.4,sizeAttenuation:false,transparent:true,opacity:.75,depthWrite:false}));sw.visible=false;b.obj.add(sw);b.swarm=sw;}
+  }
+
+  // Comet
+  const cg=new THREE.Group();scene.add(cg);cg.rotation.set(THREE.MathUtils.degToRad(18),THREE.MathUtils.degToRad(-35),0);
+  const ca=150,ce=.84;const cpts=[];for(let i=0;i<=360;i++){const E=i/360*Math.PI*2;cpts.push(new THREE.Vector3(ca*(Math.cos(E)-ce),0,-ca*Math.sqrt(1-ce*ce)*Math.sin(E)*-1));}
+  const cl2=new THREE.Line(new THREE.BufferGeometry().setFromPoints(cpts),new THREE.LineDashedMaterial({color:0x9fd8ff,transparent:true,opacity:.25,dashSize:3,gapSize:3,depthWrite:false}));cl2.computeLineDistances();cg.add(cl2);orbitLines.comet=cl2;
+  const nuc=new THREE.Group();cg.add(nuc);
+  nuc.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.5,2),new THREE.MeshStandardMaterial({color:0x6b6258,roughness:1,flatShading:true})));
+  const coma=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex([[0,'rgba(235,250,255,1)'],[.18,'rgba(170,225,255,.7)'],[.5,'rgba(110,180,255,.15)'],[1,'rgba(0,0,0,0)']]),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));nuc.add(coma);
+  const tailMat=(c,str)=>new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(c)},s:{value:str}},vertexShader:`varying vec2 vUv;varying vec3 vP;void main(){vUv=uv;vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`uniform vec3 c;uniform float s;varying vec2 vUv;varying vec3 vP;void main(){float a=pow(vUv.y,1.6)*s;gl_FragColor=vec4(c*a,1.);${COLOR_END}}`,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+  const tailGeo=new THREE.ConeGeometry(1,1,32,1,true).rotateX(-Math.PI/2).translate(0,0,.5);
+  const tailHolder=new THREE.Group();scene.add(tailHolder);
+  const dust=new THREE.Mesh(tailGeo,tailMat('#fff2d6',.5)),ion=new THREE.Mesh(tailGeo,tailMat('#7cc4ff',.75));tailHolder.add(dust,ion);
+  picker('comet',2.5,nuc);
+  B.comet={obj:nuc,r:.5,view:18,elev:.3,sp:0,ca,ce,coma,tail:tailHolder,dust,ion,per:7};
+}
+
+/* ---------------- labels & UI ---------------- */
+let selected=null,hovered=null,showLabels=true,showOrbits=true,paused=false,speed=1,simT=0;
+const wp=new THREE.Vector3(),pv=new THREE.Vector3();
+function worldPos(k,out=wp){return B[k].obj.getWorldPosition(out);}
+
+function setLabelState(){for(const k in labEls){labEls[k].classList.toggle('on',k===selected);labEls[k].classList.toggle('hov',k===hovered&&k!==selected);}}
+function updateLabels(){
+  if(!showLabels)return;const W=innerWidth,H=innerHeight;
+  for(const k of ORDER){const el=labEls[k];worldPos(k,pv);const camD=pv.distanceTo(camera.position);
+    let hide=false;if(k==='moon'&&camD>140)hide=true;if(k==='belt')hide=selected!=='belt'&&camD<30;
+    pv.y+=(B[k].r*1.25+.5);pv.project(camera);
+    if(hide||pv.z>1||pv.x<-1.2||pv.x>1.2||pv.y<-1.2||pv.y>1.2){el.style.visibility='hidden';continue;}
+    el.style.visibility='visible';el.style.transform=`translate(${(pv.x*.5+.5)*W}px,${(-pv.y*.5+.5)*H-8}px) translate(-50%,-100%)`;}
+  for(const pk in MOONS)for(const m of B[pk].moons){const el=m.el;
+    if(selected!==pk){if(el.style.visibility!=='hidden')el.style.visibility='hidden';continue;}
+    m.mesh.getWorldPosition(pv);pv.y+=m.size*1.3+.15;pv.project(camera);
+    if(pv.z>1||Math.abs(pv.x)>1.1||Math.abs(pv.y)>1.1){el.style.visibility='hidden';continue;}
+    el.style.visibility='visible';el.style.transform=`translate(${(pv.x*.5+.5)*W}px,${(-pv.y*.5+.5)*H-5}px) translate(-50%,-100%)`;}
+}
+function moonVis(){for(const pk in MOONS){const b=B[pk],on=selected===pk;b.moonLines.forEach(l=>l.visible=on&&showOrbits);if(b.swarm)b.swarm.visible=on;}}
+
+/* drawer */
+function openDrawer(k){
+  const d=INFO[k];document.body.classList.add('drawer');
+  $('dt').innerHTML=`${d.bn}<small>(${d.en})</small>`;$('dc').textContent=d.cls;
+  $('dsw').style.background=`radial-gradient(circle at 85% 0%, ${d.col} 0, transparent 60%)`;
+  $('drawer').style.setProperty('--acc',d.col);
+  $('dbody').innerHTML=`<div class="stats">${d.stats.map(([l,v])=>`<div class="st"><span>${l}</span><b>${v}</b></div>`).join('')}</div>${moonBlock(k)}
+   <h3>বিস্তারিত বিবরণ</h3><p class="d">${d.desc}</p>
+   <h3>বিশেষ বৈশিষ্ট্য</h3><ul>${d.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+   ${d.note?`<div class="note"><b>পাঠ্যবই বনাম আধুনিক তথ্য:</b> ${d.note}</div>`:''}`;
+  $('dbody').scrollTop=0;
+  const i=PILLS.indexOf(k);$('dprevT').textContent=INFO[PILLS[(i-1+PILLS.length)%PILLS.length]].bn;$('dnextT').textContent=INFO[PILLS[(i+1)%PILLS.length]].bn;
+}
+function moonBlock(k){
+  if(!(k in MC))return '';const n=MC[k],maj=(MOONS[k]||[]).map(m=>m[0]);if(k==='earth')maj.push('চাঁদ');
+  const max=274,rows=Object.keys(MC).map(p=>`<div class="bar${p===k?' cur':''}"><span>${INFO[p].bn}</span><s class="${MC[p]?'':'z'}" style="width:${MC[p]/max*100}%"></s><b>${bn(MC[p])}</b></div>`).join('');
+  let top=`<h3>উপগ্রহ পরিবার</h3><div class="mb"><b>${bn(n)}টি</b><span>${n?'নিশ্চিত উপগ্রহ':'কোনো উপগ্রহ নেই'}</span></div>`;
+  if(n){top+=`<div class="dots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${i<maj.length?'m':''}"></i>`).join('')}</div>
+   <div class="mn">${maj.map(m=>`<span>${m}</span>`).join('')}</div>
+   <p class="cap">প্রতিটি বিন্দু একটি উপগ্রহ। রঙিন বিন্দুগুলো প্রধান উপগ্রহ — থ্রিডি মডেলে নামসহ ঘুরছে${n>maj.length?`; বাকি ${bn(n-maj.length)}টি ছোট উপগ্রহ গ্রহের চারপাশে সাদা কণা হিসেবে দেখানো হয়েছে`:''}।</p>`;}
+  return top+`<h3>কোন গ্রহের কয়টি উপগ্রহ</h3><div class="bars">${rows}</div>`;
+}
+function closeDrawer(){document.body.classList.remove('drawer');}
+
+/* camera flight */
+let fly=null;const lastP=new THREE.Vector3();
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function focus(k){
+  selected=k;setLabelState();
+  document.querySelectorAll('.pill').forEach(p=>{p.classList.toggle('on',p.dataset.k===k);p.classList.remove('hint');if(p.dataset.k===k)p.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});});
+  for(const key in orbitLines)orbitLines[key].material.opacity=key===k?.65:.2;moonVis();
+  const b=B[k];const p=worldPos(k,new THREE.Vector3());
+  const up=new THREE.Vector3(0,1,0);let toSun=p.clone().negate().setY(0);if(toSun.lengthSq()<1)toSun.set(0,0,1);toSun.normalize();
+  const side=new THREE.Vector3().crossVectors(up,toSun).normalize();
+  const dir=toSun.multiplyScalar(.72).add(side.multiplyScalar(.6)).add(up.clone().multiplyScalar(b.elev*1.6)).normalize();
+  const off=dir.multiplyScalar(b.view);
+  const dist=camera.position.distanceTo(p.clone().add(off));
+  fly={t0:performance.now(),dur:1300+Math.min(dist/500,1)*1100,fromPos:camera.position.clone(),fromTgt:controls.target.clone(),off,k,hop:Math.min(dist*.12,80)};
+  controls.enabled=false;controls.enablePan=false;controls.minDistance=b.r*1.35;
+  openDrawer(k);
+}
+function overview(){
+  selected=null;setLabelState();closeDrawer();
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));for(const key in orbitLines)orbitLines[key].material.opacity=.2;moonVis();
+  fly={t0:performance.now(),dur:1800,fromPos:camera.position.clone(),fromTgt:controls.target.clone(),k:null,hop:0};
+  controls.enabled=false;controls.enablePan=true;controls.minDistance=20;
+}
+function updateCamera(){
+  if(fly){const k=Math.min((performance.now()-fly.t0)/fly.dur,1),e=ease(k);
+    const tgt=fly.k?worldPos(fly.k,new THREE.Vector3()):OVER_TGT.clone();const camT=fly.k?tgt.clone().add(fly.off):OVER_POS.clone();
+    controls.target.lerpVectors(fly.fromTgt,tgt,e);camera.position.lerpVectors(fly.fromPos,camT,e);camera.position.y+=Math.sin(Math.PI*e)*fly.hop;
+    if(k>=1){if(fly.k)lastP.copy(tgt);fly=null;controls.enabled=true;}
+  }else if(selected){const p=worldPos(selected,new THREE.Vector3());const d=p.clone().sub(lastP);camera.position.add(d);controls.target.add(d);lastP.copy(p);}
+  controls.update();
+}
+
+/* simulation */
+const tmpQ=new THREE.Vector3();
+function simulate(dt){
+  const ds=dt*speed;simT+=ds;
+  B.sun.spin.rotation.y+=ds*B.sun.sp;
+  const pulse=1+Math.sin(performance.now()*.0011)*.025;B.sun.c1.scale.setScalar(46*pulse);
+  for(const [k] of DEF){const b=B[k];const a=b.phase+simT*Math.PI*2/(EARTH_T*b.per);
+    b.obj.position.set(Math.cos(a)*b.R,0,-Math.sin(a)*b.R);if(b.incl)b.obj.position.applyAxisAngle(new THREE.Vector3(1,0,0),b.incl);
+    b.spin.rotation.y+=ds*b.sp;if(b.clouds)b.clouds.rotation.y+=ds*b.sp*1.15;}
+  B.moon.piv.rotation.y=simT*Math.PI*2/(EARTH_T*.22);
+  B.belt.group.rotation.y=simT*Math.PI*2/(EARTH_T*4.5);
+  for(const pk in MOONS){const b=B[pk];for(const m of b.moons)m.piv.rotation.y+=ds*m.dir*Math.PI*2/(m.per*1.3);if(b.swarm)b.swarm.rotation.y+=ds*.02;}
+  // comet (Kepler)
+  const c=B.comet,M=simT*Math.PI*2/(EARTH_T*c.per)+2.4;let E=M;for(let i=0;i<6;i++)E-=(E-c.ce*Math.sin(E)-M)/(1-c.ce*Math.cos(E));
+  c.obj.position.set(c.ca*(Math.cos(E)-c.ce),0,c.ca*Math.sqrt(1-c.ce*c.ce)*Math.sin(E));
+  const cp=c.obj.getWorldPosition(new THREE.Vector3()),r=cp.length();const L=cl(1400/r,4,60),w=L*.16;
+  c.tail.position.copy(cp);c.tail.lookAt(cp.clone().multiplyScalar(2));
+  c.dust.scale.set(w*1.3,w*1.3,L*.8);c.dust.rotation.y=.1;c.ion.scale.set(w*.45,w*.45,L*1.25);
+  c.coma.scale.setScalar(1.5+Math.min(40/r,4)*2);
+  // ring uniforms
+  for(const k of ['saturn','uranus']){const b=B[k];const cen=b.spin.getWorldPosition(new THREE.Vector3());const n=new THREE.Vector3(0,1,0).applyQuaternion(b.tilt.getWorldQuaternion(new THREE.Quaternion()));
+    for(const m of b.ringMats){m.uniforms.center.value.copy(cen);m.uniforms.rn.value.copy(n);}}
+}
+
+/* picking */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function pick(x,y){ndc.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(ndc,camera);const h=ray.intersectObjects(pickers,false);return h.length?h[0].object.userData.k:null;}
+let down=null,hoverQ=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};});
+renderer.domElement.addEventListener('pointerup',e=>{if(!down)return;const m=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(m<6){const k=pick(e.clientX,e.clientY);if(k)focus(k);}});
+renderer.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hoverQ=[e.clientX,e.clientY];});
+function doHover(){if(!hoverQ)return;const k=pick(...hoverQ);hoverQ=null;if(k!==hovered){hovered=k;renderer.domElement.style.cursor=k?'pointer':'';setLabelState();}}
+
+/* controls wiring */
+$('pills').addEventListener('click',e=>{const b=e.target.closest('.pill');if(b)focus(b.dataset.k);});
+$('labels').addEventListener('click',e=>{const b=e.target.closest('.lab');if(b&&B[b.dataset.k])focus(b.dataset.k);});
+$('labels').addEventListener('pointerover',e=>{const b=e.target.closest('.lab');hovered=b?b.dataset.k:null;setLabelState();});
+$('labels').addEventListener('pointerout',()=>{hovered=null;setLabelState();});
+$('play').addEventListener('click',()=>{paused=!paused;
+  $('playIco').innerHTML=paused?'<polygon points="6 3 20 12 6 21 6 3"/>':'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+  $('playTxt').textContent=paused?'চালু':'পজ';$('play').setAttribute('aria-label',paused?'চালু করুন':'পজ');});
+$('spd').addEventListener('input',e=>{speed=+e.target.value;$('spdv').textContent=bn(speed.toFixed(1))+'x';});
+$('tOrb').addEventListener('click',e=>{showOrbits=!showOrbits;const b=e.currentTarget;b.classList.toggle('on',showOrbits);b.setAttribute('aria-pressed',showOrbits);for(const k in orbitLines)orbitLines[k].visible=showOrbits;moonVis();});
+$('tLab').addEventListener('click',e=>{showLabels=!showLabels;const b=e.currentTarget;b.classList.toggle('on',showLabels);b.setAttribute('aria-pressed',showLabels);document.body.classList.toggle('nolab',!showLabels);});
+$('tNum').addEventListener('click',e=>{const b=e.currentTarget,on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);document.body.classList.toggle('nonum',!on);});
+$('reset').addEventListener('click',overview);
+$('dclose').addEventListener('click',closeDrawer);
+$('dprev').addEventListener('click',()=>{const i=PILLS.indexOf(selected);focus(PILLS[(i-1+PILLS.length)%PILLS.length]);});
+$('dnext').addEventListener('click',()=>{const i=PILLS.indexOf(selected);focus(PILLS[(i+1)%PILLS.length]);});
+addEventListener('keydown',e=>{if(e.key==='Escape')overview();if(e.key===' '&&e.target===document.body){e.preventDefault();$('play').click();}});
+const onResize=()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);};
+addEventListener('resize',onResize);
+
+/* loop */
+let raf=0,last=performance.now();
+function loop(now){raf=requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.05);last=now;
+  if(!paused)simulate(dt);else simulate(0);
+  updateCamera();doHover();updateLabels();renderer.render(scene,camera);}
+
+addEventListener('pagehide',()=>{cancelAnimationFrame(raf);controls.dispose();
+  scene.traverse(o=>{o.geometry?.dispose();const ms=Array.isArray(o.material)?o.material:o.material?[o.material]:[];ms.forEach(m=>{for(const v of Object.values(m))if(v?.isTexture)v.dispose();m.uniforms&&Object.values(m.uniforms).forEach(u=>u.value?.isTexture&&u.value.dispose());m.dispose();});});
+  renderer.dispose();});
+
+/* boot */
+(async()=>{
+  ld('তারামণ্ডল আঁকা হচ্ছে…',.05);await tick();stars();
+  for(let i=0;i<RECIPES.length;i++){const [k,f]=RECIPES[i];ld(`${INFO[k]?INFO[k].bn:'উপগ্রহ'} তৈরি হচ্ছে… (${bn(i+1)}/${bn(RECIPES.length)})`,(i+1)/(RECIPES.length+1));await tick();T[k]=f();}
+  ld('প্রায় প্রস্তুত…',1);await tick();build();simulate(0);
+  raf=requestAnimationFrame(loop);
+  overview();closeDrawer();
+  const L=$('loader');L.style.opacity=0;setTimeout(()=>L.remove(),900);
+})().catch(err=>{$('ldt').textContent='লোড করতে সমস্যা হয়েছে: '+err.message;console.error(err);});
+}
+</script>
+</body>
+</html>
