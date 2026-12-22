@@ -1,0 +1,257 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>সম্পাদকীয় পাঠক</title>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#17211f;--mute:#5d6b68;--line:#d5dedb;--accent:#006a5b;--mark:#ffe38a}
+body.dark{--bg:#14201e;--card:#1b2a27;--ink:#e4ece9;--mute:#9aaca7;--line:#30433f;--accent:#5fd0ba;--mark:#6b5a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans Bengali','SolaimanLipi',sans-serif;height:100vh;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:4px 9px}
+button{cursor:pointer}button.on{border-color:var(--accent);color:var(--accent);font-weight:700}
+.bar{display:flex;gap:6px;padding:7px;flex-wrap:wrap;align-items:center}
+#tabs{display:flex;gap:4px;overflow-x:auto;padding:0 7px;border-bottom:1px solid var(--line)}#tabs button{white-space:nowrap}
+main{flex:1;display:flex;min-height:0}
+aside{width:310px;overflow:auto;border-right:1px solid var(--line)}body.noside aside,body.nonote #note{display:none}
+.item{padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}.item small,.mute{color:var(--mute)}.item.read{opacity:.55}
+#view{flex:1;overflow:auto;padding:20px}
+article{max-width:70ch;margin:auto;font-family:'Noto Serif Bengali',serif;font-size:var(--fs,18px);line-height:1.95}
+/* Highlights: same five colours as the Android app */
+.yellow{--c:#FFEB3B}.red{--c:#EF5350}.blue{--c:#64B5F6}.green{--c:#81C784}.pink{--c:#F48FB1}
+mark.hl{background:var(--c);color:#1a1a1a;cursor:pointer;border-radius:2px}
+mark.hl.f{text-decoration:underline 3px}mark.flash{outline:3px solid var(--accent)}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;background:var(--c);vertical-align:-1px}
+#hb{position:fixed;z-index:9;display:flex;gap:7px;align-items:center;padding:7px 10px;background:var(--card);border:1px solid var(--line);border-radius:9px;box-shadow:0 4px 18px #0005;user-select:none;-webkit-user-select:none;max-width:calc(100vw - 16px);flex-wrap:wrap}
+#hb[hidden]{display:none}#hb [data-c]{width:30px;height:30px;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent}#hb [data-c].on{border-color:var(--ink)}
+.dash{max-width:900px;font-family:inherit;font-size:16px;line-height:1.7}.dash .bar{padding:5px 0}.dash input[type=search]{width:100%;padding:8px 11px}
+.card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin:9px 0}
+.card.hc{border-left:7px solid var(--c)}.card>div{flex:1;min-width:0;overflow-wrap:anywhere}.card .tx{cursor:pointer;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card small{display:block}body.isdash #note{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:11px;margin:16px 0}
+.file{display:block;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:7px;padding:11px 14px;color:inherit;text-decoration:none}
+a.file:hover{border-color:var(--accent)}.file.off{opacity:.55;border-top-color:var(--line)}.file b{font-size:1.12em}.file small{display:block}
+.toc{display:flex;gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}.toc:hover{color:var(--accent)}
+.toc>span:first-child{min-width:2.7em;text-align:right;color:var(--mute)}.toc small{display:block}.toc.read{opacity:.55}.dash h3{margin:24px 0 4px;color:var(--accent)}
+.np{display:flex;justify-content:space-between;gap:12px;margin-top:30px;font-family:inherit}.np button{max-width:48%;font-size:16px;text-align:left}
+#fn{display:flex;gap:6px;align-items:center}#fn[hidden]{display:none}
+h1{line-height:1.5;font-size:1.5em}a{color:var(--accent)}mark{background:var(--mark);color:inherit}
+#note{width:340px;border-left:1px solid var(--line);padding:8px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+textarea{min-height:200px;width:100%;resize:vertical}
+.md{background:var(--card);padding:6px 10px;border-radius:5px;overflow-wrap:anywhere}
+progress{width:100%;accent-color:var(--accent)}
+@media(max-width:850px){main{flex-direction:column;overflow:auto}aside,#note{width:100%;max-height:45vh;flex:none}#view{flex:none;height:75vh}}
+</style></head><body>
+<div class="bar">
+<button id="home">⌂ সূচিপত্র</button><span id="fn" hidden><button id="fp" title="আগের ফাইল">‹</button><select id="fs" aria-label="ফাইল"></select><button id="fx" title="পরের ফাইল">›</button><a href="index.html">সব ফাইল</a></span>
+<button id="bs">☰ তালিকা</button><input id="q" placeholder="শিরোনাম / লেবেল খুঁজুন">
+<button id="deep">সব লেখায় খুঁজুন</button>
+<select id="flt"><option value="">সব</option><option value="unread">অপঠিত</option><option value="read">পঠিত</option><option value="star">তারকা</option><option value="noted">নোট আছে</option><option value="hl">হাইলাইট আছে</option></select>
+<button id="dash">ড্যাশবোর্ড</button><button id="bn">নোট প্যানেল</button>
+<button id="minus">A−</button><button id="plus">A+</button><button id="theme">◐</button><span id="stat" class="mute"></span>
+</div>
+<div id="tabs"></div>
+<main><aside><div class="bar"><button id="prev">‹</button><select id="pg"></select><button id="next">›</button></div><div id="list"></div></aside>
+<div id="view"></div>
+<section id="note">
+<div class="bar"><button id="quote">বাছাই করা অংশ নোটে</button><button id="paste">পেস্ট</button><button id="cpn">নোট কপি</button></div>
+<textarea id="nt" placeholder="নোট লিখুন (Markdown বা HTML)"></textarea><div id="pre" class="md"></div>
+<b>Gemini-কে জিজ্ঞাসা</b><select id="pr"></select><button id="ask">প্রম্পট কপি করে Gemini খুলুন</button>
+</section></main>
+<div id="hb" hidden></div>
+<script src="data/index.js"></script>
+<script src="data/files.js"></script>
+<script>
+const $=id=>document.getElementById(id),BY=Object.fromEntries(A.map(a=>[a.id,a])),C=FILE<0?{}:{[FILE]:INLINE},wait={},FL=window.FILES||[];
+A.forEach((a,i)=>a.n=Math.max(FILE,0)*PER+i+1);
+/* Notes, read marks and stars are shared by all files ("edr"). Open tabs belong to each file (VK).
+Several files can be open at once, so every save first re-reads what the others have written. */
+const KEEP=['notes','read','star','pos'],VK='edr-view'+(FILE<0?'':FILE),get=k=>JSON.parse(localStorage.getItem(k)||'{}');
+const S=Object.assign({notes:{},read:{},star:{},pos:{},tabs:[],cur:null,page:0,fs:18,dark:false},get('edr'),FILE<0?{}:{tabs:[],cur:null,page:0},get(VK));
+let full=false,raw=localStorage.getItem('edr'),rawH=localStorage.getItem('edr-hl');
+const sync=()=>{if(full)return;const f=get('edr');KEEP.forEach(k=>S[k]=f[k]||{})};
+function store(){try{const{tabs,cur,page,...all}=S,j=JSON.stringify(all);localStorage.setItem('edr',j);raw=j;localStorage.setItem(VK,JSON.stringify({tabs,cur,page}));full=false}
+catch(e){full=true;alert('ব্রাউজারের জায়গা শেষ। ড্যাশবোর্ড থেকে ব্যাকআপ নিন।')}}
+const save=()=>{sync();store()},put=(k,id,v)=>{sync();if(v)S[k][id]=v;else delete S[k][id];store()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function P(n,d){C[n]=d;(wait[n]||[]).forEach(f=>f());delete wait[n]}
+function load(n){return new Promise((ok,no)=>{if(C[n])return ok();if(wait[n])return wait[n].push(ok);wait[n]=[ok];
+const s=document.createElement('script');s.src=`data/p${n}.js`;s.onerror=()=>{delete wait[n];no()};document.head.append(s)})}
+/* Highlights. H[id]={a:article,c:colour,t:time,r:[[paragraph,start,end]],x:[text of each range]} */
+const COL={yellow:'হলুদ',red:'লাল',blue:'নীল',green:'সবুজ',pink:'গোলাপি'},readH=()=>JSON.parse(localStorage.getItem('edr-hl')||'{}');
+let H=readH(),HA={};
+function indexH(){HA={};for(const i in H)(HA[H[i].a]=HA[H[i].a]||[]).push(i);for(const a in HA)HA[a].sort((x,y)=>H[x].t-H[y].t)}
+indexH();
+function saveH(){try{const j=JSON.stringify(H);localStorage.setItem('edr-hl',j);rawH=j}catch(e){alert('ব্রাউজারের জায়গা শেষ। ড্যাশবোর্ড থেকে ব্যাকআপ নিন।')}indexH();list();refresh()}
+function resync(){const r=localStorage.getItem('edr'),h=localStorage.getItem('edr-hl'),a=r!==raw&&!full,b=h!==rawH;if(!a&&!b)return;
+if(a){raw=r;sync();if(S.cur){$('nt').value=S.notes[S.cur]||'';$('pre').innerHTML=md($('nt').value)}}
+if(b){rawH=h;H=readH();indexH()}list();if(document.body.classList.contains('isdash'))drawDash();else if(!BY[S.cur])show();else if(b)paint()}
+for(const ev of ['storage','focus','pageshow'])addEventListener(ev,resync);
+const bodyOf=id=>BY[id]&&(C[BY[id].p]||{})[id];
+const txt=h=>h.x.map((x,i)=>(i?(h.r[i][0]===h.r[i-1][0]?' … ':' '):'')+x).join('');
+function paint(){const id=S.cur,b=bodyOf(id),el=$('body');if(!b||!el)return;const M=b.map(()=>[]);
+for(const i of HA[id]||[])H[i].r.forEach(([p,s,e],k)=>{const x=H[i].x[k];
+if((b[p]||'').slice(s,e)!==x){p=b.findIndex(q=>q.includes(x));if(p<0)return;s=b[p].indexOf(x);e=s+x.length} /* article text changed: find it again */
+M[p].push({s,e,i})});
+el.innerHTML=b.map((t,p)=>{if(term)for(let k=t.indexOf(term);k>=0;k=t.indexOf(term,k+term.length))M[p].push({s:k,e:k+term.length});
+const cut=[...new Set([0,t.length,...M[p].flatMap(m=>[m.s,m.e])])].sort((x,y)=>x-y);let h='';
+for(let k=0;k<cut.length-1;k++){const on=M[p].filter(m=>m.s<=cut[k]&&m.e>=cut[k+1]),m=on.filter(m=>m.i).pop(),f=on.some(m=>!m.i),q=esc(t.slice(cut[k],cut[k+1]));
+h+=m?`<mark class="hl ${H[m.i].c}${f?' f':''}" data-h="${m.i}">${q}</mark>`:f?`<mark>${q}</mark>`:q}
+return `<p>${h}</p>`}).join('')}
+function picked(){const g=getSelection(),el=$('body');if(!g.rangeCount||g.isCollapsed||!el||!bodyOf(S.cur))return null;
+const R=g.getRangeAt(0),r=[],x=[];if(!R.intersectsNode(el))return null;
+[...el.children].forEach((p,i)=>{if(!R.intersectsNode(p))return;const all=document.createRange();all.selectNodeContents(p);
+const at=(n,o)=>{const q=all.cloneRange();q.setEnd(n,o);return q.toString().length},t=p.textContent;
+let s=p.contains(R.startContainer)?at(R.startContainer,R.startOffset):0,e=p.contains(R.endContainer)?at(R.endContainer,R.endOffset):t.length;
+while(s<e&&/\s/.test(t[s]))s++;while(e>s&&/\s/.test(t[e-1]))e--;if(e>s){r.push([i,s,e]);x.push(t.slice(s,e))}});
+return r.length?{r,x}:null}
+function mark(c){if(!pend)return;resync();const a=S.cur,b=bodyOf(a);
+for(const i of HA[a]||[]){const h=H[i],r=[],x=[]; /* the new colour replaces whatever it covers */
+h.r.forEach(([p,s,e],k)=>{let part=[[s,e,h.x[k]]];for(const[q,u,v]of pend.r)if(q===p)part=part.flatMap(([m,n,y])=>v<=m||u>=n?[[m,n,y]]:[[m,u,y.slice(0,Math.max(0,u-m))],[v,n,y.slice(v-m)]].filter(z=>z[1]>z[0]&&z[2].trim()));
+part.forEach(([m,n,y])=>{r.push([p,m,n]);x.push(y)})});
+if(r.length)H[i]={...h,r,x};else delete H[i]}
+H[Date.now().toString(36)+Math.random().toString(36).slice(2,8)]={a,c,t:Date.now(),r:pend.r,x:pend.x};
+getSelection().removeAllRanges();hideBar();saveH()}
+/* Colour bar: on a selection it creates, on an existing highlight it edits */
+let pend=null,edit=null,selT;
+function hideBar(){$('hb').hidden=true;pend=edit=null}
+function bar(rect){const h=$('hb'),c=edit&&H[edit].c;
+h.innerHTML=Object.keys(COL).map((k,i)=>`<button data-c="${k}" class="${k} ${k===c?'on':''}" title="${COL[k]} (${i+1})" aria-label="${COL[k]}"></button>`).join('')+
+(S.cur?'<button data-b="note">নোটে</button>':'')+'<button data-b="copy">কপি</button>'+(edit?'<button data-b="del">মুছুন</button>':'')+'<button data-b="x" aria-label="বন্ধ">✕</button>';
+h.hidden=false;const w=h.offsetWidth,t=h.offsetHeight;
+if(matchMedia('(pointer:coarse)').matches){h.style.left=(innerWidth-w)/2+'px';h.style.top=innerHeight-t-14+'px';return}
+h.style.left=Math.max(8,Math.min(innerWidth-w-8,rect.left+rect.width/2-w/2))+'px';
+h.style.top=Math.max(8,Math.min(innerHeight-t-8,rect.bottom+t+17<innerHeight?rect.bottom+9:rect.top-t-9))+'px'}
+document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(()=>{const p=picked();if(p){pend=p;edit=null;bar(getSelection().getRangeAt(0).getBoundingClientRect())}else if(pend)hideBar()},150)});
+$('hb').onpointerdown=$('hb').onmousedown=e=>e.preventDefault();
+$('hb').onclick=e=>{const c=e.target.dataset.c,b=e.target.dataset.b,i=edit;
+if(c){if(!i)return mark(c);if(H[i])H[i]={...H[i],c};hideBar();return saveH()}
+if(!b)return;const t=i?txt(H[i]):pend?txt(pend):'';
+if(b==='del'){if(confirm('এই হাইলাইটটি মুছবেন?')){delete H[i];hideBar();saveH()}return}
+if(b==='note')add('> '+t.replace(/\s+/g,' '));if(b==='copy')copy(t);if(!i)getSelection().removeAllRanges();hideBar()};
+const editBar=(i,el)=>{pend=null;edit=i;bar(el.getBoundingClientRect())};
+document.addEventListener('mousedown',e=>{if(edit&&!e.target.closest('#hb'))hideBar()});
+document.addEventListener('keydown',e=>{if($('hb').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+if(e.key==='Escape'){getSelection().removeAllRanges();return hideBar()}const b=/^[1-5]$/.test(e.key)&&$('hb').querySelectorAll('[data-c]')[e.key-1];if(b){e.preventDefault();b.click()}});
+document.addEventListener('scroll',()=>{if(edit)hideBar()},true);
+/* Markdown + safe HTML */
+function md(t){let h=t.replace(/^### (.*)$/gm,'<h4>$1</h4>').replace(/^## (.*)$/gm,'<h3>$1</h3>').replace(/^# (.*)$/gm,'<h2>$1</h2>')
+.replace(/^> (.*)$/gm,'<blockquote>$1</blockquote>').replace(/^[-*] (.*)$/gm,'<li>$1</li>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+.replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/\[(.+?)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>')
+.replace(/\n(?!<)/g,'<br>');
+const d=new DOMParser().parseFromString(h,'text/html');d.querySelectorAll('script,style,iframe,object,embed,link,meta,form,svg,math').forEach(e=>e.remove());
+d.querySelectorAll('*').forEach(e=>[...e.attributes].forEach(x=>{if(x.name!=='href'||!/^https?:/i.test(x.value))e.removeAttribute(x.name)}));
+return d.body.innerHTML}
+let hits=null,term='';
+function filtered(){const q=$('q').value.toLowerCase(),f=$('flt').value;return A.filter(a=>(hits?hits.has(a.id):(a.t+' '+a.l+' '+a.d).toLowerCase().includes(q))
+&&(!f||(f==='read'?S.read[a.id]:f==='unread'?!S.read[a.id]:f==='star'?S.star[a.id]:f==='hl'?HA[a.id]:S.notes[a.id])))}
+function list(){const r=filtered(),n=Math.max(1,Math.ceil(r.length/PER));S.page=Math.min(S.page,n-1);
+$('pg').innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}">পৃষ্ঠা ${i+1}/${n}</option>`).join('');$('pg').value=S.page;
+$('list').innerHTML=r.slice(S.page*PER,(S.page+1)*PER).map(a=>`<div class="item ${S.read[a.id]?'read':''}" data-id="${a.id}">${a.n}. ${esc(a.t)}<br><small>${esc(a.d)} ${esc(a.l)} ${S.star[a.id]?'★':''}${S.notes[a.id]?' ✎':''} ${[...new Set((HA[a.id]||[]).map(i=>H[i].c))].map(c=>`<i class="dot ${c}"></i>`).join('')}${a.ok?'':' (অনলাইনে পড়ুন)'}</small></div>`).join('')||'<p class="item">কিছু পাওয়া যায়নি</p>';
+const rd=A.map(a=>S.read[a.id]).filter(Boolean),today=new Date().toDateString();
+$('stat').textContent=`পঠিত ${rd.length}/${A.length}, আজ ${rd.filter(x=>x===today).length}`}
+function tabs(){$('tabs').innerHTML=S.tabs.filter(i=>BY[i]).map(i=>`<button data-id="${i}" class="${i===S.cur?'on':''}">${esc(BY[i].t.slice(0,22))} <span data-x="${i}">✕</span></button>`).join('')}
+function openA(id,hid,swap){if(!S.tabs.includes(id)){const k=swap?S.tabs.indexOf(S.cur):-1;if(k<0)S.tabs.push(id);else S.tabs[k]=id}S.cur=id;save();show(hid)}
+/* Start screens: index.html shows the files, page_NNN.html shows its table of contents */
+const day=d=>/^\d{4}-\d\d-\d\d$/.test(d)?new Date(d+'T00:00').toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}):esc(d);
+const span=(x,y)=>x===y?day(x):day(x)+' – '+day(y);
+function filesView(){const rd={};A.forEach(a=>{if(S.read[a.id])rd[a.p]=(rd[a.p]||0)+1});
+return `<article class="dash"><h1>সম্পাদকীয় পাঠক</h1><p class="mute">মোট ${bn(A.length)}টি লেখা, ${bn(FL.length)}টি ফাইল। একটি ফাইল খুলুন, অথবা পাশের তালিকা থেকে সরাসরি লেখা পড়ুন।</p><div class="grid">${FL.map((f,i)=>{
+const n=f.b-f.a+1,t=`<b>ফাইল ${bn(i+1)}</b><small>লেখা ${bn(f.a)}–${bn(f.b)}</small><small class="mute">${span(f.d1,f.d2)}</small>`;
+return f.ok?`<a class="file" href="${f.f}">${t}<small class="mute">পঠিত ${bn(rd[i]||0)}/${bn(n)}${f.ok<n?`, ডাউনলোড ${bn(f.ok)}/${bn(n)}`:''}</small><progress max="${n}" value="${rd[i]||0}"></progress></a>`:`<div class="file off">${t}<small>এখনো ডাউনলোড হয়নি</small></div>`}).join('')}</div></article>`}
+function tocView(){let last=null;const ds=A.map(a=>a.d).filter(Boolean).sort();
+return `<article class="dash"><h1>সম্পাদকীয় সংকলন: ফাইল ${bn(FILE+1)}</h1><p class="mute">লেখা ${bn(A[0].n)}–${bn(A.at(-1).n)}${ds.length?', '+span(ds[0],ds.at(-1)):''}</p>${A.map(a=>{
+const h=a.d!==last?`<h3>${day(a.d)}</h3>`:'';last=a.d;return h+`<a class="toc ${S.read[a.id]?'read':''}" href="#" data-open="${a.id}"><span>${bn(a.n)}</span><span>${esc(a.t)}${S.star[a.id]?' ★':''}${S.notes[a.id]?' ✎':''}<small class="mute">${esc(a.l)}${a.ok?'':' (অনলাইনে পড়ুন)'}</small></span></a>`}).join('')}</article>`}
+const near=(a,o,t)=>{const b=A[A.indexOf(a)+o];return b?`<button data-open="${b.id}" data-swap="1">${t}<br><small class="mute">${esc(b.t)}</small></button>`:'<span></span>'};
+async function show(hid){const id=S.cur,a=BY[id];document.body.classList.remove('isdash');hideBar();tabs();$('nt').value=a&&S.notes[id]||'';$('pre').innerHTML=md($('nt').value);$('nt').disabled=!a;
+if(!a){$('view').innerHTML=FILE<0?filesView():tocView();$('view').scrollTop=0;return}
+try{await load(a.p)}catch(e){}if(S.cur!==id)return;
+const body=(C[a.p]||{})[id];
+$('view').innerHTML=`<article><h1>${esc(a.t)}</h1><p class="mute">${esc(a.d)} ${esc(a.l)}</p><div class="bar">
+<button data-a="read">${S.read[id]?'✓ পঠিত':'পঠিত চিহ্নিত করুন'}</button><button data-a="star">${S.star[id]?'★':'☆'} তারকা</button>
+<button data-a="copy">লেখা কপি</button><button data-a="clear">হাইলাইট মুছুন</button><a href="${esc(a.url)}" target="_blank">অনলাইনে পড়ুন</a></div><progress id="prog" max="1" value="0"></progress>
+<div id="body">${body?'':'<p>এই লেখাটি এখনো ডাউনলোড হয়নি।</p>'}</div><div class="np">${near(a,-1,'‹ আগের লেখা')}${near(a,1,'পরের লেখা ›')}</div></article>`;
+paint();const v=$('view');v.scrollTop=(S.pos[id]||0)*(v.scrollHeight-v.clientHeight);
+if(hid){const m=v.querySelectorAll(`[data-h="${hid}"]`);if(m[0]){m[0].scrollIntoView({block:'center'});m.forEach(x=>x.classList.add('flash'));setTimeout(()=>m.forEach(x=>x.classList.remove('flash')),1600)}}}
+let timer;$('view').onscroll=()=>{const v=$('view'),id=S.cur;if(!id||!$('prog'))return;const x=v.scrollTop/Math.max(1,v.scrollHeight-v.clientHeight);
+$('prog').value=x;S.pos[id]=x;if(x>.95&&!S.read[id]){put('read',id,new Date().toDateString());list()}clearTimeout(timer);timer=setTimeout(()=>put('pos',id,x),400)};
+$('view').onclick=e=>{const o=e.target.closest('[data-open]'),D=(o||e.target).dataset,k=D.a,id=S.cur;
+if(D.open){e.preventDefault();return openA(D.open,D.go,D.swap)}
+if(D.h&&getSelection().isCollapsed)return editBar(D.h,e.target);
+if(D.edit)return editBar(D.edit,e.target);
+if(D.del){if(confirm('এই হাইলাইটটি মুছবেন?')){delete H[D.del];saveH()}return}
+if(D.wipe)return wipe(D.wipe);if(!k)return;if(k==='clear')return wipe(id);
+if(k==='copy')return copy($('body').innerText);
+put(k,id,S[k][id]?null:k==='read'?new Date().toDateString():1);list();show()};
+function wipe(a){const n=(HA[a]||[]).length;if(n&&confirm(`“${BY[a].t}” লেখার ${bn(n)}টি হাইলাইট মুছবেন?`)){HA[a].forEach(i=>delete H[i]);saveH()}}
+const bn=n=>Number(n).toLocaleString('bn-BD');
+function copy(t){navigator.clipboard.writeText(t).catch(()=>prompt('Ctrl+C চাপুন',t))}
+$('list').onclick=e=>{const x=e.target.closest('[data-id]');if(x)openA(x.dataset.id)};
+$('tabs').onclick=e=>{const x=e.target.dataset.x;if(x){S.tabs=S.tabs.filter(i=>i!==x);if(S.cur===x)S.cur=S.tabs.at(-1)||null;save();return show()}
+const b=e.target.closest('[data-id]');if(b)openA(b.dataset.id)};
+function note(v){const id=S.cur;if(!id)return;$('nt').value=v;put('notes',id,v.trim()?v:null);$('pre').innerHTML=md(v)}
+const add=t=>note(($('nt').value?$('nt').value+'\n':'')+t);
+$('nt').oninput=()=>note($('nt').value);
+$('quote').onmousedown=e=>e.preventDefault();
+$('quote').onclick=()=>{const t=String(getSelection()).trim();if(t)add('> '+t.replace(/\n+/g,' '))};
+$('paste').onclick=async()=>{try{add(await navigator.clipboard.readText())}catch(e){alert('নোট বক্সে Ctrl+V চাপুন')}};
+$('cpn').onclick=()=>copy($('nt').value);
+/* Dashboard */
+let mode='hl',F={q:'',c:'',d:'all',from:'',to:'',old:false,n:PER};
+const link=(i,go)=>`<a href="#" data-open="${i}"${go?` data-go="${go}"`:''}>${esc(BY[i].t)}</a>`,when=t=>new Date(t).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'});
+const chips=(k,o)=>o.map(([v,t,c])=>`<button data-f="${k}" data-v="${v}" class="${F[k]===v?'on':''}">${c?`<i class="dot ${c}"></i> `:''}${t}</button>`).join('');
+function inTime(t){const day=864e5;if(F.d==='day')return t>=new Date().setHours(0,0,0,0);if(F.d==='week')return t>=Date.now()-7*day;if(F.d==='month')return t>=Date.now()-30*day;
+if(F.d==='custom')return(!F.from||t>=new Date(F.from+'T00:00'))&&(!F.to||t<=new Date(F.to+'T23:59:59.999'));return true}
+/* everything except the colour filter, so each colour chip can show its own count */
+const base=()=>{const q=F.q.trim().toLowerCase();return Object.keys(H).filter(i=>{const h=H[i];return BY[h.a]&&inTime(h.t)&&(!q||(txt(h)+' '+BY[h.a].t).toLowerCase().includes(q))})};
+const chosen=()=>base().filter(i=>!F.c||H[i].c===F.c).sort((x,y)=>(H[y].t-H[x].t)*(F.old?-1:1));
+function refresh(){if(document.body.classList.contains('isdash'))drawDash();else paint()}
+function dash(){S.cur=null;save();show();document.body.classList.add('isdash');
+$('view').innerHTML=`<article class="dash"><h1>ড্যাশবোর্ড</h1>${FILE<0?'':'<p class="mute">এখানে শুধু এই ফাইলের নোট ও হাইলাইট আছে। সবগুলো একসঙ্গে দেখতে index.html খুলুন।</p>'}<div class="bar" id="dm">${[['hl','হাইলাইট'],['file','চিহ্নিত লেখা'],['article','নোট: লেখা অনুযায়ী'],['note','নোট: আলাদা আলাদা']].map(([k,t])=>`<button data-m="${k}">${t}</button>`).join('')}</div>
+<div id="df"><input type="search" id="dq" placeholder="হাইলাইট / নোট / শিরোনামে খুঁজুন"><div id="dc"></div><div class="bar" id="dr"><input type="date" id="d1" aria-label="শুরু"> – <input type="date" id="d2" aria-label="শেষ"></div></div><div id="dl"></div>
+<hr><div class="bar"><button id="ex">ব্যাকআপ (JSON)</button><label>ব্যাকআপ ফেরান <input type="file" id="im" accept=".json"></label></div></article>`;
+$('view').scrollTop=0;$('dq').value=F.q;$('dq').oninput=()=>{F.q=$('dq').value;F.n=PER;drawDash()};
+$('dm').onclick=e=>{if(e.target.dataset.m){mode=e.target.dataset.m;F.n=PER;drawDash()}};
+$('dc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){F[b.dataset.f]=b.dataset.v;F.n=PER}
+else if(b.id==='so')F.old=!F.old;else if(b.id==='ca')return copy(chosen().map(i=>`> ${txt(H[i]).replace(/\s+/g,' ')}\n— ${BY[H[i].a].t} (${BY[H[i].a].url})`).join('\n\n'));drawDash()};
+$('d1').value=F.from;$('d2').value=F.to;$('dr').onchange=()=>{F.from=$('d1').value;F.to=$('d2').value;F.n=PER;drawDash()};
+$('ex').onclick=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({...S,hl:H})],{type:'application/json'}));l.download='editorial-backup.json';l.click()};
+$('im').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());sync();for(const k of ['notes','read','star'])Object.assign(S[k],d[k]);let n=0;
+for(const[i,h]of Object.entries(d.hl||{}))if(/^\w+$/.test(i)&&h&&COL[h.c]&&Array.isArray(h.r)&&Array.isArray(h.x)&&h.r.length&&h.r.length===h.x.length&&h.r.every(Array.isArray)&&h.x.every(x=>typeof x==='string')){H[i]={a:String(h.a),c:h.c,t:+h.t||0,r:h.r,x:h.x};n++}
+store();saveH();alert(`ব্যাকআপ ফেরানো হয়েছে (হাইলাইট ${bn(n)}টি)`)}catch(x){alert('ফাইলটি পড়া যায়নি')}};
+drawDash()}
+function drawDash(){hideBar();document.querySelectorAll('#dm button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+const q=F.q.trim().toLowerCase(),has=t=>!q||t.toLowerCase().includes(q);let f='',out=[],none='এখনো কোনো নোট নেই। একটি লেখা খুলে নোট লিখুন।';
+if(mode==='hl'){const all=base(),r=chosen(),cnt=c=>bn(all.filter(i=>H[i].c===c).length);none=Object.keys(H).length?'এই ফিল্টারে কিছু নেই।':'এখনো কোনো হাইলাইট নেই। একটি লেখা খুলে অংশ বাছাই করুন, তারপর রং বেছে নিন।';
+f=`<div class="bar">${chips('c',[['',`সব ${bn(all.length)}`],...Object.keys(COL).map(c=>[c,`${COL[c]} ${cnt(c)}`,c])])}</div>
+<div class="bar">${chips('d',[['all','সব সময়'],['day','আজ'],['week','৭ দিন'],['month','৩০ দিন'],['custom','তারিখ বাছুন']])}</div>
+<div class="bar"><b>মোট ${bn(r.length)}</b><button id="so">${F.old?'পুরোনো আগে':'নতুন আগে'} ⇅</button><button id="ca">তালিকা কপি</button></div>`;
+out=r.map(i=>()=>{const h=H[i];return `<div class="card hc ${h.c}"><div><span class="tx" data-open="${h.a}" data-go="${i}">${esc(txt(h))}</span><small>${link(h.a,i)}</small><small class="mute">${when(h.t)}</small></div><button data-edit="${i}">রং</button><button data-del="${i}">মুছুন</button></div>`})}
+else if(mode==='file'){none='কোনো চিহ্নিত লেখা নেই।';const last=a=>H[HA[a].at(-1)].t;
+const r=Object.keys(HA).filter(a=>BY[a]&&has(BY[a].t)).sort((x,y)=>last(y)-last(x));f=`<div class="bar"><b>মোট লেখা ${bn(r.length)}</b></div>`;
+out=r.map(a=>()=>`<div class="card"><div>${link(a)}<small class="mute">সর্বশেষ: ${when(last(a))}</small><small>${Object.keys(COL).map(c=>[c,HA[a].filter(i=>H[i].c===c).length]).filter(x=>x[1]).map(([c,n])=>`<i class="dot ${c}"></i> ${bn(n)}`).join(' &nbsp; ')}</small></div><b>${bn(HA[a].length)}টি</b><button data-wipe="${a}">মুছুন</button></div>`)}
+else{const ids=Object.keys(S.notes).filter(i=>BY[i]);
+if(mode==='article')out=ids.filter(i=>has(S.notes[i]+' '+BY[i].t)).map(i=>()=>`<h3>${link(i)}</h3><div class="md">${md(S.notes[i])}</div>`);
+else out=ids.flatMap(i=>S.notes[i].split('\n').filter(x=>x.trim()&&has(x+' '+BY[i].t)).map(x=>()=>`<div class="card"><div>${md(x)}<small>${link(i)}</small></div></div>`))}
+$('dr').style.display=mode==='hl'&&F.d==='custom'?'':'none';$('dc').innerHTML=f;$('dl').innerHTML=out.slice(0,F.n).map(x=>x()).join('')+(out.length>F.n?`<button id="mo">আরও দেখান (${bn(out.length-F.n)})</button>`:'')||`<p class="mute">${none}</p>`;
+if($('mo'))$('mo').onclick=()=>{F.n+=PER;drawDash()}}
+$('dash').onclick=dash;
+const PR=[['সারসংক্ষেপ','৫টি পয়েন্টে সারসংক্ষেপ দাও'],['যুক্তি বিশ্লেষণ','মূল যুক্তি, প্রমাণ ও দুর্বলতা বিশ্লেষণ করো'],['বিপরীত মত','এর বিপরীতে সবচেয়ে শক্তিশালী যুক্তি দাও'],['শব্দভান্ডার','কঠিন বাংলা শব্দের অর্থ ও ইংরেজি প্রতিশব্দ দাও'],['ইংরেজি অনুবাদ','ইংরেজিতে অনুবাদ করো'],['লেখার কৌশল','ভালো সম্পাদকীয় হিসেবে এর কাঠামো ও কৌশল ব্যাখ্যা করো'],['পরীক্ষার প্রশ্ন','এই লেখা থেকে ৫টি প্রশ্ন ও উত্তর তৈরি করো']];
+$('pr').innerHTML=PR.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+$('ask').onclick=()=>{if(!S.cur||!$('body'))return alert('আগে একটি লেখা খুলুন');copy(PR[$('pr').value][1]+'\n\nশিরোনাম: '+BY[S.cur].t+'\n\n'+$('body').innerText);window.open('https://gemini.google.com/app','_blank')};
+/* Search all text */
+$('deep').onclick=async()=>{const q=$('q').value.trim();if(!q)return;const found=new Set(),ps=[...new Set(A.filter(a=>a.ok).map(a=>a.p))];
+for(const[j,i]of ps.entries()){$('deep').textContent=`খোঁজা হচ্ছে ${j+1}/${ps.length}`;try{await load(i)}catch(e){continue}
+for(const[id,b]of Object.entries(C[i]))if(BY[id]&&(BY[id].t+' '+b.join(' ')).includes(q))found.add(id)}
+hits=found;term=q;S.page=0;$('deep').textContent=`${found.size}টি লেখায় পাওয়া গেছে`;list();if(S.cur)show()};
+$('q').oninput=()=>{hits=null;term='';S.page=0;$('deep').textContent='সব লেখায় খুঁজুন';list()};
+$('flt').onchange=()=>{S.page=0;list()};$('pg').onchange=()=>{S.page=+$('pg').value;list();save()};
+$('prev').onclick=()=>{S.page=Math.max(0,S.page-1);list();save()};$('next').onclick=()=>{S.page++;list();save()};
+$('bs').onclick=()=>document.body.classList.toggle('noside');$('bn').onclick=()=>document.body.classList.toggle('nonote');
+const look=()=>{document.body.classList.toggle('dark',S.dark);document.body.style.setProperty('--fs',S.fs+'px');save()};
+$('theme').onclick=()=>{S.dark=!S.dark;look()};$('plus').onclick=()=>{S.fs++;look()};$('minus').onclick=()=>{S.fs--;look()};
+$('home').onclick=()=>{S.cur=null;save();show()};
+if(FILE<0)$('home').textContent='⌂ সব ফাইল';
+else{document.title=`ফাইল ${bn(FILE+1)}: সম্পাদকীয় পাঠক`;if(FL.length){ /* hidden when this file is used alone, without data/ */
+const go=i=>{if(FL[i]&&FL[i].ok)location.href=FL[i].f};$('fn').hidden=false;
+$('fs').innerHTML=FL.map((f,i)=>`<option value="${i}" ${f.ok?'':'disabled'}>ফাইল ${bn(i+1)} (${bn(f.a)}–${bn(f.b)})</option>`).join('');$('fs').value=FILE;
+$('fs').onchange=()=>go(+$('fs').value);$('fp').onclick=()=>go(FILE-1);$('fx').onclick=()=>go(FILE+1);
+$('fp').disabled=!(FL[FILE-1]||{}).ok;$('fx').disabled=!(FL[FILE+1]||{}).ok}}
+look();list();show();
+</script></body></html>
