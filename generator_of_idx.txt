@@ -22,7 +22,7 @@ from urllib.parse import quote
 DEFAULT_IGNORE = [
     ".git", ".github", ".gitignore", ".DS_Store", "__pycache__", "node_modules",
     "index.html", "generate_index.py", "index_generator.txt", "generator.txt",
-    "LICENSE", "backup", "data",
+    "LICENSE", "backup", "data","fix_names.py",
 ]
 
 ICONS = {
