@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>বাংলাদেশের জেলা চিনি</title>
-<meta name="claude:search" content="A Bangladesh geography learning game for all 64 districts. Four modes: find the named district on the map, pick the name of a highlighted district from four choices, explore a study atlas with memory cards, or a normal map view where a tapped district or division grows with its name. Includes famous facts for each district, two-step hints, retrying missed districts, saved mastery progress, a weak-district practice mode, streaks, division colours and river and border labels. Works on phones with pinch zoom.">
+<meta name="claude:search" content="A Bangladesh geography learning game for all 64 districts. Four modes: find the named district on the map, pick the name of a highlighted district from four choices, explore a study atlas with memory cards, or a normal map view where a tapped district or division grows with its name. Includes famous facts for each district, two-step hints, retrying missed districts, saved mastery progress, a weak-district practice mode, streaks, division colours and river and border labels. Works on phones with pinch zoom, with full screen and portrait modes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -193,6 +193,10 @@ header h1 i{width:22px;height:22px;border-radius:50%;background:var(--red);displ
     <button id="lTint" aria-pressed="false">🎨 বিভাগ রঙ</button>
     <button id="lGeo" aria-pressed="false">〰️ নদী ও সীমান্ত</button>
   </div>
+  <div id="tools">
+    <button class="scr" data-scr="fs" aria-pressed="false" aria-label="ফুল স্ক্রিন" title="ফুল স্ক্রিন · কীবোর্ড: F"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="b" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+    <button class="scr" data-scr="pt" aria-pressed="false" aria-label="পোর্ট্রেট মোড" title="পোর্ট্রেট মোড · কীবোর্ড: P"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></button>
+  </div>
   <div class="zoom ctl" id="zoom"><button id="zIn" aria-label="জুম ইন">+</button><button id="zOut" aria-label="জুম আউট">−</button><button id="zFit" aria-label="পুরো ম্যাপ" style="font-size:16px">⤢</button></div>
   <div id="card" aria-live="polite">
     <div class="info">
@@ -254,8 +258,39 @@ header h1 i{width:22px;height:22px;border-radius:50%;background:var(--red);displ
 .row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1 1 140px}
 @media (max-width:420px){.panel{padding:16px}.types button{padding:7px}.types button b{font-size:15px}.panel h2{font-size:24px}}
 </style>
+<style>
+/* full screen + portrait */
+.scr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scr .b,.scr[aria-pressed=true] .a{display:none}.scr[aria-pressed=true] .b{display:inline}
+#tools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:1;transition:top .2s}
+#tools button{width:44px;height:44px;border:0;border-radius:12px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.18);display:grid;place-items:center;padding:0}
+.scrRow{display:flex;gap:8px;margin:0 0 12px}
+.scrRow .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.2}
+#tools button[aria-pressed=true],.scrRow .btn[aria-pressed=true]{background:var(--green);color:#fff}
+@media (max-height:520px) and (min-width:600px){#tools{flex-direction:row}}
+html.fs #app{max-width:none}
+html.fs header{padding-top:3px;padding-bottom:3px}
+html.fs .stat{display:flex;align-items:baseline;justify-content:center;gap:5px}
+/* portrait: a phone-shaped column on wide screens; phones are locked upright instead */
+@media (min-height:521px) and (min-aspect-ratio:3/4){
+  html.pt{--pw:max(360px,62vh)}
+  html.pt body{background:color-mix(in srgb,var(--bg) 82%,#000)}
+  html.pt #app{max-width:var(--pw);background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,.3)}
+  html.pt .ov{left:50%;right:auto;width:min(100%,var(--pw));transform:translateX(-50%)}
+  html.pt .types{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.pt header{padding:6px 10px;gap:6px}html.pt header h1{font-size:17px}
+  html.pt .stat{min-width:54px;padding:2px 7px}html.pt .stat b{font-size:16px}html.pt .stat small{font-size:11px}
+  html.pt #ask{padding:6px 10px;gap:6px}html.pt .btn{padding:8px 10px}
+  html.pt #target{font-size:26px}html.pt #target.q{font-size:20px}
+  html.pt #card.on{grid-template-columns:1fr}html.pt #nextB{width:100%}
+}
+</style>
 <div class="ov on" id="ovStart"><div class="panel">
   <div class="ph"><h2>বাংলাদেশের ৬৪ জেলা</h2><button class="btn" id="resumeB" hidden>চালিয়ে যান →</button></div>
+  <div class="scrRow">
+    <button class="btn scr" data-scr="fs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="b" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>ফুল স্ক্রিন</span></button>
+    <button class="btn scr" data-scr="pt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg><span>পোর্ট্রেট</span></button>
+  </div>
   <div class="mast">
     <div class="top"><span>মাস্টারি প্রগ্রেস</span><b id="mastTxt">০/৬৪ জেলা</b></div>
     <div class="mbar"><div id="mastBar"></div></div>
@@ -361,7 +396,8 @@ $("lTint").onclick=()=>{L.tint=!L.tint;applyLayers()};$("lGeo").onclick=()=>{L.g
 
 // keep zoom/layer buttons clear of the bottom panels
 function placeCtl(){const bp=bottomPanel();const pr=bp&&bp.getBoundingClientRect();
-  for(const el of [$("zoom"),$("layers")]){el.style.bottom="";if(!pr)continue;const base=parseFloat(getComputedStyle(el).bottom)||10,r=el.getBoundingClientRect();
+  for(const el of [$("zoom"),$("layers")]){const old=el.style.bottom;el.style.transition="none";el.style.bottom="";const base=parseFloat(getComputedStyle(el).bottom)||10,r=el.getBoundingClientRect();
+    el.style.bottom=old;void el.offsetWidth;el.style.transition="";el.style.bottom="";if(!pr)continue;
     if(r.right>pr.left-4&&r.left<pr.right+4)el.style.bottom=(bp.offsetHeight+base+10)+"px"}}
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>placeCtl());ro.observe($("card"));ro.observe($("mcq"))}
 
@@ -656,8 +692,43 @@ addEventListener("keydown",e=>{
   if(e.key==="Escape"&&POP){closePop();return}
   if(e.key==="Escape"&&$("card").classList.contains("on")&&!G.paused)$("cX").click();
 });
-addEventListener("resize",()=>{closePop(true);placeCtl();if(G.paused&&G.pend!=null){const b=DATA[G.pend].bb;fitBox(b,Math.max(40,(b[2]-b[0])*.35))}else fitBox(G.box,pad())});
-applyLayers();menu();fitBox(full,10);
+addEventListener("resize",()=>{closePop(true);placeCtl();if(G.paused&&G.pend!=null){const b=DATA[G.pend].bb;fitBox(b,Math.max(40,(b[2]-b[0])*.35))}
+  else if(G.live&&G.type==="mcq")zoomTo(G.queue[G.q].i);else fitBox(G.box,pad())});
+
+// ---------- full screen + portrait ----------
+const root=document.documentElement,PHONE=()=>matchMedia("(pointer:coarse)").matches&&Math.min(screen.width,screen.height)<600;
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const SCR={fs:false,pt:!PHONE()&&store.get("bdz-portrait")===true,locked:false};
+function paintScr(){root.classList.toggle("fs",SCR.fs);root.classList.toggle("pt",SCR.pt);
+  for(const b of document.querySelectorAll("[data-scr]"))b.setAttribute("aria-pressed",SCR[b.dataset.scr]);
+  dispatchEvent(new Event("resize"))}
+async function enterFS(){
+  if(!fsEl()){const f=root.requestFullscreen||root.webkitRequestFullscreen;try{if(f)await f.call(root,{navigationUI:"hide"})}catch(e){}}
+  SCR.fs=true;paintScr();return !!fsEl()}
+async function exitFS(){
+  if(fsEl()){try{await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+  SCR.fs=false;paintScr()}
+async function toggleFS(){
+  if(SCR.fs)return exitFS();
+  // iPhone and some embedded pages have no real full screen: fill the window instead
+  if(!await enterFS())toast("এই ব্রাউজারে আসল ফুল স্ক্রিন নেই — জানালা জুড়ে দেখানো হচ্ছে","",2600)}
+async function togglePT(){
+  SCR.pt=!SCR.pt;
+  if(!PHONE()){store.set("bdz-portrait",SCR.pt);paintScr();return}
+  if(!SCR.pt){try{screen.orientation.unlock()}catch(e){}SCR.locked=false;paintScr();return}
+  await enterFS();
+  try{await screen.orientation.lock("portrait");SCR.locked=true;toast("পোর্ট্রেট মোডে লক হয়েছে")}
+  catch(e){SCR.pt=false;paintScr();toast(innerWidth>innerHeight?"ফোনটি সোজা করে ধরুন — এখানে লক করা যায় না":"এই ব্রাউজারে লক করা যায় না — ফোন সোজা রাখলেই পোর্ট্রেট","",2800)}}
+for(const b of document.querySelectorAll("[data-scr]"))b.onclick=()=>{b.dataset.scr==="fs"?toggleFS():togglePT()};
+function fsChanged(){const on=!!fsEl();if(!on&&SCR.locked){SCR.locked=false;SCR.pt=false}SCR.fs=on;paintScr()}
+document.addEventListener("fullscreenchange",fsChanged);document.addEventListener("webkitfullscreenchange",fsChanged);
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  if(e.code==="KeyF")toggleFS();else if(e.code==="KeyP")togglePT();
+  else if(e.key==="Escape"&&SCR.fs&&!fsEl()&&!POP&&!$("card").classList.contains("on"))exitFS()},true);
+// the buttons slide below the hint box when it would cover them
+function placeTools(){const h=$("hintBar"),t=$("tools");t.style.top=h.classList.contains("on")&&h.getBoundingClientRect().right>t.getBoundingClientRect().left-4?h.offsetHeight+16+"px":""}
+if(window.ResizeObserver)new ResizeObserver(placeTools).observe($("hintBar"));addEventListener("resize",placeTools);
+applyLayers();menu();fitBox(full,10);paintScr();
 }
 </script>
 </body>
