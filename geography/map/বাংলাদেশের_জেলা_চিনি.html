@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>বাংলাদেশের জেলা চিনি</title>
-<meta name="claude:search" content="A Bangladesh geography learning game for all 64 districts. Three modes: find the named district on the map, pick the name of a highlighted district from four choices, or explore a study atlas with memory cards. Includes famous facts for each district, two-step hints, retrying missed districts, saved mastery progress, a weak-district practice mode, streaks, division colours and river and border labels. Works on phones with pinch zoom.">
+<meta name="claude:search" content="A Bangladesh geography learning game for all 64 districts. Four modes: find the named district on the map, pick the name of a highlighted district from four choices, explore a study atlas with memory cards, or a normal map view where a tapped district or division grows with its name. Includes famous facts for each district, two-step hints, retrying missed districts, saved mastery progress, a weak-district practice mode, streaks, division colours and river and border labels. Works on phones with pinch zoom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -67,6 +67,7 @@ header h1 i{width:22px;height:22px;border-radius:50%;background:var(--red);displ
   <div class="acts">
     <button class="btn" id="hintB" title="হিন্ট (−৩ পয়েন্ট) · কীবোর্ড: H">হিন্ট <small id="hintC">−৩</small></button>
     <button class="btn" id="skipB" title="এড়িয়ে যান — পরে আবার আসবে">পাস</button>
+    <div id="vkB" role="group" aria-label="কী বড় হবে" hidden><button data-k="d" aria-pressed="true">জেলা</button><button data-k="v" aria-pressed="false">বিভাগ</button></div>
     <button class="btn" id="namesB" aria-pressed="false" hidden>সব নাম দেখুন</button>
     <button class="btn" id="menuB" aria-label="মেনু" title="মেনু">☰</button>
   </div>
@@ -109,6 +110,19 @@ header h1 i{width:22px;height:22px;border-radius:50%;background:var(--red);displ
 #map #gD text{fill:var(--ink);opacity:.5;stroke:none;font-weight:700}
 #map.tint path.ok:not(.show){fill:color-mix(in srgb,#2fb36b 55%,var(--tf))}
 #map.tint path.ok.fix:not(.show){fill:color-mix(in srgb,#f0b93a 60%,var(--tf))}
+
+/* normal view: tapped shape grows out of the map */
+#gP,#gG,#gD,#gT{transition:opacity .25s}
+#ask:has(#vkB:not([hidden])) #target{min-height:40px;display:flex;align-items:center}
+#map.popped #gP,#map.popped #gG,#map.popped #gD,#map.popped #gT{opacity:.32}
+#map #gZ path{transition:none}
+#map #gZ path.u{fill:none;stroke:var(--hi);stroke-width:7}
+#map #gZ path.f{fill:var(--tf);stroke:var(--edge);stroke-width:1.2}
+#map #gZ text{fill:var(--ink);stroke:var(--card)}
+#map #gZ text.big{fill:var(--hi)}
+#vkB:not([hidden]){display:flex;gap:3px;padding:3px;border-radius:14px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+#vkB button{border:0;border-radius:11px;background:transparent;min-height:44px;min-width:52px;padding:6px 12px;font-weight:600}
+#vkB button[aria-pressed=true]{background:var(--green);color:#fff}
 
 #toast{position:absolute;left:50%;top:12px;transform:translate(-50%,-20px);opacity:0;background:var(--card);padding:8px 16px;border-radius:999px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.2);transition:.25s;pointer-events:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;z-index:3}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -171,7 +185,7 @@ header h1 i{width:22px;height:22px;border-radius:50%;background:var(--red);displ
 }
 </style>
 <div id="stage">
-  <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="বাংলাদেশের জেলার মানচিত্র"><g id="gP"></g><g id="gG"></g><g id="gD"></g><g id="gT"></g></svg>
+  <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="বাংলাদেশের জেলার মানচিত্র"><g id="gP"></g><g id="gG"></g><g id="gD"></g><g id="gT"></g><g id="gZ"></g></svg>
   <div id="hintBar" role="status" aria-live="polite"><b id="hbT"></b><span id="hbX"></span></div>
   <div id="toast" role="status" aria-live="polite"></div>
   <div id="layers" class="ctl">
@@ -211,7 +225,8 @@ header h1 i{width:22px;height:22px;border-radius:50%;background:var(--red);displ
 .mbar{height:10px;border-radius:999px;background:color-mix(in srgb,var(--edge) 25%,transparent);overflow:hidden;margin-top:6px}
 .mbar div{height:100%;width:0;background:linear-gradient(90deg,var(--green),#2fb36b);border-radius:999px;transition:width .5s}
 .mast small{color:var(--muted)}
-.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (max-width:560px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .types button{border:2px solid color-mix(in srgb,var(--edge) 35%,transparent);background:transparent;border-radius:14px;padding:8px 9px;text-align:left;min-height:64px;line-height:1.25}
 .types button small{display:block;font-size:12px;color:var(--muted)}
 .types button b{display:block;font-size:16px}
@@ -251,6 +266,7 @@ header h1 i{width:22px;height:22px;border-radius:50%;background:var(--red);displ
     <button data-t="find" role="radio"><small>মোড ১</small><b>ম্যাপে খুঁজুন</b><small>নাম দেখে ট্যাপ</small></button>
     <button data-t="mcq" role="radio"><small>মোড ২</small><b>নাম চিনুন</b><small>৪টি অপশন</small></button>
     <button data-t="study" role="radio"><small>মোড ৩</small><b>শেখার মোড</b><small>সময় ছাড়া</small></button>
+    <button data-t="view" role="radio"><small>মোড ৪</small><b>সাধারণ ভিউ</b><small>ট্যাপে বড় হবে</small></button>
   </div>
   <p id="typeDesc" style="margin:8px 0 0;font-size:14px"></p>
   <div class="sec">এলাকা বাছুন</div>
@@ -295,6 +311,7 @@ GEO.regions.forEach(g=>{const t=svgText(gG,g.x,g.y,g.n,"rg"+(g.bay?" bay":""),g.
 DIVS.forEach(v=>{const ds=DATA.filter(d=>d.v===v);const x=ds.reduce((a,d)=>a+d.c[0],0)/ds.length,y=ds.reduce((a,d)=>a+d.c[1],0)/ds.length;svgText(gD,x.toFixed(0),y.toFixed(0),v,"",17)});
 
 // ---------- view box / zoom ----------
+let POP=null;
 let vb=[0,0,900,1242],anim=null;const full=[0,0,900,1242];
 function setVB(v){vb=v;svg.setAttribute("viewBox",v.map(n=>n.toFixed(2)).join(" "));sizeLabels()}
 function goVB(t,animate){cancelAnimationFrame(anim);anim=null;
@@ -314,7 +331,7 @@ function scale(){const r=svg.getBoundingClientRect();return vb[2]/(r.width||1)}
 function zoomAt(f,cx,cy){cancelAnimationFrame(anim);const w=Math.min(Math.max(vb[2]*f,60),2400),h=w*vb[3]/vb[2];const k=w/vb[2];
   setVB([cx-(cx-vb[0])*k,cy-(cy-vb[1])*k,w,h])}
 function toSvg(x,y){const r=svg.getBoundingClientRect();return[vb[0]+(x-r.left)/r.width*vb[2],vb[1]+(y-r.top)/r.height*vb[3]]}
-function sizeLabels(){const s=scale();for(const g of [gT,gG,gD])for(const t of g.querySelectorAll("text")){t.setAttribute("font-size",(t.dataset.fs*s).toFixed(2));t.style.strokeWidth=(3*s)+"px"}}
+function sizeLabels(){const s=scale();for(const g of [gT,gG,gD])for(const t of g.querySelectorAll("text")){t.setAttribute("font-size",(t.dataset.fs*s).toFixed(2));t.style.strokeWidth=(3*s)+"px"}drawPop()}
 function ensureVisible(i){const d=DATA[i],r=svg.getBoundingClientRect(),bp=bottomPanel(),ob=bp?bp.offsetHeight+16:0,s=scale();
   const sy=(d.c[1]-vb[1])/s,sx=(d.c[0]-vb[0])/s;
   if(sy>r.height-ob-20||sy<30||sx<20||sx>r.width-20)goVB([d.c[0]-r.width*s/2,d.c[1]-(r.height-ob)/2*s,vb[2],vb[3]],true)}
@@ -329,17 +346,17 @@ svg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e
   else if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>7)moved=true;
     if(moved){const s=drag.vb[2]/svg.getBoundingClientRect().width;setVB([drag.vb[0]-dx*s,drag.vb[1]-dy*s,drag.vb[2],drag.vb[3]])}}});
 function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
-  if(pts.size===0){if(drag&&!moved&&!pinch){const t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.dataset&&t.dataset.i!=null)tap(+t.dataset.i)}drag=null;pinch=null}
+  if(pts.size===0){if(drag&&!moved&&!pinch){const t=document.elementFromPoint(e.clientX,e.clientY);if(G.type==="view")viewTap(t);else if(t&&t.dataset&&t.dataset.i!=null)tap(+t.dataset.i)}drag=null;pinch=null}
   else if(pts.size===1){pinch=null;const [p]=[...pts.values()];drag={x:p[0],y:p[1],vb:[...vb]};moved=true}}
 svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",e=>{pts.delete(e.pointerId);drag=null;pinch=null});
 svg.addEventListener("wheel",e=>{e.preventDefault();hideHelp();const [x,y]=toSvg(e.clientX,e.clientY);zoomAt(e.deltaY>0?1.15:1/1.15,x,y)},{passive:false});
 const ctr=()=>[vb[0]+vb[2]/2,vb[1]+vb[3]/2];
-$("zIn").onclick=()=>zoomAt(1/1.4,...ctr());$("zOut").onclick=()=>zoomAt(1.4,...ctr());$("zFit").onclick=()=>fitBox(G.box,pad(),true);
+$("zIn").onclick=()=>zoomAt(1/1.4,...ctr());$("zOut").onclick=()=>zoomAt(1.4,...ctr());$("zFit").onclick=()=>{closePop(true);fitBox(G.box,pad(),true)};
 function hideHelp(){$("help").hidden=true}
 
 // ---------- layers ----------
 const L=Object.assign({tint:false,geo:false},store.get("bdz-layers")||{});
-function applyLayers(){svg.classList.toggle("tint",L.tint);svg.classList.toggle("geo",L.geo);$("lTint").setAttribute("aria-pressed",L.tint);$("lGeo").setAttribute("aria-pressed",L.geo);store.set("bdz-layers",L);sizeLabels()}
+function applyLayers(){const dv=G.type==="view"&&VK==="v";$("lTint").hidden=dv;svg.classList.toggle("tint",L.tint||dv);svg.classList.toggle("geo",L.geo);$("lTint").setAttribute("aria-pressed",L.tint);$("lGeo").setAttribute("aria-pressed",L.geo);store.set("bdz-layers",L);sizeLabels()}
 $("lTint").onclick=()=>{L.tint=!L.tint;applyLayers()};$("lGeo").onclick=()=>{L.geo=!L.geo;applyLayers()};
 
 // keep zoom/layer buttons clear of the bottom panels
@@ -356,18 +373,18 @@ function clearLabels(){gT.innerHTML="";LB.clear()}
 
 // ---------- game state ----------
 let G={type:"find",box:full},timer=null,toastT=null;
-let TYPE=store.get("bdz-type")||"find";
+let TYPE=store.get("bdz-type")||"find",VK=store.get("bdz-vk")==="v"?"v":"d";
 const pad=()=>G.div?30:10;
 const cls=(i,...c)=>DATA[i].el.classList.add(...c),uncls=(i,...c)=>DATA[i].el.classList.remove(...c),has=(i,c)=>DATA[i].el.classList.contains(c);
 function toast(msg,kind,ms){const t=$("toast"),hb=$("hintBar");t.style.top=(hb.classList.contains("on")?hb.offsetHeight+16:12)+"px";t.textContent=msg;t.className="on "+(kind||"");clearTimeout(toastT);toastT=setTimeout(()=>t.className="",ms||1600)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function boxOf(ix){const bb=ix.map(i=>DATA[i].bb);return[Math.min(...bb.map(b=>b[0])),Math.min(...bb.map(b=>b[1])),Math.max(...bb.map(b=>b[2])),Math.max(...bb.map(b=>b[3]))]}
 function bestKey(type,div){return "bdz-best-"+(type==="mcq"?"mcq-":"")+(div||"all")}
-const TYPE_NAME={find:"খুঁজুন",mcq:"নাম চিনুন",study:"শেখার মোড"};
+const TYPE_NAME={find:"খুঁজুন",mcq:"নাম চিনুন",study:"শেখার মোড",view:"সাধারণ ভিউ"};
 
 function start(type,div,pool,kind){
   kind=kind||"div";TYPE=type;store.set("bdz-type",type);
-  clearInterval(timer);clearHint();hideCard();$("mcq").classList.remove("on");
+  clearInterval(timer);clearHint();hideCard();closePop(true);$("mcq").classList.remove("on");
   const inDiv=i=>!div||DATA[i].v===div;
   const base=pool?pool.slice():DATA.map((d,i)=>i).filter(inDiv);
   G={type,div,kind,pool:base,queue:shuffle(base.slice()).map(i=>({i,r:0})),q:0,score:0,first:0,missed:new Set(),viewed:new Set(),sec:0,streak:0,best:0,newM:0,hint:0,paused:false,live:false,sel:null,names:false,box:full,tmpL:[],peekI:null,ended:false};
@@ -377,12 +394,13 @@ function start(type,div,pool,kind){
   $("ovStart").classList.remove("on");$("ovEnd").classList.remove("on");
   const where=kind==="weak"?"দুর্বল জেলা":kind==="retry"?"ভুলগুলো":div?div+" বিভাগ":"সব ৬৪ জেলা";
   $("modeLbl").textContent=where+" · "+TYPE_NAME[type];
-  const study=type==="study";
-  $("hintB").hidden=study;$("skipB").hidden=study;$("namesB").hidden=!study;$("timeStat").hidden=study;
+  const study=type==="study",view=type==="view",calm=study||view;
+  $("hintB").hidden=calm;$("skipB").hidden=calm;$("vkB").hidden=!view;document.querySelector(".stats").hidden=view;$("bar").hidden=view;$("namesB").hidden=!study;$("timeStat").hidden=study;
   $("namesB").setAttribute("aria-pressed","false");$("namesB").textContent="সব নাম দেখুন";
   $("lScore").textContent=study?"দেখেছেন":"স্কোর";$("lProg").textContent=study?"মাস্টার্ড":"প্রশ্ন";
   $("streak").hidden=true;$("rq").hidden=true;
-  fitBox(G.box,pad());
+  applyLayers();fitBox(G.box,pad());
+  if(view){setVK(VK);return}
   if(study){
     if(kind!=="div")base.forEach(i=>cls(i,"weak"));
     $("target").className="q";$("target").textContent=kind==="weak"?"লাল দাগের জেলাগুলো আগে দেখুন":"যেকোনো জেলায় ট্যাপ করুন";
@@ -533,6 +551,49 @@ function study(i){
 $("namesB").onclick=()=>{G.names=!G.names;const b=$("namesB");b.setAttribute("aria-pressed",G.names);b.textContent=G.names?"নাম লুকান":"সব নাম দেখুন";
   if(G.names)DATA.forEach((d,i)=>{if(!has(i,"off"))label(i)});else{clearLabels();if(G.sel!=null)label(G.sel)}};
 
+// ---------- normal view: tap a district / division and it grows with its name ----------
+function setVK(k){VK=k;store.set("bdz-vk",k);closePop(true);
+  for(const b of $("vkB").children)b.setAttribute("aria-pressed",b.dataset.k===k);
+  $("namesB").hidden=k==="v";
+  if(k==="v"&&G.names)$("namesB").click();
+  viewPrompt();applyLayers()}
+function viewPrompt(){$("target").className="q";$("target").textContent=VK==="v"?"যেকোনো বিভাগে ট্যাপ করুন":"যেকোনো জেলায় ট্যাপ করুন"}
+$("vkB").onclick=e=>{const b=e.target.closest("button");if(b)setVK(b.dataset.k)};
+function viewTap(t){
+  if($("ovStart").classList.contains("on"))return;
+  if(!t||!t.dataset||t.dataset.i==null)return closePop(); // the grown shape itself, or the sea
+  openPop(+t.dataset.i)}
+function openPop(i){
+  closePop(true);
+  const whole=VK==="v",d0=DATA[i],ix=whole?DATA.map((d,j)=>j).filter(j=>DATA[j].v===d0.v):[i],b=boxOf(ix);
+  const r=svg.getBoundingClientRect(),s=scale(),W=r.width*s,H=r.height*s,w=b[2]-b[0],h=b[3]-b[1];
+  const z=Math.max(1.12,Math.min((whole?.9:.68)*W/w,(whole?.74:.5)*H/h));
+  // stay as near its real place as the screen allows
+  const put=(c,size,lo,hi)=>size>hi-lo?(lo+hi)/2:Math.min(Math.max(c,lo+size/2),hi-size/2);
+  const m=12*s,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
+  const tx=put(cx,w*z,vb[0]+m,vb[0]+W-m),ty=put(cy,h*z,vb[1]+(whole?54*s:m),vb[1]+H-m);
+  const g=document.createElementNS(NS,"g"),mk=(j,c)=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",DATA[j].d);p.setAttribute("class",c);p.style.setProperty("--tf","var(--dv"+DIVS.indexOf(DATA[j].v)+")");g.appendChild(p)};
+  ix.forEach(j=>mk(j,"u"));ix.forEach(j=>mk(j,"f"));
+  const gZ=$("gZ");gZ.appendChild(g);
+  const T=[];
+  if(whole){ix.forEach(j=>T.push({el:svgText(gZ,0,0,DATA[j].n,"",14),c:DATA[j].c}));T.push({el:svgText(gZ,0,0,d0.v+" বিভাগ","big",30),c:[cx,b[1]],up:24})}
+  else T.push({el:svgText(gZ,0,0,d0.n,"big",32),c:d0.c});
+  POP={g,T,cx,cy,tx,ty,z,k:0,raf:0};
+  svg.classList.add("popped");
+  $("target").className="";$("target").textContent=whole?d0.v+" বিভাগ":d0.n;
+  growPop(1)}
+function growPop(to,done){const P=POP,from=P.k,t0=performance.now(),D=RM.matches?0:to?380:220;cancelAnimationFrame(P.raf);
+  const step=now=>{if(POP!==P)return;const q=D?Math.min(1,Math.max(0,(now-t0)/D)):1;P.k=from+(to-from)*(1-Math.pow(1-q,3));drawPop();
+    if(q<1)P.raf=requestAnimationFrame(step);else if(done)done()};
+  step(t0)}
+function drawPop(){const P=POP;if(!P)return;const k=P.k,s=scale(),z=1+(P.z-1)*k,x=P.cx+(P.tx-P.cx)*k,y=P.cy+(P.ty-P.cy)*k;
+  P.g.setAttribute("transform","translate("+x+" "+y+") scale("+z+") translate("+-P.cx+" "+-P.cy+")");
+  for(const t of P.T){t.el.setAttribute("x",x+(t.c[0]-P.cx)*z);t.el.setAttribute("y",y+(t.c[1]-P.cy)*z-(t.up||0)*s);
+    t.el.setAttribute("font-size",t.el.dataset.fs*s*(.4+.6*k));t.el.style.strokeWidth=4*s+"px";t.el.style.opacity=k}}
+function closePop(now){if(!POP)return;const clear=()=>{cancelAnimationFrame(POP.raf);POP=null;$("gZ").innerHTML=""};
+  svg.classList.remove("popped");if(now)clear();else growPop(0,clear);
+  if(G.type==="view")viewPrompt()}
+
 // ---------- end ----------
 function end(){
   clearInterval(timer);G.live=false;G.ended=true;$("mcq").classList.remove("on");
@@ -562,38 +623,40 @@ function weakList(){
   return arr.slice(0,Math.min(WEAK_N,Math.max(un,8))).map(o=>o.i)}
 const DESC={find:"জেলার নাম দেখাবে — ম্যাপে ঠিক জেলায় ট্যাপ করুন। ভুল বা পাস করলে জেলাটি ৩–৫ প্রশ্ন পরে আবার আসবে।",
   mcq:"ম্যাপে একটি জেলা সোনালি হয়ে জ্বলবে — ৪টি নাম থেকে সঠিকটি বেছে নিন। পাশের জেলাগুলোই অপশনে থাকে!",
-  study:"সময় বা স্কোর নেই। যেকোনো জেলায় ট্যাপ করে মেমোরি কার্ড পড়ুন; ‘সব নাম দেখুন’ দিয়ে পুরো ম্যাপ মুখস্থ করুন।"};
+  study:"সময় বা স্কোর নেই। যেকোনো জেলায় ট্যাপ করে মেমোরি কার্ড পড়ুন; ‘সব নাম দেখুন’ দিয়ে পুরো ম্যাপ মুখস্থ করুন।",
+  view:"কোনো প্রশ্ন নেই, শুধু ম্যাপ। জেলা বা বিভাগে ট্যাপ করলে সেটি নামসহ বড় হবে; আবার ট্যাপ করলে আগের জায়গায় ফিরে যাবে।"};
 function menu(){
   const m=masteredCount();$("mastTxt").textContent=bn(m)+"/৬৪ জেলা";$("mastBar").style.width=(m/64*100)+"%";
   for(const b of $("types").children)b.setAttribute("aria-checked",b.dataset.t===TYPE);
   $("typeDesc").textContent=DESC[TYPE];
   const cnt=v=>DATA.filter(d=>!v||d.v===v),mm=v=>{const ds=cnt(v);return bn(ds.filter(d=>M[d.n]&&M[d.n].m).length)+"/"+bn(ds.length)+" ⭐"};
-  const bst=k=>{if(TYPE==="study")return "";const b=store.get(bestKey(TYPE,k));return b?'<small class="best">সেরা '+bn(b.s)+" · "+fmt(b.t)+"</small>":""};
+  const bst=k=>{if(TYPE==="study"||TYPE==="view")return "";const b=store.get(bestKey(TYPE,k));return b?'<small class="best">সেরা '+bn(b.s)+" · "+fmt(b.t)+"</small>":""};
   $("modes").innerHTML='<button class="all" data-d=""><b>সব ৬৪ জেলা</b><small>পুরো বাংলাদেশ · '+mm(null)+"</small> "+bst(null)+"</button>"+
     DIVS.map(v=>'<button data-d="'+v+'"><b>'+v+'</b><small>'+bn(cnt(v).length)+" জেলা · "+mm(v)+"</small> "+bst(v)+"</button>").join("");
   const wl=weakList(),played=Object.keys(M).length>0;
   $("weakB").innerHTML="<b>🎯 দুর্বল জেলা প্র্যাকটিস</b><small>"+(played?"বেশি ভুল হওয়া ও অমাস্টার্ড "+bn(wl.length)+"টি জেলা — যেমন: "+wl.slice(0,3).map(i=>DATA[i].n).join(", "):"এখনো ডেটা নেই — অমাস্টার্ড জেলা থেকে "+bn(wl.length)+"টি দিয়ে শুরু")+"</small>";
-  G.weak=wl;
+  G.weak=wl;$("weakB").hidden=TYPE==="view";
   $("resumeB").hidden=!G.canResume;
   $("ovEnd").classList.remove("on");$("ovStart").classList.add("on");
 }
 $("types").onclick=e=>{const b=e.target.closest("button");if(b){TYPE=b.dataset.t;store.set("bdz-type",TYPE);menu()}};
-$("types").onkeydown=e=>{const ts=["find","mcq","study"];let k=ts.indexOf(TYPE);if(e.key==="ArrowRight"||e.key==="ArrowDown")k=(k+1)%3;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")k=(k+2)%3;else return;e.preventDefault();TYPE=ts[k];menu();$("types").children[k].focus()};
+$("types").onkeydown=e=>{const ts=["find","mcq","study","view"];let k=ts.indexOf(TYPE);if(e.key==="ArrowRight"||e.key==="ArrowDown")k=(k+1)%4;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")k=(k+3)%4;else return;e.preventDefault();TYPE=ts[k];menu();$("types").children[k].focus()};
 $("modes").onclick=e=>{const b=e.target.closest("button");if(b)start(TYPE,b.dataset.d||null)};
 
 $("weakB").onclick=()=>start(TYPE,null,G.weak||weakList(),"weak");
 $("homeB").onclick=menu;
 $("menuB").onclick=()=>{clearInterval(timer);if(G.pool&&!G.ended){G.wasLive=G.live;G.live=false;G.canResume=true}menu()};
-$("resumeB").onclick=()=>{$("ovStart").classList.remove("on");G.canResume=false;if(G.type!=="study"){G.live=G.wasLive;startTimer();updHintB()}};
+$("resumeB").onclick=()=>{$("ovStart").classList.remove("on");G.canResume=false;if(G.type!=="study"&&G.type!=="view"){G.live=G.wasLive;startTimer();updHintB()}};
 
 addEventListener("keydown",e=>{
   if($("ovStart").classList.contains("on")||$("ovEnd").classList.contains("on"))return;
   if(G.paused&&(e.key==="Enter"||e.key===" ")){e.preventDefault();next();return}
   if(G.live&&!G.paused&&G.type==="mcq"&&/^[1-4১-৪]$/.test(e.key)){const k="১২৩৪".includes(e.key)?"১২৩৪".indexOf(e.key):+e.key-1;const b=$("opts").children[k];if(b)b.click();return}
   if(G.live&&(e.key==="h"||e.key==="H")){useHint();return}
+  if(e.key==="Escape"&&POP){closePop();return}
   if(e.key==="Escape"&&$("card").classList.contains("on")&&!G.paused)$("cX").click();
 });
-addEventListener("resize",()=>{placeCtl();if(G.paused&&G.pend!=null){const b=DATA[G.pend].bb;fitBox(b,Math.max(40,(b[2]-b[0])*.35))}else fitBox(G.box,pad())});
+addEventListener("resize",()=>{closePop(true);placeCtl();if(G.paused&&G.pend!=null){const b=DATA[G.pend].bb;fitBox(b,Math.max(40,(b[2]-b[0])*.35))}else fitBox(G.box,pad())});
 applyLayers();menu();fitBox(full,10);
 }
 </script>
