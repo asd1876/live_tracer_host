@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foreign Words — Cue Card Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  /* Apply saved / system theme before paint (no flash) */
+  (function(){var t=null;try{t=localStorage.getItem('idiom-theme')}catch(e){}
+  if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+  document.documentElement.setAttribute('data-theme',t);})();
+</script>
+<style>
+/* ============ THEME TOKENS ============ */
+:root{
+  --bg:#f5f3ee; --surface:#ffffff; --surface-2:#f7f6f2; --text:#1d1c1a; --muted:#6c675f; --border:#e6e1d6;
+  --accent:#4338ca; --accent-soft:#eef0ff; --accent-text:#3730a3;
+  --why-bg:#fff7e8; --why-bd:#f2b649; --why-tx:#8a5300;
+  --hook-bg:#ecfaf2; --hook-bd:#35b27a; --hook-tx:#0f6a43;
+  --note-bg:#fff1f2; --note-bd:#f2607a; --note-tx:#9f1239;
+  --ex-bg:#f4f6fb; --ex-bd:#dfe4f0;
+  --mark:#fff1a8;
+  --t-red:#ffe3e7; --t-yellow:#fff4c7; --t-green:#e0f5e6; --t-blue:#e0ecfc;
+  --b-common-bg:#e7f0ff; --b-common-tx:#1d4ed8;
+  --b-formal-bg:#f1e9ff; --b-formal-tx:#6d28d9;
+  --b-literary-bg:#fff0dd; --b-literary-tx:#b45309;
+  --b-informal-bg:#e3f8ec; --b-informal-tx:#047857;
+  --shadow:0 1px 2px rgba(20,18,10,.04),0 8px 24px rgba(20,18,10,.06);
+  --shadow-hover:0 2px 4px rgba(20,18,10,.06),0 14px 34px rgba(20,18,10,.10);
+  --radius:18px;
+  --font-en:"Plus Jakarta Sans","Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-bn:"Hind Siliguri","Noto Sans Bengali","Kohinoor Bangla","Vrinda","Plus Jakarta Sans",sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#111215; --surface:#1a1c21; --surface-2:#20232a; --text:#ecebe7; --muted:#a29d93; --border:#2d3038;
+  --accent:#8b93ff; --accent-soft:#252a4a; --accent-text:#b7bcff;
+  --why-bg:#2a2214; --why-bd:#b7862c; --why-tx:#f3c46b;
+  --hook-bg:#13261d; --hook-bd:#2f9a68; --hook-tx:#7ee0ae;
+  --note-bg:#2c1519; --note-bd:#c24660; --note-tx:#ff9fb1;
+  --ex-bg:#1e222b; --ex-bd:#2e3442;
+  --mark:#5a4b10;
+  --t-red:#3b1a1f; --t-yellow:#3a3411; --t-green:#14301f; --t-blue:#12283f;
+  --b-common-bg:#1c2b4d; --b-common-tx:#9cbcff;
+  --b-formal-bg:#2c2147; --b-formal-tx:#c9adff;
+  --b-literary-bg:#3a2a14; --b-literary-tx:#ffc27a;
+  --b-informal-bg:#153126; --b-informal-tx:#86e5b4;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.35),0 14px 34px rgba(0,0,0,.4);
+}
+
+/* ============ BASE ============ */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-en);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+[lang="bn"]{font-family:var(--font-bn);line-height:1.7}
+b,strong{font-weight:700}
+
+/* ============ HERO ============ */
+.hero{max-width:1320px;margin:0 auto;padding:36px 20px 18px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin:0 0 14px}
+.hero h1{font-size:clamp(28px,4.2vw,44px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:var(--accent)}
+.hero .sub{margin:0 0 16px;color:var(--muted);font-size:16px;max-width:760px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.legend .sep{opacity:.5}
+
+/* ============ STICKY TOOLBAR ============ */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1320px;margin:0 auto;padding:12px 20px 10px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 280px;position:relative}
+.search input{width:100%;font:inherit;font-size:15px;padding:11px 40px 11px 40px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.55;pointer-events:none}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:600 11px var(--font-en);color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:2px 6px;background:var(--surface-2)}
+.btn{font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent-text)}
+.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .btn[aria-pressed="true"]{color:#111}
+.counter{font-size:13px;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);white-space:nowrap}
+.counter b{color:var(--text)}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.pill{font:600 13px var(--font-en);min-width:36px;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;flex:0 0 auto;transition:all .15s}
+.pill:hover{border-color:var(--accent);color:var(--accent-text)}
+.pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .pill.active{color:#111}
+.pill sup{font-size:10px;opacity:.7;margin-left:2px}
+.test-banner{display:none;font-size:13px;color:var(--accent-text);background:var(--accent-soft);border-radius:10px;padding:7px 12px}
+.test-mode .test-banner{display:block}
+
+/* ============ GRID ============ */
+main.grid{max-width:1320px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(350px,100%),1fr));gap:18px;align-items:start}
+.section-head{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:18px 0 2px;scroll-margin-top:140px}
+.section-head .sec-letter{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;font-weight:800;background:var(--accent);color:#fff;box-shadow:var(--shadow)}
+[data-theme="dark"] .section-head .sec-letter{color:#111}
+.section-head .sec-line{flex:1;height:1px;background:var(--border)}
+.section-head .sec-count{font-size:13px;font-weight:600;color:var(--muted)}
+
+/* ============ CARD ============ */
+.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 18px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:box-shadow .2s,transform .2s,border-color .2s}
+.card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.idiom{margin:0;font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
+.badge{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-top:2px}
+.b-common{background:var(--b-common-bg);color:var(--b-common-tx)}
+.b-formal{background:var(--b-formal-bg);color:var(--b-formal-tx)}
+.b-literary{background:var(--b-literary-bg);color:var(--b-literary-tx)}
+.b-informal{background:var(--b-informal-bg);color:var(--b-informal-tx)}
+.reveal{display:flex;flex-direction:column;gap:10px;transition:filter .35s,opacity .35s}
+.meaning-en{margin:0;font-size:15px;color:var(--text)}
+.meaning-bn{margin:0;font-size:17px;font-weight:600;color:var(--accent-text);background:var(--accent-soft);padding:8px 12px;border-radius:12px}
+.lbl{display:inline-block;font:700 10.5px var(--font-en);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:8px;vertical-align:2px}
+.meaning-bn .lbl{color:var(--accent-text);opacity:.75}
+.box{border-radius:12px;padding:10px 12px;border-left:4px solid}
+.box h4{margin:0 0 4px;font-size:13.5px;font-weight:700}
+.box h4 small{font:600 11px var(--font-en);opacity:.75;margin-left:4px}
+.box p{margin:0;font-size:14.5px}
+.why{background:var(--why-bg);border-color:var(--why-bd)}
+.why h4{color:var(--why-tx)}
+.hook{background:var(--hook-bg);border-color:var(--hook-bd)}
+.hook h4{color:var(--hook-tx)}
+.hook p{font-weight:500}
+.note{background:var(--note-bg);border-color:var(--note-bd)}
+.note h4{color:var(--note-tx)}
+.examples{background:var(--ex-bg);border:1px solid var(--ex-bd);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.examples h4{margin:0;font-size:13.5px;font-weight:700;color:var(--muted)}
+.ex{margin:0;font-size:14.5px}
+.ex b{background:linear-gradient(transparent 55%,var(--mark) 55%);padding:0 1px}
+.tag{display:inline-block;font:700 10px var(--font-en);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--surface);border:1px solid var(--border);color:var(--muted);margin-right:6px;vertical-align:2px}
+.tag-life{color:var(--hook-tx);border-color:var(--hook-bd)}
+.tr{display:block;margin-top:3px;font-size:14px;color:var(--muted);transition:filter .35s,opacity .35s}
+.tr::before{content:"↳ ";opacity:.6}
+.syn{display:flex;flex-wrap:wrap;gap:6px;align-items:center;transition:filter .35s,opacity .35s}
+.chip{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+
+/* ============ TEST MODE (Active Recall) ============ */
+.test-mode .card{cursor:pointer}
+.test-mode .card:not(.revealed) .reveal,
+.test-mode .card:not(.revealed) .tr,
+.test-mode .card:not(.revealed) .syn{filter:blur(8px);opacity:.55;user-select:none;pointer-events:none}
+.test-mode .card:not(.revealed)::after{content:"👆 Tap to reveal";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:700 13px var(--font-en);padding:8px 14px;border-radius:999px;background:var(--text);color:var(--surface);box-shadow:var(--shadow);pointer-events:none;white-space:nowrap}
+.test-mode .card.revealed{border-color:var(--hook-bd)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+
+/* ============ DAY-1 REPORT FEATURES (resume / flags / index / order / collapse) ============ */
+html{scroll-padding-top:150px}
+#progressWrap{position:fixed;left:0;top:0;height:3px;width:100%;z-index:1000;pointer-events:none}
+#progress{height:100%;width:0;background:#e67e22}
+.topbar{transition:transform .3s ease,background .25s}
+.topbar.hide{transform:translateY(-100%)}
+.tools{align-items:center;gap:6px}
+.btn.sm{font-size:13px;padding:6px 10px;border-radius:10px;gap:5px}
+.b-orange{background:#e67e22!important;border-color:#e67e22!important;color:#fff!important}
+.b-red{background:#d32f2f!important;border-color:#d32f2f!important;color:#fff!important}
+.b-dark{background:#2b2b2b!important;border-color:#2b2b2b!important;color:#fff!important}
+.b-green{background:#2e7d32!important;border-color:#2e7d32!important;color:#fff!important}
+.tools select,.tools input[type=number]{font:inherit;font-size:13px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:6px 8px}
+.tools input[type=number]{width:70px}
+.tracker{font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tracker label{font-weight:500;cursor:pointer}
+.tools .vsep{width:1px;height:22px;background:var(--border);margin:0 2px}
+
+.toc{max-width:1320px;margin:12px auto 0;padding:0 20px;scroll-margin-top:150px}
+.toc>details{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:10px 14px}
+.toc summary{cursor:pointer;font-weight:700;font-size:14px}
+.toclist{max-height:42vh;overflow:auto;column-width:230px;column-gap:16px;margin-top:8px}
+.toclist a{display:block;color:var(--accent-text);text-decoration:none;font-size:13.5px;line-height:1.6;padding:1px 0;break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toclist a:hover{text-decoration:underline}
+.toclist a.flagged-red{border-left:4px solid #e53935;padding-left:6px}
+.toclist a.flagged-yellow{border-left:4px solid #fbc02d;padding-left:6px}
+.toclist a.flagged-green{border-left:4px solid #43a047;padding-left:6px}
+.toclist a.flagged-blue{border-left:4px solid #1e88e5;padding-left:6px}
+
+.card{isolation:isolate;scroll-margin-top:150px}
+.card.resume{outline:2px solid #e67e22;outline-offset:1px}
+.card-head .qnum{flex:0 0 auto;font:700 13px var(--font-en);color:var(--accent-text);background:var(--accent-soft);padding:3px 9px;border-radius:999px;margin-top:2px}
+.card-head .idiom{flex:1 1 auto}
+.fr{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.tint{position:absolute;inset:0;z-index:-1;border-radius:var(--radius);pointer-events:none}
+.fr-red:checked ~ .tint{background:var(--t-red);box-shadow:inset 7px 0 0 #e53935}
+.fr-yellow:checked ~ .tint{background:var(--t-yellow);box-shadow:inset 7px 0 0 #fbc02d}
+.fr-green:checked ~ .tint{background:var(--t-green);box-shadow:inset 7px 0 0 #43a047}
+.fr-blue:checked ~ .tint{background:var(--t-blue);box-shadow:inset 7px 0 0 #1e88e5}
+.card.collapsed .reveal,.card.collapsed .examples,.card.collapsed .syn{display:none}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px dashed var(--border);padding-top:10px;margin-top:2px}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--surface);cursor:pointer;flex:0 0 auto}
+.dot.red{background:#e53935}.dot.yellow{background:#fbc02d}.dot.green{background:#43a047}.dot.blue{background:#1e88e5}.dot.none{background:#8a8a8a}
+.fr-red:checked ~ .controls .red,.fr-yellow:checked ~ .controls .yellow,.fr-green:checked ~ .controls .green,
+.fr-blue:checked ~ .controls .blue,.fr-none:checked ~ .controls .none{box-shadow:0 0 0 3px var(--text)}
+.controls .nav{margin-left:auto;display:inline-flex;gap:10px}
+.controls .nav a{color:var(--accent-text);text-decoration:none;font-size:13px;font-weight:600}
+.reordered .section-head,.reordered .pn{display:none!important}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:20px;z-index:1001;opacity:0;pointer-events:none;transition:opacity .3s;font-size:14px}
+#toast.show{opacity:1}
+.to-bottom{position:fixed;right:18px;bottom:70px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);box-shadow:var(--shadow);cursor:pointer;font-size:18px;z-index:60}
+@media (max-width:600px){.controls .nav{margin-left:0;width:100%}.tools .vsep{display:none}}
+
+/* ============ MISC ============ */
+.empty{max-width:1320px;margin:0 auto;padding:40px 20px;text-align:center;color:var(--muted);font-size:16px}
+footer{max-width:1320px;margin:0 auto;padding:0 20px 50px;color:var(--muted);font-size:13px}
+footer .tips{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+footer .tips p{margin:4px 0}
+.to-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);box-shadow:var(--shadow);cursor:pointer;font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.to-top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:600px){
+  .hero{padding-top:24px}
+  .topbar-inner{padding:10px 12px}
+  main.grid{padding:16px 12px 50px;gap:14px}
+  .btn .txt{display:none}
+  .search kbd{display:none}
+  .search{flex-basis:100%}
+  .counter{margin-left:auto}
+}
+
+/* ============ PRINT ============ */
+@media print{
+  @page{margin:12mm}
+  :root,[data-theme="dark"]{--bg:#fff;--surface:#fff;--surface-2:#fff;--text:#000;--muted:#444;--border:#bbb;--accent-soft:#f0f0f0;--accent-text:#222;--why-bg:#fff;--hook-bg:#fff;--note-bg:#fff;--ex-bg:#fff;--mark:#eee;--shadow:none;--shadow-hover:none}
+  body{background:#fff;font-size:11pt}
+  .topbar,.to-top,.to-bottom,.legend,footer,.test-banner,.controls,.tint,.toc,#progressWrap,#toast{display:none!important}
+  .card.collapsed .reveal,.card.collapsed .examples,.card.collapsed .syn{display:flex!important}
+  .card .qnum{display:none}
+  .hero{padding:0 0 8px}
+  main.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;max-width:none}
+  .card{break-inside:avoid;page-break-inside:avoid;box-shadow:none;transform:none!important;padding:10px 12px;gap:7px}
+  .card::after{display:none!important}
+  .reveal,.tr,.syn{filter:none!important;opacity:1!important}
+  .section-head{break-after:avoid;margin:6px 0 0}
+  .section-head .sec-letter{width:34px;height:34px;font-size:18px;background:#000;color:#fff;box-shadow:none}
+  .idiom{font-size:13pt}
+  .box p,.ex,.meaning-en{font-size:10pt}
+  .meaning-bn{font-size:11pt}
+}
+
+/* ============ WORD-FILE ADDITIONS ============ */
+.root{background:var(--ex-bg);border-color:var(--accent)}
+.root h4{color:var(--accent-text)}
+.section-head .sec-name{font-size:20px;font-weight:800}
+.idiom small{font-size:14px;font-weight:600;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div id="progressWrap"><div id="progress"></div></div>
+<a id="top"></a>
+<header class="hero">
+  <p class="eyebrow">BCS · Bank · Admission — English Prep</p>
+  <h1>Foreign Words <span>Cue Cards</span></h1>
+  <p class="sub" lang="bn">প্রতিটা foreign word-এর অর্থ, root, প্রেক্ষাপট (কেন এই অর্থ হলো) — সব এক কার্ডে। Premier Vocabulary, page 217–222। Root বক্সে ভাষার নাম না থাকলে কার্ডের badge-এর ভাষাই ধরো।</p>
+  <div class="legend"><span>Language:</span><span class="badge b-common">Latin</span><span class="badge b-formal">French</span><span class="badge b-informal">Italian</span><span class="badge b-literary">Spanish</span><span class="badge b-literary">Greek</span><span class="sep">•</span><span lang="bn">★ = বইয়ের গুরুত্ব-চিহ্ন</span><span class="sep">•</span><span lang="bn">⚠️ লাল বক্স = বইয়ের ভুল/exam trap</span><span class="sep">•</span><span lang="bn">&lt; = উৎস</span></div>
+</header>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="row">
+      <label class="search">
+        <span class="ico">🔍</span>
+        <input id="q" type="search" placeholder="Search word, বাংলা অর্থ, root…" autocomplete="off" aria-label="Search cards">
+        <kbd>/</kbd>
+      </label>
+      <button class="btn" id="testBtn" aria-pressed="false" title="Active Recall: blur answers"><span>🧠</span><span class="txt">Test Mode</span></button>
+      <button class="btn" id="themeBtn" title="Toggle dark / light"><span id="themeIco">🌙</span><span class="txt" id="themeTxt">Dark</span></button>
+      <span class="counter" id="counter">—</span>
+    </div>
+    <div class="row tools" id="tools">
+      <a class="btn sm b-green" href="#top">↑ Top</a>
+      <a class="btn sm b-green" href="#bottom">↓ Bottom</a>
+      <a class="btn sm" href="#toc">☰ Index</a>
+      <a class="btn sm b-orange" id="resumeLink" href="#" onclick="return goToResume()">🔖 Go to Resume</a>
+      <span class="tracker">Resume: <span id="trackerValue">None</span>
+        <button class="btn sm b-red" type="button" onclick="resetResume()">Reset</button>
+        <label><input type="checkbox" id="autoResume"> Auto-resume</label></span>
+      <span class="vsep"></span>
+      <select id="filterColor" aria-label="Filter by colour flag">
+        <option value="all">All colours</option><option value="marked">Marked (any)</option><option value="red">Red</option>
+        <option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="none">No colour</option></select>
+      <button class="btn sm" type="button" onclick="jumpFlag(-1)" title="Previous flagged (P)">◀ Flag</button>
+      <button class="btn sm" type="button" onclick="jumpFlag(1)" title="Next flagged (N)">Flag ▶</button>
+      <span class="vsep"></span>
+      <input type="number" id="gotoNum" min="1" placeholder="#" aria-label="Go to card number">
+      <button class="btn sm" type="button" onclick="goToNumber()">Go</button>
+      <button class="btn sm b-dark" type="button" onclick="originalOrderQ()">Original</button>
+      <button class="btn sm" type="button" onclick="reverseQ()">Reverse</button>
+      <button class="btn sm" type="button" onclick="shuffleQ()">Shuffle</button>
+      <button class="btn sm b-red" type="button" onclick="resetColors()">Reset Colors</button>
+      <button class="btn sm" type="button" id="toggleAllBtn" onclick="toggleAll()">Collapse All</button>
+      <button class="btn sm" type="button" onclick="exportPage()">Export</button>
+    </div>
+    <nav class="pills" id="pills" aria-label="Filter by letter"></nav>
+    <div class="test-banner" lang="bn">🧠 Test Mode চালু: কার্ড দেখে অর্থ মনে করার চেষ্টা করো, তারপর tap করে মিলিয়ে নাও। আবার tap করলে লুকিয়ে যাবে।</div>
+  </div>
+</div>
+
+<div class="toc" id="toc"><details open><summary id="tocHead">☰ Index</summary><div class="toclist" id="toclist"></div></details></div>
+
+<main class="grid" id="cards">
+<!-- START CARDS -->
+
+<h2 class="section-head" data-letter="A" id="sec-A"><span class="sec-letter">A</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ab initio</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">From the beginning</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>শুরু থেকে, প্রথম হতে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ab (থেকে) + initium (শুরু; initial)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>একেবারে শুরু থেকে। আইনে void ab initio মানে চুক্তিটি প্রথম দিন থেকেই বাতিল, যেন কখনো হয়ইনি।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ab intra</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">From within</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ভিতর থেকে/হতে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ab (থেকে) + intra (ভিতরে; intramural)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>ভেতর থেকে আসা। বিপরীত ab extra (বাইরে থেকে)। প্রভাব বা পরিবর্তনের উৎস বোঝাতে বসে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ab invite</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Unwillingly, unwittingly, unintentionally</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অনিচ্ছাকৃতভাবে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ab (থেকে) + invitus (অনিচ্ছুক)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>অনিচ্ছুক অবস্থা থেকে করা। invite (আমন্ত্রণ)-এর সাথে সম্পর্ক নেই।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক বানান ab invito।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ab orgine</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">From the origin</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>উৎপত্তি হইতে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ab (থেকে) + origo/originis (উৎস; origin)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>উৎস থেকে। aborigine (আদিবাসী) শব্দেও এই দুই টুকরো আছে।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক বানান ab origine।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ab ovo</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Wearisomely from the beginning</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিরক্তিকরভাবে শুরু থেকে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ab (থেকে) + ovum (ডিম; oval, ovary)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ডিম থেকে’। কবি Horace বলেন, ভালো কবি Troy যুদ্ধের গল্প Helen-এর জন্মের ডিম থেকে শুরু করেন না। তাই অকারণে একদম গোড়া থেকে বলা।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ad hoc</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">For this particular/special purpose</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>এই উদ্দেশ্যে গঠিত, তদর্থক</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ad (জন্য, দিকে) + hoc (এই)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘এর জন্য’। একটি নির্দিষ্ট কাজেই গঠিত, কাজ শেষে বিলুপ্ত: ad hoc committee। তাড়াহুড়োর অস্থায়ী ব্যবস্থাও বোঝায়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ad hominem</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">To the man; personal</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ব্যক্তিগত, ব্যক্তি সম্পর্কিত</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ad (দিকে) + homo/hominis (মানুষ; human)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>যুক্তির বদলে ‘মানুষটির দিকে’ আক্রমণ। তর্কবিদ্যায় একটি কুযুক্তি: “তুমি তো নিজেই ফেল করেছ, তোমার কথা কেন শুনব?”</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">adieu</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Goodbye; bid adieu</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিদায়; bid adieu = বিদায় জানানো</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>à (কাছে) + Dieu (ঈশ্বর); Latin ad + deus</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ঈশ্বরের কাছে সঁপে দিলাম’, বাংলা ‘খোদা হাফেজ’-এর মতো। সাধারণত দীর্ঘ বা চিরবিদায়। Spanish adiós একই গঠনের।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ad infinitum</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">To infinity, without limit, forever</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অনন্তকাল পর্যন্ত, চিরতরে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ad (পর্যন্ত) + in (না) + finis (শেষ; finish)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘অন্তহীন পর্যন্ত’। একইভাবে চলতেই থাকা: The list goes on ad infinitum।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ad interim</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">For the time being / temporarily</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অন্তবর্তীকালীন</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ad (জন্য) + interim (ইতিমধ্যে; inter মাঝে)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘মাঝের সময়টুকুর জন্য’। স্থায়ী কেউ আসার আগের দায়িত্ব। interim government একই মূলের।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ad libitum/ad lib</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">As much as one pleases</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>যে পরিমাণে কেউ সন্তুষ্ট হয়, ইচ্ছামতো</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ad (অনুযায়ী) + libitum (যা ভালো লাগে) &lt; libet (ভালো লাগা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘খুশিমতো’। সংগীতে শিল্পীর স্বাধীনতা। এখান থেকেই ad-lib: স্ক্রিপ্ট ছাড়া বানিয়ে বলা।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ad nauseam</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">To the point of disgust, disgustingly</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিরক্তিসহকারে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ad (পর্যন্ত) + nausea (বমি-ভাব; Greek naus জাহাজ)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>nausea মূলে সমুদ্রপীড়া। কোনো কথা এতবার বলা যে শুনে ‘বমি আসে’: repeated ad nauseam।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ad referendum</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">For further consideration</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিশেষ বিবেচনার জন্য</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ad (জন্য) + referendum (ফেরত পাঠানোর বিষয়) &lt; re + ferre (বহন)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘উপরে জানানোর জন্য’। কূটনীতিক প্রাথমিক সম্মতি দেন, চূড়ান্ত অনুমোদন দেয় তাঁর সরকার। referendum (গণভোট) একই মূলের।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ad verbum</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">To a word, verbally, verbatim, word for word</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অক্ষরে অক্ষরে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ad (অনুযায়ী) + verbum (শব্দ; verb)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘শব্দ ধরে ধরে’। হুবহু অনুবাদ বা উদ্ধৃতি। verbatim বেশি প্রচলিত। verbally মানে শব্দে বা মুখে, তাই পুরো সমার্থক নয়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ad valorem</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">According to/in proportion to value</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>মূল্য অনুসারে/অনুপাতে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ad (অনুযায়ী) + valor (মূল্য; value) &lt; valere (শক্ত হওয়া)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘মূল্য অনুযায়ী’। শুল্ক বা কর দামের শতাংশে ধরা, যেমন ভ্যাট। ওজন বা সংখ্যা ধরে হলে specific duty।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">a la mode</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">According to current fashion</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>চলতি রীতি বা ফ্যাশন অনুযায়ী</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>à la (রীতিতে) + mode (ফ্যাশন) &lt; Latin modus (ধরন)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘চলতি রীতিতে’। আমেরিকায় খাবারের ক্ষেত্রে আইসক্রিমসহ: pie à la mode।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">alma mater</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The suckling mother; the school, college or university where you studied</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ধাত্রীমাতা, দুগ্ধদায়ী মা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>alma (পুষ্টিদাত্রী) &lt; alere (পুষ্টি দেওয়া) + mater (মা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘পুষ্টিদায়ী মা’। রোমানরা দেবীদের বলত; পরে যে প্রতিষ্ঠান জ্ঞানের দুধ দিয়ে বড় করে। alumnus (প্রাক্তন ছাত্র) মূলে ‘পালিত সন্তান’, একই মূল।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">alter ego</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">One’s second/other self, an intimate friend</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রাণের বন্ধু</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>alter (অন্য) + ego (আমি)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আরেক আমি’। Cicero ঘনিষ্ঠ বন্ধু সম্পর্কে এমন কথা লেখেন। এখন মানুষের দ্বিতীয় রূপও: Jekyll ও Hyde।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">alter idem</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Another precisely similar</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ঠিক অনুরূপ আরো একটি</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>alter (অন্য) + idem (একই; identical)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আরেকটি একই’। Cicero সত্যিকার বন্ধুকে যেন নিজেরই আরেক রূপ বলেছেন। আইন ও সাহিত্যে বিরল।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">amicus curiae</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Friend of the court</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>আদালতের বন্ধু</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>amicus (বন্ধু; amicable) + curia (আদালত, সভা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>মামলার পক্ষ নন, কিন্তু আইনি মত দিয়ে আদালতকে সাহায্য করেন। বাংলাদেশের সুপ্রিম কোর্টও জ্যেষ্ঠ আইনজীবীদের নিয়োগ দেয়। বহুবচন amici curiae।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">anne Christi</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In the year of Christ</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>যিশু খ্রিস্টের জন্মের বছর</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>annus (বছর; annual) + Christus (খ্রিস্ট)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘খ্রিস্টের বছরে’। anno Domini-র সমার্থক, বিরল। জন্মের বছর নয়, জন্ম থেকে গণিত বছর।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক বানান anno Christi।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">anno Domini</h3>
+    <span class="badge b-common">★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In the year of hour Lord/of the Christian era</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>যিশুর জন্ম তারিখ হইতে গণিত অব্দে, খ্রিস্টাব্দে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>annus (বছর) + dominus (প্রভু; dominate)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘প্রভুর বছরে’, সংক্ষেপে AD। ষষ্ঠ শতকের সন্ন্যাসী Dionysius Exiguus এই গণনা চালু করেন। নিরপেক্ষ রূপ CE।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>প্রশ্নে hour Lord নয়, our Lord।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 217</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ante meridiem/a.m</h3>
+    <span class="badge b-common">★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Before noon</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>দুপুরের আগে অথবা মধ্যরাত্রি ও মধ্যাহ্নের মধ্যকালে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ante (আগে) + meridies (মধ্যাহ্ন; medius মাঝ + dies দিন)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>সূর্য মাথার উপর আসার ‘আগে’। meridian (মধ্যরেখা) একই মূলের। সময়: রাত ১২টা থেকে দুপুর ১২টার আগ পর্যন্ত।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">a posteriori</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">From effect to cause</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>কার্য হতে কারণে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>a (থেকে) + posterior (পরবর্তী)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘পরেরটা থেকে’ পেছনে যাওয়া। আগে পর্যবেক্ষণ, পরে সিদ্ধান্ত: ধোঁয়া দেখে আগুন অনুমান। অভিজ্ঞতানির্ভর জ্ঞান।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">a priori</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">From cause to effect</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>কারণ হতে কার্য</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>a (থেকে) + prior (আগের)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আগেরটা থেকে’। অভিজ্ঞতার আগেই যুক্তি দিয়ে জানা: ২+২=৪। দার্শনিক Kant এই ভাগকে বিখ্যাত করেন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">apropos</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">To the point, germane, relevant, pertinent</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রাসঙ্গিক</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>à (প্রতি) + propos (উদ্দেশ্য, বিষয়; purpose)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘বিষয়ের প্রতি’ লক্ষ্য রেখে। apropos of = প্রসঙ্গে। শেষের s উচ্চারিত হয় না: অ্যাপ্রোপৌ।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">ars longa, vita brevis</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Art is long, life is short</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিদ্যা অনন্ত, জীবন সংক্ষিপ্ত</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ars (বিদ্যা, শিল্প) + longa (দীর্ঘ) + vita (জীবন; vital) + brevis (ছোট; brief)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>চিকিৎসক Hippocrates-এর গ্রিক উক্তির লাতিন রূপ। মূলে art মানে চিকিৎসাবিদ্যা: শিখতে অনেক সময়, জীবন ছোট। এখন শিল্প অমর, এমন অর্থেও চলে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">au contraire</h3>
+    <span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">On the contrary</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিপরীতপক্ষে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>au (তে) + contraire (বিপরীত) &lt; Latin contra (বিরুদ্ধে)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘বিপরীত দিকে’। কারও কথার উল্টো বলতে, প্রায়ই একটু কৌতুকের সুরে। উচ্চারণ: ও কোঁত্রেয়ার।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">au fait</h3>
+    <span class="badge b-common">★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Familiar; up to the mark; instructed</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অবগত; নিপুন; নির্দেশিত</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>au (তে) + fait (কাজ, তথ্য) &lt; Latin factum (fact)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘বিষয়টিতে’ থাকা, তাই ভালো জানা: au fait with the rules। উচ্চারণ: ও ফে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">au fond</h3>
+    <span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">At the bottom</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>তলদেশে/গোড়ায়</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>au (তে) + fond (তলা) &lt; Latin fundus (fundamental)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>আক্ষরিক ‘তলায়’। ব্যবহারে প্রায় সবসময় রূপক: মূলত, আসলে। যেমন: He is au fond a kind man।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="A">
+  <div class="card-head">
+    <h3 class="idiom">au revoir</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Adieu until we meet again</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>আবার সাক্ষাত না হওয়া পর্যন্ত বিদায়</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>au (পর্যন্ত) + revoir (আবার দেখা) &lt; Latin re + videre (দেখা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আবার দেখা পর্যন্ত’, বাংলা ‘আবার দেখা হবে’। তুলনা: adieu দীর্ঘ বা চিরবিদায়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+
+<h2 class="section-head" data-letter="B" id="sec-B"><span class="sec-letter">B</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="B">
+  <div class="card-head">
+    <h3 class="idiom">bona fide</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Genuine, sincere, authentic</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>খাঁটি, আন্তরিক</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>bona (ভালো; bonus) + fides (বিশ্বাস; fidelity)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ভালো বিশ্বাসে’। আইনে bona fide purchaser মানে সৎ বিশ্বাসে কেনা ক্রেতা। বিপরীত mala fide।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+
+<h2 class="section-head" data-letter="D" id="sec-D"><span class="sec-letter">D</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="D">
+  <div class="card-head">
+    <h3 class="idiom">de facto</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Real, actual</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>কার্যত</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>de (থেকে, অনুসারে) + factum (কাজ; fact)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>আইনে না থাকলেও ‘বাস্তবে’। অভ্যুত্থানের পরের সরকার de facto government হতে পারে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="D">
+  <div class="card-head">
+    <h3 class="idiom">de jure</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">By right</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>আইনগতভাবে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>de (অনুসারে) + jus/juris (আইন; jury, justice)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আইন অনুসারে’। de facto-র জোড়া: ক্ষমতা যার হাতে সে de facto, আইন যাকে মানে সে de jure।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+
+<h2 class="section-head" data-letter="E" id="sec-E"><span class="sec-letter">E</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">edition de luxe</h3>
+    <span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">A royal edition, a splendid and expensive edition of a book</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>রাজসংস্করণ, কোনো পুস্তকের জাঁকালো ও ব্যয়বহুল সংস্করণ</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>édition (প্রকাশ) + de (র) + luxe (বিলাস) &lt; Latin luxus (luxury)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘বিলাসের সংস্করণ’: ভালো কাগজ, চামড়ার বাঁধাই। deluxe শব্দ এখান থেকেই।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">El Dorado</h3>
+    <span class="badge b-common">★</span><span class="badge b-literary">Spanish</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The golden land</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>সোনার দেশ</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>el (সেই) + dorado (সোনায় মোড়া) &lt; Latin deaurare; aurum (সোনা, Au)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>মূলে ‘সোনায় মোড়া মানুষ’। দক্ষিণ আমেরিকার Muisca গোত্রপ্রধান গায়ে সোনার গুঁড়া মাখতেন বলে কাহিনি। স্প্যানিশরা একে সোনার শহর ভেবে খোঁজে। এখন অলীক ধনের দেশ।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">elite</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">A select or the best part</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বাছাইকৃত বা সর্বোৎকৃষ্ট</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>French élite (বাছাই করা) &lt; Latin eligere (বেছে নেওয়া; elect)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘বেছে নেওয়া’ অংশ। এখন সমাজের ক্ষমতাবান বা সেরা গোষ্ঠী।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>শব্দটি সরাসরি French; Latin হলো তার মূল।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">en bloc</h3>
+    <span class="badge b-common">★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In a lump, in a body, as one unit, wholesale</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>একযোগে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>en (মধ্যে) + bloc (খণ্ড; block)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘এক খণ্ডে’। সবাই একসাথে: They resigned en bloc। সংসদে দলবদ্ধ ভোটেও।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">en brose</h3>
+    <span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Short and bristly hair cut</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>(চুল সম্বন্ধে) কদমছাঁট দেওয়া হয়েছে এমন</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>en (মতো) + brosse (ব্রাশ; brush)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ব্রাশের মতো’ খাড়া ছোট চুল।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক বানান en brosse।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">en masse</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In a body, in a mass; universally</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>দলবেঁধে; সার্বজনীনভাবে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>en (মধ্যে) + masse (স্তূপ, ভিড়; mass) &lt; Latin massa</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ভিড় হয়ে’। মানুষ দলে দলে: The workers walked out en masse। ‘সার্বজনীনভাবে’ অর্থে বিরল।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">en passant</h3>
+    <span class="badge b-common">★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">By the way, in passing</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রসঙ্গক্রমে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>en (করতে করতে) + passant (যেতে; pass)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘যেতে যেতে’ বলা। দাবায় সৈন্য পাশ কাটিয়ে গেলে তাকে মারার বিশেষ নিয়মের নামও।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">en rapport</h3>
+    <span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In agreement</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>সম্মতি</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>en (মধ্যে) + rapport (সম্পর্ক) &lt; rapporter (ফিরিয়ে আনা; Latin portare বহন)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>মনের ‘যোগাযোগে’ থাকা, সুসম্পর্ক ও বোঝাপড়া। rapport শেষের t উহ্য: র‍্যাপোর।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">en route <small>(অনুরুট)</small></h3>
+    <span class="badge b-common">★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">On the way</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>পথে, পতিমধ্যে, যাওয়ার পথে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>en (উপর) + route (পথ) &lt; Latin rupta (ভেঙে তৈরি পথ; rupture)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘পথে’ আছে: en route to Dhaka। উচ্চারণ: অন্ রুট।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">en verite</h3>
+    <span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In truth</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রকৃতপক্ষে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>en (মধ্যে) + vérité (সত্য) &lt; Latin veritas (verify)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘সত্যে’, অর্থাৎ সত্যি বলতে। cinéma vérité = বাস্তবধর্মী চলচ্চিত্র। পুরো বানান en vérité।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">ergo</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Therefore, consequently</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অতএব, সুতরাঙ, সে কারণে, সেজন্য</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ergo (অতএব)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>যুক্তির সিদ্ধান্তে বসে। Descartes: Cogito, ergo sum (আমি চিন্তা করি, অতএব আমি আছি)। ergonomics-এর ergo আলাদা, Greek ergon (কাজ)।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">et cetera/etc</h3>
+    <span class="badge b-common">★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">And the rest, and others</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ইত্যাদি, অবশিষ্ট</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>et (এবং) + cetera (বাকিগুলো)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘এবং বাকিগুলো’। et মানেই ‘এবং’, তাই and etc. ভুল। শুধু জিনিসের ক্ষেত্রে; মানুষের জন্য et al.।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">eureka</h3>
+    <span class="badge b-literary">Greek</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">(announcing a discovery) I have found it!</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>পাইছি!, পেয়েছি!</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>Greek heureka (পেয়েছি) &lt; heuriskein (খুঁজে পাওয়া; heuristic)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>কাহিনি অনুযায়ী Archimedes গোসলের সময় পানি উপচে পড়া দেখে সোনার মুকুটের খাদ ধরার উপায় পান এবং “Eureka!” বলে ছুটে বের হন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">exit <small>(একছিট)</small></h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">A way out</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ভবন বা যানবহন থেকে বাহির হওয়ার পথে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ex (বাইরে) + ire (যাওয়া)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>মূলে ক্রিয়া: ‘সে বেরিয়ে যায়’। নাটকের নির্দেশে Exit Hamlet; একাধিক হলে Exeunt। পরে বের হওয়ার পথ।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">ex nihilo</h3>
+    <span class="badge b-common">★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Out of nothing</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>শূন্য হতে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ex (থেকে) + nihil (কিছু না; annihilate)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘শূন্য থেকে’। ধর্মতত্ত্বে creatio ex nihilo: ঈশ্বর শূন্য থেকে সৃষ্টি করেছেন। বিপরীত উক্তি: ex nihilo nihil fit (শূন্য থেকে কিছু হয় না)।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 218</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">ex officio</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">By virtue of one’s office</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>পদাধিকারবলে, পদহেতু</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ex (থেকে, বলে) + officium (দায়িত্ব; office)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘পদ থেকেই’। আলাদা নির্বাচন লাগে না; পদে থাকলেই সদস্য, যেমন কোনো কমিটির ex officio chairman।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">ex hypothesis</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">From or according to hypothesis</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অনুমান হতে, অনুমান অনুসারে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ex (অনুসারে) + Greek hypothesis (hypo নিচে + thesis স্থাপন)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>যুক্তির ‘নিচে রাখা’ ভিত্তি থেকে। যা ধরে নেওয়া হয়েছে তার ফলে।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক বানান ex hypothesi।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">exempli gratia/e. g</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">By way of example, for instance, for example</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>উদাহরণস্বরুপ</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>exemplum (উদাহরণ; example) + gratia (খাতিরে)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘উদাহরণের খাতিরে’, সংক্ষেপে e.g.। কয়েকটি নমুনা দেয়। i.e. (অর্থাৎ) পুরো ব্যাখ্যা দেয়; দুটি গুলাবেন না।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">ex gratia</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">As an act of grace</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>দাক্ষিণ্য বা সৌজণ্য হিসেবে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ex (থেকে) + gratia (অনুগ্রহ; grace, gratis)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘অনুগ্রহ থেকে’। আইনি দায় স্বীকার না করে দেওয়া অর্থ: ex gratia payment, যেমন দুর্ঘটনার পর কোম্পানির সাহায্য।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">ex parte <small>(এক্সপার্টি)</small></h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">One-sided, in the interest of one side only, on hearing from one party only</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>একপাক্ষিক, একপক্ষের স্বার্থে, একপক্ষের অভিযোগ শ্রবণ করে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ex (থেকে) + pars/partis (পক্ষ, অংশ; part)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘এক পক্ষ থেকে’। বিবাদী হাজির না হলে আদালত ex parte (একতরফা) রায় দিতে পারেন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">exordium</h3>
+    <span class="badge b-common">★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The introductory part</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রস্থাবনামূলক অংশ</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>exordiri (শুরু করা) &lt; ex + ordiri (তাঁতে সুতা চড়ানো)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>বোনা শুরুর মতো কথার শুরু। রোমান বক্তৃতাশাস্ত্রে ভাষণের প্রথম অংশ, যা শ্রোতার মন টানে। শেষ অংশ peroration।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">ex post facto</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">After the fact, after the deed is done</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ঘটনার পরে, কাজ শেষ হলে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ex (থেকে) + post (পরে) + factum (কাজ)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘পরে করা কিছু থেকে’। কাজের পরে আইন বানিয়ে আগের কাজকে অপরাধ ধরা। বাংলাদেশের সংবিধানের ৩৫ অনুচ্ছেদ এমন সাজা থেকে সুরক্ষা দেয়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="E">
+  <div class="card-head">
+    <h3 class="idiom">extempore</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Without preparation; impromptu</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>তাৎক্ষনিক, পূর্বপ্রস্তুতিহীন</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ex (থেকে) + tempus/temporis (সময়; temporary)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘সেই মুহূর্ত থেকে’। আগে তৈরি না হয়ে বলা: extempore speech। উচ্চারণ: এক্সটেম্পোরি।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+
+<h2 class="section-head" data-letter="F" id="sec-F"><span class="sec-letter">F</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="F">
+  <div class="card-head">
+    <h3 class="idiom">fait accompli</h3>
+    <span class="badge b-common">★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">An accomplished fact, a thing already done</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>নিষ্পন্ন কাজ</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>fait (কাজ) &lt; Latin factum + accompli (সম্পন্ন; accomplish)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘হয়ে যাওয়া কাজ’। আর বদলানো যায় না, মানতেই হয়। অন্যদের না জানিয়ে সিদ্ধান্ত নেওয়ার প্রসঙ্গে বেশি। উচ্চারণ: ফেত্ অ্যাকমপ্লি।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="F">
+  <div class="card-head">
+    <h3 class="idiom">faux pas</h3>
+    <span class="badge b-common">★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">A false step, a blunder, a slip</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ভুল পদক্ষেপ</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>faux (মিথ্যা, ভুল; false) + pas (পা ফেলা; pace)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ভুল পা ফেলা’। বিশেষত সামাজিক ভদ্রতায় লজ্জাজনক ভুল। উচ্চারণ: ফো পা।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="F">
+  <div class="card-head">
+    <h3 class="idiom">felo de se</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">A self-murderer</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>আত্মহত্যাকারী</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>felo (অপরাধী; felon) + de (বিষয়ে) + se (নিজ)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘নিজের প্রতি অপরাধী’। পুরোনো ইংরেজ আইনে আত্মহত্যা অপরাধ ছিল, সম্পত্তিও বাজেয়াপ্ত হতো। আজ ইংল্যান্ডে তা অপরাধ নয়; শব্দটি কেবল ঐতিহাসিক।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+
+<h2 class="section-head" data-letter="H" id="sec-H"><span class="sec-letter">H</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="H">
+  <div class="card-head">
+    <h3 class="idiom">Habeas corpus</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Have the body present before the court</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>fundamental right / rights of citizen – বিচারকের সামনে বা আদালতের সামনে হাজির করার নির্দেশ, নাগরিক অধিকার</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>habeas (তুমি হাজির রাখো) &lt; habere (রাখা; have) + corpus (দেহ; corpse)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘দেহটি হাজির করো’। বেআইনিভাবে আটক ব্যক্তিকে আদালতে আনার রিট। ইংল্যান্ডের আইন ১৬৭৯; বাংলাদেশে সংবিধানের ১০২ অনুচ্ছেদে হাইকোর্টে করা যায়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+
+<h2 class="section-head" data-letter="I" id="sec-I"><span class="sec-letter">I</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">ibidem (ib. or ibid.)</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In the same place, thing or case</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>একই স্থলে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ibi (সেখানে) + -dem (একই; idem)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ঠিক সেখানেই’। পাদটীকায় আগের উল্লেখ করা একই বই বোঝায়: ibid., p. 45।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">id est (i.e.)</h3>
+    <span class="badge b-common">★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">That is to say, namely</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অর্থাৎ</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>id (তা) + est (হয়; is)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘তা হলো’। আগের কথা অন্যভাবে পরিষ্কার করে। e.g. উদাহরণ দেয়, i.e. অর্থ জানায়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">il penseroso</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The pensive/ thoughtful man</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>চিন্তামগ্ন ব্যক্তি</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>Italian il (the) + penseroso (চিন্তামগ্ন) &lt; Latin pensare (ওজন করা; pensive)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>চিন্তা মানে মনে ‘ওজন করা’। John Milton-এর কবিতার নাম; জোড়া কবিতা L’Allegro (প্রফুল্ল ব্যক্তি)।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>ভাষা Latin নয়, Italian।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">impasse</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">A deadlock/ insoluble difficulty, a blind alley</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অচলাবস্থা, চরম সংকট; একমুখো রাস্তা, কানাগলি</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>French im (না) + passer (পার হওয়া; pass)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘পার হওয়া যায় না’ এমন কানাগলি। এখন আলোচনার অচলাবস্থা: Talks reached an impasse।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>ভাষা Latin নয়, French।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">in absentia</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In absence</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অনুপস্থিতে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>in (মধ্যে) + absentia (অনুপস্থিতি; ab দূরে + esse থাকা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘অনুপস্থিতিতে’। পলাতক আসামির বিচার: tried in absentia। সমাবর্তনে না গিয়েও ডিগ্রি in absentia।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">in principio</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In the beginning</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>শুরুতে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>in (মধ্যে) + principium (শুরু; principle) &lt; primus (প্রথম)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘শুরুতে’। লাতিন বাইবেলের Genesis ও যোহনের সুসমাচারের প্রথম শব্দ।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">in propria persona</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In person, in one’s own person</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>নিজে, নিজে স্বশরীরে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>propria (নিজের; proper) + persona (ব্যক্তি, মূলে মুখোশ)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘নিজ রূপে’। উকিল ছাড়া নিজে মামলা লড়া। কাছাকাছি শব্দ pro se।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">in re</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In the matter of</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিষয়ে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>in (মধ্যে) + res (বিষয়, জিনিস; real)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘বিষয়ে’। মামলার শিরোনামে, বিশেষত যেখানে প্রতিপক্ষ নেই: In re Smith। চিঠির Re:-ও res থেকে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">in toto</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Completely, entirely, totally</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>সম্পূর্ণরুপে, সর্বসাকুল্যে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>in (মধ্যে) + totus (সমগ্র; total)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘সমগ্রে’। আংশিক নয়, পুরোটা: The plan was accepted in toto।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">inter alia</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Among other things</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অন্যান্য কিছুর মধ্যে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>inter (মধ্যে) + alius (অন্য; alien, alias)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘অন্যান্য জিনিসের মধ্যে’। আইনি লেখায় কয়েকটি বলা হচ্ছে, সব নয়। মানুষের ক্ষেত্রে inter alios।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">inter se</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Among themselves</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>নিজেদের মধ্যে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>inter (মধ্যে) + se (নিজেরা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘নিজেদের মধ্যে’। আইনে অংশীদার বা শেয়ারহোল্ডারদের পারস্পরিক সম্পর্ক: rights of partners inter se।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">in transit/en route</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">On the way</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>পথে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>in (মধ্যে) + transitus (পারাপার; trans + ire যাওয়া)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘পার হওয়ার মধ্যে’: goods in transit। en route প্রায় একই অর্থের, তবে সেটি French।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">Intra vires</h3>
+    <span class="badge b-common">★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Within the powers</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ক্ষমতা বা এখতিয়ারের মধ্যে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>intra (ভিতরে) + vis/vires (শক্তি, ক্ষমতা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ক্ষমতার ভেতরে’। সরকারি সংস্থা বা কোম্পানি আইনি এখতিয়ারের মধ্যে কাজ করলে বৈধ। বিপরীত ultra vires।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">ipso facto</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">By that very fact</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>এই তথ্য বলে, সংশ্লিষ্ট বিষয়ে, ঠিক ঐজন্যেই</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ipse (নিজেই) + factum (কাজ, তথ্য)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ঘটনাটি নিজেই’ ফল ঘটায়, আর কিছু লাগে না: নাগরিকত্ব হারালে সদস্যপদ ipso facto বাতিল।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="I">
+  <div class="card-head">
+    <h3 class="idiom">ipso jure</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">By the law itself</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>এই আইনবলে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ipse (নিজেই) + jus/juris (আইন)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আইন নিজেই’ কার্যকর করে, কারও আবেদন বা রায় ছাড়াই। ipso facto = ঘটনার জোরে, ipso jure = আইনের জোরে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+
+<h2 class="section-head" data-letter="J" id="sec-J"><span class="sec-letter">J</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="J">
+  <div class="card-head">
+    <h3 class="idiom">jure divino</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">By divine law</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ঐশ্বরিক বিধানে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>jus/juris (আইন, অধিকার) + divinus (ঐশ্বরিক; divine)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ঐশ্বরিক অধিকারে’। ইংল্যান্ডের James I ও Charles I দাবি করতেন, রাজা ঈশ্বরের দেওয়া অধিকারে শাসন করেন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+
+<h2 class="section-head" data-letter="L" id="sec-L"><span class="sec-letter">L</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">laissez faire</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Let alone</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>হস্তক্ষেপ না করা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>laissez (ছেড়ে দাও) + faire (করতে; Latin facere)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘করতে দাও’। আঠারো শতকের ফরাসি অর্থনীতিবিদদের স্লোগান: ব্যবসায় সরকার হাত দেবে না। Adam Smith-এর মুক্তবাজার চিন্তার সাথে যুক্ত। উচ্চারণ: লেসে ফেয়ার।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">lapsus linguae</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">A slip of the tongue</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বলতে ভূল, লিখার ভূল</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>lapsus (পিছলানো; lapse) + lingua (জিহ্বা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>জিহ্বা ‘পিছলে’ ভুল কথা। Freud মনে করতেন এতে মনের গোপন ভাব প্রকাশ পায় (Freudian slip)।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>শুধু বলার ভুল, লেখার ভুল নয়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">lapsus calami</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">A slip of the pen</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>লিখতে ভূল, বলতে ভূল</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>lapsus (পিছলানো) + calamus (নলখাগড়ার কলম)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘কলম’ পিছলে যাওয়া। ‘কলম’ শব্দটিও Greek kalamos থেকে আরবি হয়ে বাংলায়।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>শুধু লেখার ভুল, বলার ভুল নয়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">legem terrae</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Law of the land</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>দেশের আইন</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>lex/legem (আইন; legal) + terra (ভূমি; territory)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>Magna Carta-র (১২১৫) বাক্যাংশ per legem terrae থেকে: দেশের আইন ছাড়া কাউকে বন্দি করা যাবে না।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>legem কর্মকারকের রূপ, তাই একা বসালে lex terrae; আইনে per legem terrae।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">lex loci</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Law or custom of the place</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>কোন নির্দিষ্ট স্থানের আইন বা প্রথা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>lex (আইন) + locus (স্থান; local)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘স্থানের আইন’। এক দেশের লোক অন্য দেশে চুক্তি বা অপরাধ করলে কোন দেশের আইন চলবে, সেই প্রশ্নে: lex loci contractus।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">lex non scripta</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Unwritten law, common law</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অলিখিত আইন</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>lex (আইন) + non (না) + scribere (লেখা; script)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘অলিখিত আইন’। প্রথা ও আদালতের রায় থেকে গড়া common law। William Blackstone এই ভাগটি ব্যবহার করেন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">lex scripta</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Written law, statute law</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>লিখিত আইন, বিধিবদ্ধ আইন, সংবিধি</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>lex (আইন) + scribere (লেখা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘লিখিত আইন’। সংসদে পাস করা আইন (statute)। lex non scripta-র বিপরীত।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">lex terra</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Law of the land</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>দেশের আইন</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>lex (আইন) + terra (ভূমি)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ভূমির আইন’, অর্থাৎ দেশের প্রচলিত আইন।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক রূপ lex terrae (terrae = ভূমির)।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">lex rex</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The law is king</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>আইনের রাজা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>lex (আইন) + rex (রাজা; regal)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>Samuel Rutherford-এর ১৬৪৪ সালের বইয়ের নাম। বক্তব্য: রাজার উপরে আইন; উল্টো মত rex lex (রাজাই আইন)।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>বাংলা ‘আইনই রাজা’, ‘আইনের রাজা’ নয়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">Lingua Franca</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-informal">Italian</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Mixed/common language</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>সর্বসাধারণের ব্যবহারের ভাষা, মাধ্যম ভাষা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>lingua (জিহ্বা, ভাষা) + franca (ফ্রাঙ্কদের)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ফ্রাঙ্কদের ভাষা’। পূর্ব ভূমধ্যসাগরে পশ্চিম ইউরোপীয় সবাইকে Frank বলা হতো; বাণিজ্যে চলত তাদের মিশ্র ভাষা। এখন ভিন্ন ভাষীদের যোগাযোগের ভাষা, যেমন ইংরেজি।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="L">
+  <div class="card-head">
+    <h3 class="idiom">locus standi</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Right to interfere; a place for standing</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>হস্তক্ষেপ করার অধিকার; দাঁড়াবার স্থান</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>locus (স্থান) + stare (দাঁড়ানো; stand)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>আদালতে ‘দাঁড়ানোর জায়গা’, অর্থাৎ মামলা করার আইনগত অধিকার। ক্ষতিগ্রস্ত না হলে সাধারণত থাকে না; জনস্বার্থ মামলায় শিথিল।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+
+<h2 class="section-head" data-letter="M" id="sec-M"><span class="sec-letter">M</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="M">
+  <div class="card-head">
+    <h3 class="idiom">magnum opus</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Great work, best work, masterpiece</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রধান/সর্বশ্রেষ্ঠ সৃষ্টকর্ম</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>magnus (মহান; magnify) + opus (কাজ; operate)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘মহান কাজ’। কারও জীবনের সেরা সৃষ্টি, যেমন Paradise Lost হলো Milton-এর। লেখক-শিল্পীদের ক্ষেত্রে বেশি।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="M">
+  <div class="card-head">
+    <h3 class="idiom">mala fide <small>(ম্যালা ফাইডি)</small></h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In bad faith, treacherously</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অসদুদ্দেশ্যে, বিশ্বাসঘাতকভাবে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>malus (খারাপ; malice) + fides (বিশ্বাস)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘খারাপ বিশ্বাসে’, অসৎ উদ্দেশ্যে। bona fide-র বিপরীত। প্রশাসনিক আদেশ mala fide প্রমাণিত হলে আদালত বাতিল করতে পারেন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="M">
+  <div class="card-head">
+    <h3 class="idiom">mens legis</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The mind of the law, purpose or spirit of the law</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>আইনের উদ্দেশ্য</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>mens (মন; mental) + lex/legis (আইন)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আইনের মন’। আইনের শব্দ অস্পষ্ট হলে বিচারক আইনটির উদ্দেশ্য খোঁজেন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="M">
+  <div class="card-head">
+    <h3 class="idiom">mens rea</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Guilty mind</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>দোষী/অপরাধী মন, অপরাধ করার মানসিকতা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>mens (মন) + rea (দোষী)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘দোষী মন’। অপরাধ প্রমাণে সাধারণত দুটি লাগে: actus reus (দোষী কাজ) ও mens rea (অপরাধের অভিপ্রায়)।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="M">
+  <div class="card-head">
+    <h3 class="idiom">modus operandi</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Manner/ method of working/operation</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>কার্যপ্রণালী</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>modus (ধরন; mode) + operari (কাজ করা; operate)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘কাজের ধরন’, সংক্ষেপে M.O.। পুলিশ অপরাধীর একই কৌশল দেখে তাকে চেনে। সাধারণ কাজের পদ্ধতিতেও চলে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="M">
+  <div class="card-head">
+    <h3 class="idiom">modus vivendi</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Way of living /Truce / Armistice</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>জীবনযাত্রাপ্রণালী / যুদ্ধবিরতি</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>modus (ধরন) + vivere (বাঁচা; vivid, survive)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘বেঁচে থাকার ধরন’। মতভেদ রেখেও একসাথে চলার অস্থায়ী সমঝোতা। ঠিক যুদ্ধবিরতি (armistice) নয়, তবে কূটনীতিতে সাময়িক চুক্তি।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="M">
+  <div class="card-head">
+    <h3 class="idiom">mon ami</h3>
+    <span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">My friend</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রিয় বন্ধু</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>mon (আমার) + ami (বন্ধু) &lt; Latin amicus</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আমার বন্ধু’। Agatha Christie-র গোয়েন্দা Poirot প্রায়ই বলেন। নারী বন্ধু mon amie।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="M">
+  <div class="card-head">
+    <h3 class="idiom">mon cher</h3>
+    <span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">My dear</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রিয়তম/প্রিয়তমা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>mon (আমার) + cher (প্রিয়) &lt; Latin carus (cherish, charity)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আমার প্রিয়’। cher মানে দামিও, বাংলা ‘মহার্ঘ’-এর মতো। পুরুষকে mon cher, নারীকে ma chère।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+
+<h2 class="section-head" data-letter="N" id="sec-N"><span class="sec-letter">N</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="N">
+  <div class="card-head">
+    <h3 class="idiom">nemo est supraem</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Nobody is above the law</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>কেউই আইনের উর্দ্ধে নয়</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>nemo (কেউ না; ne + homo মানুষ) + est (হয়) + supra (উপরে) + lex (আইন)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘কেউ আইনের উপরে নয়’। আইনের শাসনের (rule of law) মূল কথা।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>বইয়ে শেষ শব্দ বাদ পড়ে জুড়ে গেছে; পূর্ণরূপ nemo est supra legem (বা leges)।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="N">
+  <div class="card-head">
+    <h3 class="idiom">nolen volens</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Whether be wills or not</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ইচ্ছায় হোক, অনিচ্ছায় হোক</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>nolens (অনিচ্ছুক; ne + velle) + volens (ইচ্ছুক; velle চাওয়া; volunteer)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘না চেয়ে, চেয়ে’। চাও বা না চাও, হবেই। ইংরেজি willy-nilly-র মতো।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক বানান nolens volens; ইংরেজি অর্থ whether one is willing or not।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="N">
+  <div class="card-head">
+    <h3 class="idiom">non bis in dem</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Not twice in the same thing = no double jeopardy</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>একই অপরাধের জন্য দুইবার বিচার নয়</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>non (না) + bis (দুবার; biscuit, bi-) + in + idem (একই)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘একই বিষয়ে দুবার নয়’। একবার বিচার হলে একই অপরাধে আবার বিচার নয়; বাংলাদেশের সংবিধান অনুচ্ছেদ ৩৫(২)।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক বানান non bis in idem।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 220</span></div>
+</div>
+<div class="card" data-letter="N">
+  <div class="card-head">
+    <h3 class="idiom">non liquet</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">It is not proven</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>এটা অপ্রমাণিত; আসামিকে খালাস দেওয়া যেতে পারে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>non (না) + liquere (পরিষ্কার হওয়া; liquid)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘পরিষ্কার নয়’। রোমান বিচারক সংক্ষেপে N.L. লিখে জানাতেন যে সিদ্ধান্তে পৌঁছানো যাচ্ছে না। আন্তর্জাতিক আইনে: প্রযোজ্য আইন নেই বা অস্পষ্ট।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="N">
+  <div class="card-head">
+    <h3 class="idiom">non sequitur</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">It does not follow</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ইহা হতে প্রমাণ হয় না যে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>non (না) + sequi (অনুসরণ করা; sequence)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘অনুসরণ করে না’। আগের কথা থেকে সিদ্ধান্তটি আসে না, এমন কুযুক্তি: “সে ধনী, তাই সে সৎ।”</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="N">
+  <div class="card-head">
+    <h3 class="idiom">nosce te ipsum</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Know thyself</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>নিজেকে জানো</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>noscere (জানা; notice) + te (তোমাকে) + ipsum (নিজেকেই)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>গ্রিসের Delphi মন্দিরে খোদাই করা gnothi seauton-এর লাতিন রূপ। সক্রেটিসের চিন্তার সাথে জড়িত। The Matrix ছবিতেও temet nosce রূপে দেখা যায়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="N">
+  <div class="card-head">
+    <h3 class="idiom">nota bene (N.B)</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Mark well, take notice</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিশেষ দ্রষ্টব্য ভালো করে দেখুন</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>notare (লক্ষ করা; note) + bene (ভালোভাবে; benefit)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ভালোভাবে লক্ষ করো’। বাংলা বি.দ্র. (বিশেষ দ্রষ্টব্য)-এর ইংরেজি N.B.।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="N">
+  <div class="card-head">
+    <h3 class="idiom">nona poena sinege</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">No penalty without a law</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>আইন না থাকলে দণ্ড হয় না</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>nullus (কোনো না; null) + poena (শাস্তি; penalty) + sine (ছাড়া) + lex (আইন)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আইন ছাড়া শাস্তি নয়’। কাজের সময় আইনে নিষেধ না থাকলে সাজা দেওয়া যায় না।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক রূপ nulla poena sine lege।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+
+<h2 class="section-head" data-letter="O" id="sec-O"><span class="sec-letter">O</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="O">
+  <div class="card-head">
+    <h3 class="idiom">Omnia vincit amor</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Love conquers all things</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ভালোবাসা সবকিছুকে জয় করে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>omnia (সব; omnibus) + vincere (জয় করা; victory) + amor (প্রেম; amorous)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>কবি Virgil-এর Eclogues (১০) থেকে। Chaucer-এর Prioress-এর ব্রোচে এই কথা (Amor vincit omnia) খোদাই ছিল।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="O">
+  <div class="card-head">
+    <h3 class="idiom">Omnia vincit labor</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Labour overcomes all things</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>পরিশ্রম সবকিছুকে জয় করে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>omnia (সব) + vincere (জয় করা) + labor (পরিশ্রম)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>Virgil-এর Georgics-এর labor omnia vicit থেকে নেওয়া। প্রচলিত রূপ Labor omnia vincit; আমেরিকার Oklahoma রাজ্যের নীতিবাক্য।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="O">
+  <div class="card-head">
+    <h3 class="idiom">obiter dictum</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">A thing said by the way/in passing</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রসঙ্গক্রমে উল্লেখিত বিষয়</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>obiter (পথে যেতে; ob + iter পথ, itinerary) + dictum (বলা কথা; dictate)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>রায়ে বিচারকের ‘পথে যেতে বলা’ মন্তব্য। পরের আদালত তা মানতে বাধ্য নয়। মানতে বাধ্য অংশ ratio decidendi। বহুবচন obiter dicta।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="O">
+  <div class="card-head">
+    <h3 class="idiom">onus probandi</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The burden of proof</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রমাণের দায়</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>onus (বোঝা; onerous) + probare (প্রমাণ করা; prove)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘প্রমাণের বোঝা’। যে দাবি করে, প্রমাণের দায় তারই। ফৌজদারি মামলায় সাধারণত রাষ্ট্রপক্ষের।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="O">
+  <div class="card-head">
+    <h3 class="idiom">on dit</h3>
+    <span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">People/they say, it is said</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>জনশ্রুতি, গুজব, rumour</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>on (লোকে; Latin homo মানুষ) + dit (বলে; Latin dicere)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘লোকে বলে’। বিশেষ্য হিসেবে একটি on-dit মানে একটি গুজব। উচ্চারণ: অঁ দি।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+
+<h2 class="section-head" data-letter="P" id="sec-P"><span class="sec-letter">P</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">par excellence</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">By way of eminence</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>উৎকৃষ্টতা বা চমৎকারিত্ববলে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>par (দ্বারা; Latin per) + excellence &lt; excellere (উপরে ওঠা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘শ্রেষ্ঠত্বের জোরে’। নামের পরে বসে: a poet par excellence, অর্থাৎ সেরাদের সেরা।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">per example</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">For example</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>উদাহরণস্বরুপ</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>per (দ্বারা) + exemplum (উদাহরণ)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>ফরাসিতে par exemple, লাতিনে exempli gratia (e.g.)। অর্থ ঠিক আছে: উদাহরণস্বরূপ।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>এ রূপ লাতিনে নেই।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">particeps criminis</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">A partner in crime, an accomplice</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>দুষ্কর্মের সহযোগী</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>particeps (অংশীদার; pars অংশ + capere নেওয়া; participate) + crimen (অপরাধ)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘অপরাধের অংশ নেওয়া’ লোক। ইংরেজি accomplice-এর আইনি রূপ।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">pax vobiseum</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Peace be with you</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>তোমার উপওে শান্তি বজায় থাকুক</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>pax (শান্তি; peace, pacify) + vobis (তোমাদের) + cum (সাথে)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘তোমাদের সাথে শান্তি থাকুক’। ক্যাথলিক উপাসনার সম্ভাষণ; আরবি আসসালামু আলাইকুম-এর একই ভাব।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক বানান vobiscum; একজনকে বললে pax tecum।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">pari passu</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Together; with equal pace</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>একত্রে; সমপদক্ষেপে, যুগপথ</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>par (সমান; parity) + passus (পদক্ষেপ; pace)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘সমান পায়ে’। অর্থায়নে সব পাওনাদার সমান অগ্রাধিকারে, অনুপাতে টাকা পান। সঠিক বাংলা বানান ‘যুগপৎ’।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">pater familias</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The father of the family, a patriarch</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>পরিবারের পিতা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>pater (পিতা; paternal) + familia (পরিবার)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>রোমান পরিবারের কর্তা। আইনে সন্তান ও দাসদের উপর তাঁর বিশাল ক্ষমতা ছিল (patria potestas)। এখন কর্তৃত্বশীল গৃহকর্তা।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">persona non grata</h3>
+    <span class="badge b-common">★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Unacceptable person</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অগ্রহনযোগ্য ব্যক্তি; কূটনীতিকদেও ক্ষেত্রে প্রযোজ্য</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>persona (ব্যক্তি) + non (না) + grata (প্রিয়; grateful)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘অপ্রিয় ব্যক্তি’। Vienna Convention (১৯৬১) অনুযায়ী কারণ না জানিয়েও কোনো কূটনীতিককে এ ঘোষণা দিয়ে ফেরত পাঠানো যায়। বিপরীত persona grata।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">prima facie</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">At first sight, on the first view, apparently</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>আপাতদৃষ্টিতে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>primus (প্রথম; prime) + facies (চেহারা; face)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘প্রথম দেখায়’। prima facie case = আপাত প্রমাণে মামলা চলার মতো; পরে খণ্ডন হতে পারে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">pro bono public</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">For the public good</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>জনকল্যানের জন্য, জনসাধারণের হিতার্থে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>pro (জন্য) + bonum (কল্যাণ) + publicus (জনগণ)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘জনকল্যাণের জন্য’। এখন সংক্ষেপে pro bono: আইনজীবীর বিনা পারিশ্রমিকের কাজ।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক রূপ pro bono publico।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">pro patria</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">For our country</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>স্বদেশের জন্য</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>pro (জন্য) + patria (স্বদেশ; patriot)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>Horace-এর বিখ্যাত পঙ্‌ক্তিতে দেশের জন্য মৃত্যুকে মধুর বলা হয়। Wilfred Owen তাঁর Dulce et Decorum Est কবিতায় একে ‘পুরোনো মিথ্যা’ বলেন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">posthumous</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">After death</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>মৃত্যু পরবর্তী, মরণোত্তর</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>postumus (সবশেষের) &lt; post (পরে); বানানে humus (মাটি)-র প্রভাব</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>মূলে পিতার মৃত্যুর পর জন্ম নেওয়া ‘শেষ’ সন্তান। লোকে humus (কবরের মাটি) ভেবে h ঢুকিয়ে দেয়। এখন posthumous award = মরণোত্তর পদক। উচ্চারণ: পস্টিউমাস্ (h উহ্য)।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">post mortem</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">After death, autopsy</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>মৃত্যু পরবর্তী; ময়নাতদন্ত, শবদেহ পরীক্ষা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>post (পরে) + mors/mortis (মৃত্যু; mortal)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘মৃত্যুর পরে’। মৃত্যুর কারণ জানতে দেহ পরীক্ষা। রূপকে ব্যর্থতার পরের বিশ্লেষণ: election post-mortem।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">post meridiem (pm)</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">After midday, afternoon</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অপরাহ্ন</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>post (পরে) + meridies (মধ্যাহ্ন)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘মধ্যাহ্নের পরে’। দুপুর ১২টা থেকে রাত ১২টার আগ পর্যন্ত। বিপরীত ante meridiem।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">primus inter pares</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">First among equals</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>সমকক্ষদের মধ্যে প্রথম, যেমন প্রধানমন্ত্রী</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>primus (প্রথম) + inter (মধ্যে) + pares (সমানরা; peer)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘সমানদের মধ্যে প্রথম’। সম্রাট Augustus নিজেকে princeps (প্রথম নাগরিক) বলতেন। এখন মন্ত্রিসভায় প্রধানমন্ত্রীর অবস্থান বোঝায়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">prior</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Previous, before</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>পূর্ববর্তী, পূর্বে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>prior (আগের); pro/prae (আগে)-র তুলনামূলক রূপ</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আরও আগের’: prior notice। তুলনামূলক বলে than নয়, to বসে: prior to। priority = যা আগে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">pro rata</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In proportion, proportionately</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>সেই অনুপাতে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>pro (অনুযায়ী) + rata (হিসাব করা অংশ; rate, ratio)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘হিসাব করা অংশ অনুযায়ী’। মাসের মাঝে যোগ দিলে pro rata বেতন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">pros and cons</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The arguments for and against</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>স্বপক্ষে ও বিপক্ষে যুক্তি</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>pro (পক্ষে) + contra (বিপক্ষে)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>con হলো contra-র সংক্ষেপ। সিদ্ধান্তের আগে ভালো-মন্দ মাপা: weigh the pros and cons। and ইংরেজি, তাই এটি মিশ্র শব্দগুচ্ছ।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+<div class="card" data-letter="P">
+  <div class="card-head">
+    <h3 class="idiom">pro tempore</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">For the time being</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বর্তমানে, আপাতত [সংক্ষেপে pro tem.]</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>pro (জন্য) + tempus (সময়; temporary)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘আপাতত সময়ের জন্য’। আমেরিকার সিনেটে President pro tempore ভাইস প্রেসিডেন্টের অনুপস্থিতিতে সভাপতিত্ব করেন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 221</span></div>
+</div>
+
+<h2 class="section-head" data-letter="Q" id="sec-Q"><span class="sec-letter">Q</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="Q">
+  <div class="card-head">
+    <h3 class="idiom">quorum</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The required number</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>প্রয়োজনীয় সংখ্যা, গণপূর্তি</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>quorum (যাদের) &lt; qui (কে)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>ইংল্যান্ডের বিচারক নিয়োগপত্রে লাতিন বাক্য ছিল: ‘যাদের মধ্যে’ অমুকের থাকা চাই। সেই ‘যাদের’ শব্দটিই ন্যূনতম উপস্থিতির নাম হয়। বাংলাদেশ সংসদে কোরাম ৬০ জন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+
+<h2 class="section-head" data-letter="R" id="sec-R"><span class="sec-letter">R</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="R">
+  <div class="card-head">
+    <h3 class="idiom">ratio decidendi</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Reasoning for decision</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>সিদ্ধান্তের ভিত্তি</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ratio (যুক্তি; rational) + decidere (সিদ্ধান্ত নেওয়া; decide)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘সিদ্ধান্তের যুক্তি’। রায়ের যে আইনি কারণ পরের আদালতের জন্য নজির হয়। obiter dictum নজির নয়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="R">
+  <div class="card-head">
+    <h3 class="idiom">res ipsa loquiter</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The thing speaks for itself</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ · যোগ করা</span>ঘটনা নিজেই নিজের প্রমাণ</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>res (জিনিস) + ipsa (নিজেই) + loqui (কথা বলা; eloquent)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘জিনিস নিজেই কথা বলে’, অর্থাৎ ঘটনাই প্রমাণ। অপারেশনের পর পেটে কাঁচি পাওয়া গেলে অবহেলা আলাদা করে প্রমাণ লাগে না। বিখ্যাত মামলা Byrne v Boadle (১৮৬৩)।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক বানান loquitur।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="R">
+  <div class="card-head">
+    <h3 class="idiom">res judicata</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Judged thing (=a decided matter cannot litigated again)</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ · যোগ করা</span>বিচার-নিষ্পন্ন বিষয়, যার আবার মামলা চলে না</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>res (বিষয়) + judicare (বিচার করা; judge)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘বিচার হয়ে যাওয়া বিষয়’। একই পক্ষের একই বিরোধে আবার মামলা নয়। দেওয়ানি কার্যবিধির ১১ ধারা।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="R">
+  <div class="card-head">
+    <h3 class="idiom">res nullius</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Nobody’s property</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>=goods without owner, বেওয়ারিশ সম্পত্তি</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>res (জিনিস) + nullus (কেউ না; null)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘কারও নয় এমন জিনিস’। রোমান আইনে বন্য পশু বা পরিত্যক্ত জিনিস যে আগে দখল করে তার। কাছাকাছি: terra nullius (মালিকহীন ভূমি)।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+
+<h2 class="section-head" data-letter="S" id="sec-S"><span class="sec-letter">S</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">status quo</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">In the same state as before or now</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>পূর্ববস্থায়, স্থিতাবস্থায়</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>status (অবস্থা; stare দাঁড়ানো) + quo (যেটিতে)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘যে অবস্থায় আছে’। পূর্ণরূপ in statu quo ante bellum: যুদ্ধের আগের অবস্থায়। এখন বিদ্যমান ব্যবস্থা: maintain the status quo। আদালতের স্থিতাবস্থার আদেশও।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 219</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">sine cura</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Without charge of care</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>সতর্কতা অবলম্বনের দায়িত্ব ছাড়াই</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>sine (ছাড়া) + cura (যত্ন, দায়িত্ব; cure)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>গির্জার যে পদে ‘আত্মার যত্ন’ নেওয়ার দায় ছিল না, শুধু বেতন ছিল। তাই ইংরেজি sinecure = কাজ ছাড়া বেতনের পদ।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>ইংরেজি অর্থে charge of care নয়, charge or care।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">sine die <small>(সাইনি ডায়ি)</small></h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">For an indefinite period</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অনিদিষ্টকালের জন্য</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>sine (ছাড়া) + dies (দিন; diary)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘দিন ছাড়া’, পরের তারিখ ঠিক না করে মুলতবি: adjourned sine die। বাংলা ‘অনির্দিষ্টকালের জন্য’।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">sine dubio</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Without doubt</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>সন্দেহ ব্যতিরেকে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>sine (ছাড়া) + dubium (সন্দেহ; dubious, doubt)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘সন্দেহ ছাড়া’, নিঃসন্দেহে। ইংরেজিতে বিরল।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">sine mora</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Without delay</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অবিলম্বে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>sine (ছাড়া) + mora (দেরি; moratorium)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘দেরি ছাড়া’। moratorium (সাময়িক স্থগিত) একই মূলের, তাই মনে রাখা সহজ।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">sine prole</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Without issue/children; superstite= surviving</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>নিঃসন্তান</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>sine (ছাড়া) + proles (সন্তান; proletariat, prolific)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘সন্তান ছাড়া’। বংশতালিকায় সংক্ষেপে s.p. (নিঃসন্তান মারা গেছেন)। sine prole superstite = জীবিত কোনো সন্তান না রেখে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">sine qua non</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">An indispensable condition/requisite,</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>অপরিহার্য শর্ত</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>sine (ছাড়া) + qua (যা) + non (না)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘যা ছাড়া নয়’। শর্তটি না থাকলে কাজটাই হবে না: Trust is the sine qua non of friendship।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">status quo <small>(স্টেটাস কৌ)</small></h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The former state; The state in which it was; to maintain as it is, the existing condition</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>পূর্বাবস্থা; স্থিতাবস্থা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>status (অবস্থা; stare দাঁড়ানো) + quo (যেটিতে)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘যে অবস্থায় আছে’। পূর্ণরূপ in statu quo ante bellum: যুদ্ধের আগের অবস্থায়। এখন বিদ্যমান ব্যবস্থা: maintain the status quo। আদালতের স্থিতাবস্থার আদেশও।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">stare decisis</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">To stand by thing decided</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>পূর্ব নির্ধারিত বিষয়ে অটল থাকা/মেনে চলা</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>stare (দাঁড়ানো; stand) + decisa (সিদ্ধান্ত হওয়া বিষয়)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘সিদ্ধান্তে দাঁড়িয়ে থাকা’। নিম্ন আদালত উচ্চ আদালতের নজির মানে; common law-এর ভিত্তি। stare মানে এখানে ‘তাকিয়ে থাকা’ নয়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">sua sponte</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">By its own accord</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>স্বতঃপ্রণোদিত হয়ে স্বেচ্ছায়</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>sua (নিজের) + sponte (ইচ্ছায়; spontaneous)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘নিজের ইচ্ছায়’। কেউ আবেদন না করলেও আদালত নিজে উদ্যোগ নেন। আমাদের উপমহাদেশে বেশি চলে suo motu (স্বতঃপ্রণোদিত রুল)।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">sub poema</h3>
+    <span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Under a penalty</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>দণ্ডাধীন</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>sub (নিচে; submarine) + poena (শাস্তি; penal)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘শাস্তির ভয়ের নিচে’। সমনের শুরুতে লেখা থাকত: না এলে শাস্তি। তাই subpoena = সাক্ষীকে হাজিরের আদেশ।  উচ্চারণ: সাবপিনা।</p></div>
+    <div class="box note" lang="bn"><h4>⚠️ Exam note</h4><p>সঠিক বানান sub poena; poema মানে কবিতা।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="S">
+  <div class="card-head">
+    <h3 class="idiom">sub judice <small>(সাব জুডিছি)</small></h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Under trial/a judge, under consideration</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিচারাধীন, বিবেচনাধীন</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>sub (নিচে) + judex/judicis (বিচারক; judicial)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘বিচারকের অধীনে’। চলমান মামলা নিয়ে প্রকাশ্যে মন্তব্য করলে আদালত অবমাননা হতে পারে।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+
+<h2 class="section-head" data-letter="U" id="sec-U"><span class="sec-letter">U</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="U">
+  <div class="card-head">
+    <h3 class="idiom">Ultra vires <small>(আলট্রা ভাইরিচ্)</small></h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Beyond legal power or jurisdiction</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>ক্ষমতা বা এখতিয়ার বহির্ভুত</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>ultra (ছাড়িয়ে; ultraviolet) + vires (ক্ষমতা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘ক্ষমতা ছাড়িয়ে’। এখতিয়ারের বাইরের কাজ বা আইন আদালত বাতিল করতে পারেন। বিপরীত intra vires।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+
+<h2 class="section-head" data-letter="V" id="sec-V"><span class="sec-letter">V</span><span class="sec-line"></span><span class="sec-count"></span></h2>
+<div class="card" data-letter="V">
+  <div class="card-head">
+    <h3 class="idiom">vice versa</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">The terms being exchanged</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিপরীত করে, শর্তাবলি উল্টে দিয়ে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>vicis (পালা, বদল; vice-president) + vertere (ঘোরানো; reverse)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘পালা উল্টে দিয়ে’: He helps her and vice versa মানে সে-ও তাকে সাহায্য করে। এখানে vice মানে দোষ নয়।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="V">
+  <div class="card-head">
+    <h3 class="idiom">vis-a-vis</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-formal">French</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Opposite, face to face</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>বিপরীত</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>vis (মুখ; visage) + à (প্রতি) + vis; Latin visus (দেখা)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘মুখোমুখি’। ব্যবহারে বেশি হয় ‘সম্পর্কে’ বা ‘তুলনায়’: policy vis-à-vis India। উচ্চারণ: ভিজাভি।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="V">
+  <div class="card-head">
+    <h3 class="idiom">viva voce <small>(ভাইভা ভৌসি)</small></h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">Orally, verbally /oral, varbal</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>মুখে মুখে, মৌখিক, মৌখিকভাবে</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>viva (জীবন্ত; vivid) + vox/voce (কণ্ঠ; voice, vocal)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘জীবন্ত কণ্ঠে’, কাগজে নয়। মৌখিক পরীক্ষা, সংক্ষেপে viva।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<div class="card" data-letter="V">
+  <div class="card-head">
+    <h3 class="idiom">videlicet (viz)</h3>
+    <span class="badge b-informal">★★</span><span class="badge b-common">Latin</span>
+  </div>
+  <div class="reveal">
+    <p class="meaning-en">To wit, namely [veto (Latin) = I forbid]</p>
+    <p class="meaning-bn" lang="bn"><span class="lbl">বাংলা অর্থ</span>যথা [veto = আমি মানি না]</p>
+    <div class="box root" lang="bn"><h4>🌱 Root ও root-এর অর্থ</h4><p>videre (দেখা; video) + licet (অনুমতি আছে; licence)</p></div>
+    <div class="box why" lang="bn"><h4>🏛️ মিল ও প্রেক্ষাপট <small>Why this meaning?</small></h4><p>‘দেখা যেতে পারে’, তাই ‘যথা’। viz-এর z আসলে মধ্যযুগের সংক্ষেপচিহ্ন, দেখতে z-এর মতো। পড়া হয় namely। veto = ‘আমি নিষেধ করি’, রোমের tribune-রা সিনেটের সিদ্ধান্ত ঠেকাতে বলতেন।</p></div>
+  </div>
+  <div class="syn"><span class="lbl">Book</span><span class="chip">Page 222</span></div>
+</div>
+<!-- ▼▼▼ Paste future batches (section headers + cards) directly ABOVE this line ▼▼▼ -->
+<!-- END CARDS -->
+</main>
+
+<p class="empty" id="empty" hidden lang="bn">কোনো কার্ড পাওয়া যায়নি 😕 — অন্য শব্দ দিয়ে খুঁজে দেখো।</p>
+
+<footer>
+  <div class="tips" lang="bn">
+    <p><b>কীভাবে পড়বে:</b> প্রতিদিন একটা অক্ষর ধরো → প্রথমে সাধারণভাবে পড়ো → তারপর Test Mode চালু করে নিজেকে যাচাই করো → যেগুলো ভুল হলো সেগুলো পরদিন আবার।</p>
+    <p><b>Shortcut:</b> <code>/</code> চাপলে search, <code>Esc</code> চাপলে search খালি হবে। Print করলে (Ctrl+P) সব উত্তর দেখা যাবে, দুই কলামে।</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<button class="to-bottom" id="toBottom" aria-label="Go to bottom">↓</button>
+<a id="bottom"></a>
+<div id="toast"></div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var grid=document.getElementById('cards');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var heads=Array.prototype.slice.call(grid.querySelectorAll('.section-head'));
+  var q=document.getElementById('q');
+  var pillsEl=document.getElementById('pills');
+  var counter=document.getElementById('counter');
+  var empty=document.getElementById('empty');
+  var norm=function(s){return (s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim();};
+  var firstLetter=function(s){var m=(s||'').match(/[A-Za-z]/);return m?m[0].toUpperCase():'#';};
+
+  /* Prepare every card (works for any batch pasted later) */
+  cards.forEach(function(c){
+    var title=c.querySelector('.idiom');
+    if(!c.dataset.letter){c.dataset.letter=firstLetter(title?title.textContent:'');}
+    c.dataset.letter=c.dataset.letter.toUpperCase();
+    c._text=norm(['.card-head','.reveal','.examples','.syn'].map(function(sl){var e=c.querySelector(sl);return e?e.textContent:'';}).join(' '));
+    c.setAttribute('tabindex','0');
+  });
+  heads.forEach(function(h){
+    if(!h.dataset.letter){h.dataset.letter=firstLetter(h.textContent);}
+    h.dataset.letter=h.dataset.letter.toUpperCase();
+    if(!h.id){h.id='sec-'+h.dataset.letter;}
+  });
+
+  /* Build alphabet pills from the letters that actually exist */
+  var counts={};
+  cards.forEach(function(c){counts[c.dataset.letter]=(counts[c.dataset.letter]||0)+1;});
+  var labels={};var letters=heads.map(function(h){labels[h.dataset.letter]=h.dataset.label||h.dataset.letter;return h.dataset.letter;}).filter(function(L){return counts[L];});
+  pillsEl.innerHTML='';
+  var state={letter:'ALL',q:''};
+  function mkPill(label,val,n){
+    var b=document.createElement('button');
+    b.className='pill'+(val===state.letter?' active':'');
+    b.type='button';b.dataset.val=val;
+    b.innerHTML=label+(n?'<sup>'+n+'</sup>':'');
+    b.title=val==='ALL'?'Show all cards':n+' cards under '+(labels[val]||val);
+    pillsEl.appendChild(b);
+  }
+  mkPill('All','ALL',cards.length);
+  letters.forEach(function(L){mkPill(labels[L].replace(/&/g,'&amp;'),L,counts[L]);});
+  pillsEl.addEventListener('click',function(e){
+    var b=e.target.closest('.pill');if(!b)return;
+    state.letter=b.dataset.val;
+    Array.prototype.forEach.call(pillsEl.children,function(p){p.classList.toggle('active',p===b);});
+    apply();
+    var top=grid.getBoundingClientRect().top+window.pageYOffset-130;
+    if(window.pageYOffset>top){window.scrollTo({top:top,behavior:'smooth'});}
+  });
+
+  /* Filter + count */
+  function apply(){
+    var shown=0,per={};
+    cards.forEach(function(c){
+      var ok=(state.letter==='ALL'||c.dataset.letter===state.letter)&&(!state.q||c._text.indexOf(state.q)!==-1);
+      c.hidden=!ok;
+      if(ok){shown++;per[c.dataset.letter]=(per[c.dataset.letter]||0)+1;}
+    });
+    heads.forEach(function(h){
+      var n=per[h.dataset.letter]||0;h.hidden=n===0;
+      var sc=h.querySelector('.sec-count');if(sc){sc.textContent=n+(n===1?' card':' cards');}
+    });
+    counter.innerHTML=(shown===cards.length)?'<b>'+cards.length+'</b> cards loaded':'Showing <b>'+shown+'</b> of '+cards.length;
+    empty.hidden=shown>0;
+  }
+  var t;
+  q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){state.q=norm(q.value);apply();},90);});
+
+  /* Test Mode */
+  var testBtn=document.getElementById('testBtn');
+  testBtn.addEventListener('click',function(){
+    var on=!root.classList.contains('test-mode');
+    root.classList.toggle('test-mode',on);
+    testBtn.setAttribute('aria-pressed',on?'true':'false');
+    cards.forEach(function(c){c.classList.remove('revealed');});
+  });
+  function toggleCard(c){if(root.classList.contains('test-mode')){c.classList.toggle('revealed');}}
+  grid.addEventListener('click',function(e){
+    var c=e.target.closest('.card');if(!c)return;
+    if(e.target.closest('.controls'))return;
+    if(window.getSelection&&String(window.getSelection()).length>0&&c.classList.contains('revealed'))return;
+    toggleCard(c);
+  });
+  grid.addEventListener('keydown',function(e){
+    var c=e.target.closest('.card');if(!c)return;
+    if(e.target.closest('.controls'))return;
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCard(c);}
+  });
+
+  /* Theme */
+  var themeBtn=document.getElementById('themeBtn'),ico=document.getElementById('themeIco'),txt=document.getElementById('themeTxt');
+  function paintTheme(){var d=root.getAttribute('data-theme')==='dark';ico.textContent=d?'☀️':'🌙';txt.textContent=d?'Light':'Dark';}
+  themeBtn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('idiom-theme',next);}catch(e){}
+    paintTheme();
+  });
+  paintTheme();
+
+  /* Keyboard shortcuts */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}
+    else if(e.key==='Escape'&&document.activeElement===q){q.value='';state.q='';apply();q.blur();}
+  });
+
+  /* Back to top */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){toTop.classList.toggle('show',window.pageYOffset>700);},{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* ============ DAY-1 REPORT FEATURES ============ */
+  var PREFIX='foreign_rpt_';
+  var COLS=['red','yellow','green','blue'];
+  function $(sl){return document.querySelector(sl);}
+  function $$(sl){return Array.prototype.slice.call(document.querySelectorAll(sl));}
+  var ls={get:function(k){try{return localStorage.getItem(PREFIX+k);}catch(e){return null;}},
+          set:function(k,v){try{localStorage.setItem(PREFIX+k,v);}catch(e){}}};
+  var toastT;
+  function toast(m){var t=$('#toast');t.textContent=m;t.className='show';clearTimeout(toastT);toastT=setTimeout(function(){t.className='';},1700);}
+
+  /* number every card + build flag radios / controls (works for batches pasted later too) */
+  cards.forEach(function(c,i){
+    var id=c.getAttribute('data-id')||String(i+1);
+    c.setAttribute('data-id',id);c.id='c'+id;
+    var head=c.querySelector('.card-head');
+    if(head&&!head.querySelector('.qnum')){
+      var qn=document.createElement('span');qn.className='qnum';qn.textContent='#'+id;head.insertBefore(qn,head.firstChild);
+    }
+    if(!c.querySelector('.fr')){
+      var h='';
+      COLS.concat(['none']).forEach(function(col){
+        h+='<input type="radio" class="fr fr-'+col+'" name="f'+id+'" id="f'+id+'-'+col+'" value="'+col+'"'+(col==='none'?' checked':'')+'>';
+      });
+      h+='<span class="tint"></span>';
+      c.insertAdjacentHTML('afterbegin',h);
+    }
+    if(!c.querySelector('.controls')){
+      var ctl='<div class="controls">';
+      COLS.concat(['none']).forEach(function(col){ctl+='<label for="f'+id+'-'+col+'" class="dot '+col+'" title="'+col+'"></label>';});
+      ctl+='<button class="btn sm b-orange" type="button" data-act="resume">Resume Here</button>';
+      ctl+='<button class="btn sm" type="button" data-act="fold">Collapse</button>';
+      ctl+='<span class="nav"><span class="pn"><a href="#c'+(+id-1)+'" data-act="prev">← Prev</a></span><a href="#toc">☰ Index</a><a href="#top">↑ Top</a></span></div>';
+      c.insertAdjacentHTML('beforeend',ctl);
+    }
+  });
+  /* Prev link only where a previous card exists */
+  (function(){var f=cards[0];if(f){var pn=f.querySelector('.pn');if(pn)pn.style.visibility='hidden';}})();
+
+  /* ---- index (TOC) ---- */
+  (function(){
+    var h='';
+    cards.forEach(function(c){
+      var t=c.querySelector('.idiom');
+      h+='<a href="#c'+c.getAttribute('data-id')+'" data-id="'+c.getAttribute('data-id')+'">#'+c.getAttribute('data-id')+' · '+(t?t.textContent:'').replace(/</g,'&lt;')+'</a>';
+    });
+    $('#toclist').innerHTML=h;
+    $('#tocHead').textContent='☰ Index — '+cards.length+' words';
+  })();
+
+  /* ---- flags (radio buttons; CSS does the colouring) ---- */
+  /* pick the colour without focusing the hidden radio (focusing made the page jump to the card top) */
+  grid.addEventListener('click',function(e){
+    var d=e.target.closest('label.dot');if(!d)return;
+    e.preventDefault();
+    var r=document.getElementById(d.htmlFor);
+    if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}
+  });
+  function applyColor(card,color){
+    var id=card.getAttribute('data-id');
+    COLS.concat(['none']).forEach(function(c){
+      var r=document.getElementById('f'+id+'-'+c);if(!r)return;
+      if(c===color){r.checked=true;r.setAttribute('checked','');}else{r.checked=false;r.removeAttribute('checked');}
+    });
+    if(color==='none')card.removeAttribute('data-flag');else card.setAttribute('data-flag',color);
+    var a=$('#toclist a[data-id="'+id+'"]');
+    if(a){a.className=color==='none'?'':'flagged-'+color;}
+  }
+  grid.addEventListener('change',function(e){
+    var r=e.target;if(!r.classList||!r.classList.contains('fr'))return;
+    var card=r.closest('.card');applyColor(card,r.value);ls.set('color_'+card.getAttribute('data-id'),r.value);
+    if($('#filterColor').value!=='all')applyAll();
+  });
+  window.resetColors=function(){
+    if(!confirm('সব flag/color মুছে ফেলবেন?'))return;
+    cards.forEach(function(c){applyColor(c,'none');ls.set('color_'+c.getAttribute('data-id'),'none');});
+    applyAll();
+  };
+
+  /* ---- colour filter hooks into the existing filter (search + letter + colour) ---- */
+  var baseApply=apply;
+  var colorSel=$('#filterColor');
+  function colorOK(c){
+    var sel=colorSel.value,col=c.getAttribute('data-flag')||'none';
+    return sel==='all'||(sel==='marked'&&col!=='none')||col===sel;
+  }
+  apply=function(){
+    baseApply();
+    if(colorSel.value==='all')return;
+    var shown=0,per={};
+    cards.forEach(function(c){
+      if(!c.hidden&&!colorOK(c))c.hidden=true;
+      if(!c.hidden){shown++;per[c.dataset.letter]=(per[c.dataset.letter]||0)+1;}
+    });
+    heads.forEach(function(h){
+      var n=per[h.dataset.letter]||0;h.hidden=n===0;
+      var sc=h.querySelector('.sec-count');if(sc)sc.textContent=n+(n===1?' card':' cards');
+    });
+    counter.innerHTML=(shown===cards.length)?'<b>'+cards.length+'</b> cards loaded':'Showing <b>'+shown+'</b> of '+cards.length;
+    empty.hidden=shown>0;
+  };
+  function applyAll(){apply();}
+  window.applyFilter=applyAll;
+  colorSel.addEventListener('change',applyAll);
+  /* search + pills call apply() by name, so they pick up the colour-aware version automatically */
+
+  /* ---- jump between flagged cards ---- */
+  var lastFocused=null,quiet=0;
+  /* marking, folding and jumps must not bring the top bar back; a real scroll-up does */
+  grid.addEventListener('click',function(){quiet=Math.max(quiet,Date.now()+500);},true);
+  ['wheel','touchmove','keydown'].forEach(function(n){window.addEventListener(n,function(){quiet=0;},{passive:true,capture:true});});
+  document.querySelector('.topbar').addEventListener('focusin',function(){this.classList.remove('hide');});
+  function focusCard(card){
+    lastFocused=card;
+    quiet=Date.now()+2500;card.scrollIntoView({behavior:'smooth',block:'center'});
+    var o=card.style.boxShadow;card.style.boxShadow='0 0 22px #e67e22';setTimeout(function(){card.style.boxShadow=o;},1800);
+  }
+  function inView(c){var r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}
+  window.jumpFlag=function(dir){
+    var vis=$$('#cards > .card').filter(function(c){return !c.hidden;});
+    var flagged=vis.filter(function(c){return c.getAttribute('data-flag');});
+    if(!flagged.length){toast('কোনো flagged card নেই');return;}
+    var anchor=-1;
+    if(lastFocused&&vis.indexOf(lastFocused)>-1&&inView(lastFocused)){anchor=vis.indexOf(lastFocused);}
+    else{for(var i=0;i<vis.length;i++){if(vis[i].getBoundingClientRect().bottom>150){anchor=i;dir>0?anchor-=0.5:anchor+=0.5;break;}}}
+    var pick=null,k;
+    if(dir>0){for(k=0;k<flagged.length;k++){if(vis.indexOf(flagged[k])>anchor){pick=flagged[k];break;}}if(!pick)pick=flagged[0];}
+    else{for(k=flagged.length-1;k>=0;k--){if(vis.indexOf(flagged[k])<anchor){pick=flagged[k];break;}}if(!pick)pick=flagged[flagged.length-1];}
+    focusCard(pick);
+  };
+
+  /* ---- resume ---- */
+  function currentResume(){
+    var v=ls.get('resume');if(v==='none')return null;if(v)return v;
+    var c=$('.card[data-resume]');return c?c.getAttribute('data-id'):null;
+  }
+  function paintResume(id){
+    cards.forEach(function(c){c.classList.remove('resume');c.removeAttribute('data-resume');});
+    var a=$('#resumeLink');
+    if(id){var c=$('.card[data-id="'+id+'"]');if(c){c.classList.add('resume');c.setAttribute('data-resume','');}a.setAttribute('href','#c'+id);}
+    else a.setAttribute('href','#');
+    $('#trackerValue').textContent=id?'#'+id:'None';
+  }
+  function saveResume(card){var id=card.getAttribute('data-id');ls.set('resume',id);paintResume(id);toast('Resume saved: #'+id);}
+  window.resetResume=function(){if(!confirm('Resume position মুছবেন?'))return;ls.set('resume','none');paintResume(null);};
+  window.goToResume=function(){
+    var id=currentResume();if(!id){toast('কোনো Resume position সেভ করা নেই');return false;}
+    var c=$('.card[data-id="'+id+'"]');if(!c)return true;
+    c.hidden=false;focusCard(c);return false;
+  };
+  window.goToNumber=function(){
+    var n=$('#gotoNum').value;if(!n)return;
+    var c=$('.card[data-id="'+n+'"]');
+    if(c){c.hidden=false;focusCard(c);}else toast(n+' পাওয়া যায়নি');
+  };
+  $('#gotoNum').addEventListener('keydown',function(e){if(e.key==='Enter')goToNumber();});
+  $('#autoResume').addEventListener('change',function(){ls.set('autoResume',this.checked?'true':'false');});
+
+  /* ---- per-card buttons (resume / collapse) ---- */
+  function foldCard(c,btn){
+    var on=c.classList.toggle('collapsed');
+    var b=btn||c.querySelector('[data-act="fold"]');if(b)b.textContent=on?'Expand':'Collapse';
+  }
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]');if(!b)return;
+    var c=b.closest('.card');if(!c)return;
+    var act=b.getAttribute('data-act');
+    if(act==='resume')saveResume(c);
+    else if(act==='fold')foldCard(c,b);
+  });
+
+  /* ---- order: original / reverse / shuffle ---- */
+  var originalOrder=Array.prototype.slice.call(grid.children);
+  function rebuild(list,re){
+    if(re){
+      list.forEach(function(c){grid.appendChild(c);});
+      heads.forEach(function(h){grid.appendChild(h);});   /* kept in DOM, hidden by .reordered */
+      grid.classList.add('reordered');
+    }else{
+      originalOrder.forEach(function(n){grid.appendChild(n);});
+      grid.classList.remove('reordered');
+    }
+  }
+  window.originalOrderQ=function(){rebuild(null,false);};
+  window.reverseQ=function(){rebuild($$('#cards > .card').reverse(),true);};
+  window.shuffleQ=function(){
+    var a=$$('#cards > .card');
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}
+    rebuild(a,true);
+  };
+
+  /* ---- expand / collapse all ---- */
+  var allExpanded=true;
+  window.toggleAll=function(){
+    allExpanded=!allExpanded;
+    cards.forEach(function(c){
+      c.classList.toggle('collapsed',!allExpanded);
+      var b=c.querySelector('[data-act="fold"]');if(b)b.textContent=allExpanded?'Collapse':'Expand';
+    });
+    $('#toggleAllBtn').textContent=allExpanded?'Collapse All':'Expand All';
+  };
+
+  /* ---- topbar hides on scroll down, returns on scroll up + progress bar ---- */
+  var lastY=0,ticking=false,bar=$('.topbar'),hovered=null;
+  grid.addEventListener('mouseover',function(e){hovered=e.target.closest('.card');});
+  window.addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    (window.requestAnimationFrame||function(f){setTimeout(f,16);})(function(){
+      var y=Math.max(window.pageYOffset||0,0);
+      if(y<80)bar.classList.remove('hide');
+      else if(y<lastY-4){if(Date.now()>=quiet)bar.classList.remove('hide');}
+      else if(y>lastY+4)bar.classList.add('hide');
+      lastY=y;
+      var h=document.documentElement.scrollHeight-innerHeight;
+      $('#progress').style.width=(h>0?y/h*100:0)+'%';
+      ticking=false;
+    });
+  },{passive:true});
+  $('#toBottom').addEventListener('click',function(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});});
+
+  /* ---- extra keys: a/d scroll, w fold hovered, r resume, n/p flags ---- */
+  document.addEventListener('keydown',function(e){
+    if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+    var k=(e.key||'').toLowerCase();
+    if(k==='a')window.scrollBy({top:-300,behavior:'smooth'});
+    else if(k==='d')window.scrollBy({top:300,behavior:'smooth'});
+    else if(k==='w'&&hovered){e.preventDefault();foldCard(hovered);}
+    else if(k==='r')goToResume();
+    else if(k==='n')jumpFlag(1);
+    else if(k==='p')jumpFlag(-1);
+  });
+
+  /* ---- export: flags / resume / collapsed state get baked into the saved file ---- */
+  window.exportPage=function(){
+    var clone=document.documentElement.cloneNode(true);
+    var tb=clone.querySelector('.topbar');if(tb)tb.classList.remove('hide');
+    var ct=clone.querySelector('#cards');if(ct)ct.classList.remove('reordered');
+    clone.querySelectorAll('.card').forEach(function(c){c.style.boxShadow='';if(!c.getAttribute('style'))c.removeAttribute('style');});
+    var blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    var n=decodeURIComponent(location.pathname.split('/').pop()||'Foreign_Word_217-222.html');
+    a.download=n.replace(/(\.[^.]+)?$/,'_marked$1');a.click();
+  };
+
+  /* ---- init ---- */
+  cards.forEach(function(c){var col=ls.get('color_'+c.getAttribute('data-id'));if(col)applyColor(c,col);else{var f=c.getAttribute('data-flag');if(f)applyColor(c,f);}});
+  var auto=ls.get('autoResume')!=='false';$('#autoResume').checked=auto;
+  var rid=currentResume();paintResume(rid);
+  if(auto&&rid&&!location.hash){setTimeout(function(){var c=$('.card[data-id="'+rid+'"]');if(c){c.scrollIntoView({block:'center'});toast('Auto-resumed at #'+rid);}},150);}
+
+  apply();
+})();
+</script>
+</body>
+</html>

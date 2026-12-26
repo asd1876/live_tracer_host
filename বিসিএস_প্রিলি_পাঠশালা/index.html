@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বিসিএস প্রিলি পাঠশালা</title>
+<meta name="claude:search" content="A Bangla study app for the BCS preliminary exam. It holds 182 short lessons across all ten subjects, from Bangla literature and English grammar to maths, science, ICT and ethics. Each lesson has tables, sorting and ordering exercises, reversible flashcards, hidden-answer recall and MCQs. The learner\'s own notes and about 20,200 stored questions open from a 77-part syllabus index. It keeps a spaced revision queue and a mistake book. Rose and ballpoint-blue exam-sheet look.">
+<style>
+@font-face{font-family:Anek;font-weight:100 800;font-display:swap;src:url(fonts/anek-bangla-bengali-wght-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:Anek;font-weight:100 800;font-display:swap;src:url(fonts/anek-bangla-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15161c);--soft:light-dark(#fff3f7,#20212b);--ink:light-dark(#17181f,#eceaf0);--mute:light-dark(#595663,#aca9b6);--rose:light-dark(#b3154f,#8f1746);--rosei:light-dark(#b3154f,#f58bb0);--line:light-dark(#ebbfce,#443039);--pen:light-dark(#1f3fa8,#9ab0ff);--pen2:light-dark(#e8edfc,#252d4d);--ok:light-dark(#116b3a,#66d596);--ok2:light-dark(#e1f5e9,#17331f);--bad:light-dark(#b92020,#ff8b83);--bad2:light-dark(#fde8e6,#3d1e1e);--btn:light-dark(#1f3fa8,#3a56c4)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Anek,"Noto Sans Bengali","Hind Siliguri",Vrinda,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,6vw,50px);line-height:1.12;font-weight:700}h2{font-size:clamp(24px,3.6vw,31px);line-height:1.2;font-weight:700}h3{font-size:19px;line-height:1.35}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:7px 16px;line-height:1.35}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+a{color:var(--pen)}
+.pri{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
+.w{max-width:1040px;margin:0 auto;padding-inline:max(16px,3vw)}
+header{background:var(--rose);color:#fff;position:sticky;top:0;z-index:5}
+header .w{display:flex;align-items:center;gap:14px;min-height:60px}
+.leaf{color:var(--ink)}
+header b{font-size:20px;margin-right:auto}
+header button{background:transparent;border-color:#ffffff80;color:#fff;font-size:15px}
+nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--bg);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav a{color:var(--mute);text-decoration:none;text-align:center;padding:13px 2px;font-size:15px;font-weight:600;min-height:52px;line-height:1.5}
+nav a[aria-current]{color:var(--rosei);box-shadow:inset 0 3px var(--rosei)}
+nav i{font-style:normal;background:var(--rose);color:#fff;border-radius:9px;padding:0 6px;font-size:13px;margin-left:3px}
+.top{background:var(--soft);padding-block:clamp(26px,4vw,46px)}
+.sub{color:var(--mute);max-width:62ch;margin-top:10px}
+.leaf{display:block;width:100%;height:auto;margin-top:22px}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.meters b{display:block;font-size:26px;line-height:1.2}.meters span{font-size:15px;color:var(--mute);line-height:1.4;display:block}
+section{padding-block:30px;border-top:1.5px solid var(--line)}
+section:first-of-type{border:0}
+.jump{display:flex;gap:8px;overflow-x:auto;padding-block:12px}.jump a{flex:none;text-decoration:none;border:1.5px solid var(--line);border-radius:10px;padding:8px 13px;font-size:15px;color:var(--ink)}
+.jump a.rd{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.g{display:grid;gap:14px;margin-top:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.it{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.tag{font-size:14px;color:var(--mute);line-height:1.45}
+.q{white-space:pre-line;font-weight:600;font-size:18px;line-height:1.5;margin:3px 0 0}
+.ans{background:var(--pen2);border-radius:10px;padding:11px 14px;margin-top:12px;font-weight:600}
+.ans small,.note{display:block;font-weight:400;font-size:15px;line-height:1.55;margin-top:5px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;margin-top:8px;align-items:flex-start}
+.opt b{flex:none}
+.opt.y{background:var(--ok2);border-color:var(--ok)}.opt.n{background:var(--bad2);border-color:var(--bad)}
+.exp{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:16px}
+.good{color:var(--ok);font-weight:600}.wrong{color:var(--bad);font-weight:600}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1.5px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top;line-height:1.45}
+th{font-weight:700}thead th{color:var(--rosei)}tbody th{color:var(--mute);font-weight:500}
+.hid{background:var(--pen2);border-color:var(--pen);color:var(--pen);font-size:15px;width:100%;padding:4px 8px;min-height:44px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1.5px solid var(--line);padding:9px 0}
+.two div{display:flex;gap:6px}.two button{padding:5px 11px}
+.two button.y{background:var(--ok2);border-color:var(--ok)}.two button.n{background:var(--bad2);border-color:var(--bad)}
+ul{margin:12px 0 0;padding-left:22px}li{margin-bottom:9px}
+.seg{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:start;border-bottom:1.5px solid var(--line);padding:11px 0}
+.seg b{color:var(--rosei)}.seg em{font-style:normal;font-size:14px;color:var(--mute);display:block;line-height:1.45}
+.seg button{min-height:44px}
+input[type=search],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 12px;min-height:46px;font-size:16px}
+textarea{min-height:110px;font:14px/1.4 monospace}
+.chips button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
+.two.wide{grid-template-columns:minmax(0,1fr)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.pick a{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;border-radius:10px;padding:9px 13px;font-size:15px;line-height:1.5}.pick a[aria-current]{background:var(--btn);border-color:var(--btn);color:#fff}.pick i{font-style:normal;font-size:13px;background:var(--rose);color:#fff;border-radius:7px;padding:1px 7px;margin-left:4px}
+.bars{margin-top:20px;display:grid;gap:7px}.bars div{display:grid;grid-template-columns:6.2em minmax(0,1fr) 2em;gap:10px;align-items:center;font-weight:600}.bars i{height:26px;background:var(--btn);border-radius:0 6px 6px 0}.bars div:first-child i{background:var(--rose)}.bars b{font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-top:16px;max-width:640px}.grid span{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:7px;font-size:15px;font-weight:600;line-height:1}
+.grid .on{background:var(--btn);border-color:var(--btn);color:#fff}.grid .half{background:linear-gradient(90deg,var(--soft) 50%,transparent 50%);border-color:var(--rosei)}.grid .half.on{background:linear-gradient(90deg,var(--btn) 72%,var(--rose) 72%)}.grid .lost{border-style:dashed;border-color:var(--rosei);text-decoration:line-through;text-decoration-thickness:2px;color:var(--rosei)}.grid .lost.on{color:#fff}
+.lk{display:grid;gap:6px}.lk a{border:1.5px solid var(--btn);border-radius:9px;padding:9px 12px;font-weight:600;font-size:15px;text-decoration:none;line-height:1.4}
+.exp+p:not(.note){margin-top:14px}.lines{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}.lines li{border-top:1.5px solid var(--line);padding-top:10px;font-size:22px;font-weight:600;line-height:1.4}.lines small{display:block;font-size:15px;font-weight:400}
+.seq{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;counter-reset:n}.seq li{counter-increment:n;background:var(--pen2);border-radius:8px;padding:6px 11px;font-weight:600;font-size:16px}.seq li:before{content:counter(n,bengali) '. '}
+.msg{margin-top:12px;font-weight:600}
+@media(min-width:900px){body{padding:60px 0 0}header{position:fixed;inset:0 0 auto}nav{inset:0 auto auto 50%;transform:translateX(-50%);width:560px;background:transparent;border:0}nav a{color:#ffd9e6;padding:16px 2px}nav a[aria-current]{color:#fff;box-shadow:inset 0 -4px #fff}nav i{background:#fff;color:#8f1746}}
+@media(max-width:520px){.meters b{font-size:22px}.meters{gap:10px}.meters span{font-size:14px}table{font-size:15px}td,th{padding:9px 5px}.it{padding:14px}}
+@media print{nav,header button,.row,.jump,.noprint{display:none!important}header{position:static}body{padding:0;font-size:12pt}.it,.seg{break-inside:avoid}}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.seg .lk{grid-column:2/-1;margin-top:0}.lk a{flex-direction:row;width:auto;border:1.5px solid var(--line);border-radius:10px;padding:8px 13px;font-size:15px;font-weight:600;text-decoration:none;background:var(--bg);color:var(--ink);line-height:1.4;min-height:0}.lk a.on{color:var(--pen);border-color:var(--pen)}
+.nt{padding-block:18px}.nt details{border-bottom:1.5px solid var(--line)}.nt summary{cursor:pointer;font-weight:600;font-size:18px;padding:13px 0;line-height:1.45}.nt ul{margin:0 0 14px}.nt img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}.nt pre{white-space:pre-wrap;font:inherit}.nt li{overflow-wrap:anywhere}.nt .scroll{margin:6px 0 10px}.nt td,.nt th{min-width:92px;overflow-wrap:normal}
+@media print{.lk{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><b>প্রিলি পাঠশালা</b><button id="theme" type="button">থিম</button></div></header>
+<nav aria-label="মূল মেনু"><a href="#lesson">পাঠ</a><a href="#memorize">মুখস্থ</a><a href="#revision">রিভিশন<i id="due" hidden></i></a><a href="#mistakes">ভুল খাতা</a><a href="#syllabus">সিলেবাস</a></nav>
+<main id="main"></main>
+<script src="data/syllabus.js"></script>
+<script src="data/bank.js"></script>
+<script src="data/b01a.js"></script>
+<script src="data/b01b.js"></script>
+<script src="data/b01c.js"></script>
+<script src="data/b01d.js"></script>
+<script src="data/b02a.js"></script>
+<script src="data/b02b.js"></script>
+<script src="data/b02c.js"></script>
+<script src="data/b02d.js"></script>
+<script src="data/b03a.js"></script>
+<script src="data/b03b.js"></script>
+<script src="data/b03c.js"></script>
+<script src="data/b03d.js"></script>
+<script src="data/b04a.js"></script>
+<script src="data/b04b.js"></script>
+<script src="data/b04c.js"></script>
+<script src="data/b05a.js"></script>
+<script src="data/b05b.js"></script>
+<script src="data/b05c.js"></script>
+<script src="data/b05d.js"></script>
+<script src="data/b06a.js"></script>
+<script src="data/b06b.js"></script>
+<script src="data/b06c.js"></script>
+<script src="data/b07a.js"></script>
+<script src="data/b07b.js"></script>
+<script src="data/b08a.js"></script>
+<script src="data/b08b.js"></script>
+<script src="data/b09a.js"></script>
+<script src="data/b09b.js"></script>
+<script src="data/b09c.js"></script>
+<script src="data/b10a.js"></script>
+<script src="data/b10b.js"></script>
+<script src="data/b11a.js"></script>
+<script src="data/b11b.js"></script>
+<script src="data/e01a.js"></script>
+<script src="data/e01b.js"></script>
+<script src="data/e02a.js"></script>
+<script src="data/e02b.js"></script>
+<script src="data/e03a.js"></script>
+<script src="data/e03b.js"></script>
+<script src="data/e03c.js"></script>
+<script src="data/e04a.js"></script>
+<script src="data/e04b.js"></script>
+<script src="data/e05a.js"></script>
+<script src="data/e05b.js"></script>
+<script src="data/e06a.js"></script>
+<script src="data/e06b.js"></script>
+<script src="data/e07a.js"></script>
+<script src="data/e07b.js"></script>
+<script src="data/e07c.js"></script>
+<script src="data/e08a.js"></script>
+<script src="data/e08b.js"></script>
+<script src="data/e09a.js"></script>
+<script src="data/e09b.js"></script>
+<script src="data/e09c.js"></script>
+<script src="data/e10a.js"></script>
+<script src="data/e10b.js"></script>
+<script src="data/e11a.js"></script>
+<script src="data/e11b.js"></script>
+<script src="data/d01a.js"></script>
+<script src="data/d01b.js"></script>
+<script src="data/d01c.js"></script>
+<script src="data/d02a.js"></script>
+<script src="data/d02b.js"></script>
+<script src="data/d02c.js"></script>
+<script src="data/d03a.js"></script>
+<script src="data/d03b.js"></script>
+<script src="data/d03c.js"></script>
+<script src="data/d04a.js"></script>
+<script src="data/d04b.js"></script>
+<script src="data/d04c.js"></script>
+<script src="data/d05a.js"></script>
+<script src="data/d05b.js"></script>
+<script src="data/d05c.js"></script>
+<script src="data/d06a.js"></script>
+<script src="data/d06b.js"></script>
+<script src="data/d07a.js"></script>
+<script src="data/d07b.js"></script>
+<script src="data/d07c.js"></script>
+<script src="data/d08a.js"></script>
+<script src="data/d08b.js"></script>
+<script src="data/d08c.js"></script>
+<script src="data/d09a.js"></script>
+<script src="data/d09b.js"></script>
+<script src="data/d09c.js"></script>
+<script src="data/d10a.js"></script>
+<script src="data/d10b.js"></script>
+<script src="data/d10c.js"></script>
+<script src="data/d11a.js"></script>
+<script src="data/d11b.js"></script>
+<script src="data/d11c.js"></script>
+<script src="data/d12a.js"></script>
+<script src="data/d12b.js"></script>
+<script src="data/d12c.js"></script>
+<script src="data/i01a.js"></script>
+<script src="data/i01b.js"></script>
+<script src="data/i02a.js"></script>
+<script src="data/i02b.js"></script>
+<script src="data/i02c.js"></script>
+<script src="data/i03a.js"></script>
+<script src="data/i03b.js"></script>
+<script src="data/i04a.js"></script>
+<script src="data/i04b.js"></script>
+<script src="data/i04c.js"></script>
+<script src="data/i05a.js"></script>
+<script src="data/i05b.js"></script>
+<script src="data/i06a.js"></script>
+<script src="data/i06b.js"></script>
+<script src="data/i06c.js"></script>
+<script src="data/i07a.js"></script>
+<script src="data/i07b.js"></script>
+<script src="data/g01a.js"></script>
+<script src="data/g01b.js"></script>
+<script src="data/g02a.js"></script>
+<script src="data/g02b.js"></script>
+<script src="data/g03a.js"></script>
+<script src="data/g03b.js"></script>
+<script src="data/g04a.js"></script>
+<script src="data/g04b.js"></script>
+<script src="data/g05a.js"></script>
+<script src="data/g05b.js"></script>
+<script src="data/g06a.js"></script>
+<script src="data/g06b.js"></script>
+<script src="data/s01a.js"></script>
+<script src="data/s01b.js"></script>
+<script src="data/s02a.js"></script>
+<script src="data/s02b.js"></script>
+<script src="data/s03a.js"></script>
+<script src="data/s03b.js"></script>
+<script src="data/s04a.js"></script>
+<script src="data/s04b.js"></script>
+<script src="data/s05a.js"></script>
+<script src="data/s05b.js"></script>
+<script src="data/s06a.js"></script>
+<script src="data/s06b.js"></script>
+<script src="data/s07a.js"></script>
+<script src="data/s07b.js"></script>
+<script src="data/c01a.js"></script>
+<script src="data/c01b.js"></script>
+<script src="data/c02a.js"></script>
+<script src="data/c02b.js"></script>
+<script src="data/c03a.js"></script>
+<script src="data/c03b.js"></script>
+<script src="data/c04a.js"></script>
+<script src="data/c04b.js"></script>
+<script src="data/c05a.js"></script>
+<script src="data/c05b.js"></script>
+<script src="data/m01a.js"></script>
+<script src="data/m01b.js"></script>
+<script src="data/m02a.js"></script>
+<script src="data/m02b.js"></script>
+<script src="data/m03a.js"></script>
+<script src="data/m03b.js"></script>
+<script src="data/m04a.js"></script>
+<script src="data/m04b.js"></script>
+<script src="data/m05a.js"></script>
+<script src="data/m05b.js"></script>
+<script src="data/m06a.js"></script>
+<script src="data/m06b.js"></script>
+<script src="data/m07a.js"></script>
+<script src="data/m07b.js"></script>
+<script src="data/a01a.js"></script>
+<script src="data/a01b.js"></script>
+<script src="data/a02a.js"></script>
+<script src="data/a02b.js"></script>
+<script src="data/a03a.js"></script>
+<script src="data/a03b.js"></script>
+<script src="data/a04a.js"></script>
+<script src="data/a04b.js"></script>
+<script src="data/a05a.js"></script>
+<script src="data/a05b.js"></script>
+<script src="data/a06a.js"></script>
+<script src="data/a06b.js"></script>
+<script src="data/v01a.js"></script>
+<script src="data/v01b.js"></script>
+<script src="data/v02a.js"></script>
+<script src="data/v02b.js"></script>
+<script src="data/v03a.js"></script>
+<script src="data/v03b.js"></script>
+<script src="data/v04a.js"></script>
+<script src="data/v04b.js"></script>
+<script src="data/v05a.js"></script>
+<script src="data/v05b.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

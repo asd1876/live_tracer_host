@@ -83,7 +83,7 @@ b,strong{font-weight:700}
 [data-theme="dark"] .btn[aria-pressed="true"]{color:#111}
 .counter{font-size:13px;font-weight:600;color:var(--muted);padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);white-space:nowrap}
 .counter b{color:var(--text)}
-.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
 .pill{font:600 13px var(--font-en);min-width:36px;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;flex:0 0 auto;transition:all .15s}
 .pill:hover{border-color:var(--accent);color:var(--accent-text)}
 .pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -7530,6 +7530,13 @@ footer .tips p{margin:4px 0}
   })();
 
   /* ---- flags (radio buttons; CSS does the colouring) ---- */
+  /* pick the colour without focusing the hidden radio (focusing made the page jump to the card top) */
+  grid.addEventListener('click',function(e){
+    var d=e.target.closest('label.dot');if(!d)return;
+    e.preventDefault();
+    var r=document.getElementById(d.htmlFor);
+    if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}
+  });
   function applyColor(card,color){
     var id=card.getAttribute('data-id');
     COLS.concat(['none']).forEach(function(c){
@@ -7579,10 +7586,14 @@ footer .tips p{margin:4px 0}
   /* search + pills call apply() by name, so they pick up the colour-aware version automatically */
 
   /* ---- jump between flagged cards ---- */
-  var lastFocused=null;
+  var lastFocused=null,quiet=0;
+  /* marking, folding and jumps must not bring the top bar back; a real scroll-up does */
+  grid.addEventListener('click',function(){quiet=Math.max(quiet,Date.now()+500);},true);
+  ['wheel','touchmove','keydown'].forEach(function(n){window.addEventListener(n,function(){quiet=0;},{passive:true,capture:true});});
+  document.querySelector('.topbar').addEventListener('focusin',function(){this.classList.remove('hide');});
   function focusCard(card){
     lastFocused=card;
-    card.scrollIntoView({behavior:'smooth',block:'center'});
+    quiet=Date.now()+2500;card.scrollIntoView({behavior:'smooth',block:'center'});
     var o=card.style.boxShadow;card.style.boxShadow='0 0 22px #e67e22';setTimeout(function(){card.style.boxShadow=o;},1800);
   }
   function inView(c){var r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;}
@@ -7677,8 +7688,9 @@ footer .tips p{margin:4px 0}
     if(ticking)return;ticking=true;
     (window.requestAnimationFrame||function(f){setTimeout(f,16);})(function(){
       var y=Math.max(window.pageYOffset||0,0);
-      var focus=document.activeElement&&document.activeElement.tagName==='INPUT';
-      if(y<80||y<lastY-4||focus)bar.classList.remove('hide');else if(y>lastY+4)bar.classList.add('hide');
+      if(y<80)bar.classList.remove('hide');
+      else if(y<lastY-4){if(Date.now()>=quiet)bar.classList.remove('hide');}
+      else if(y>lastY+4)bar.classList.add('hide');
       lastY=y;
       var h=document.documentElement.scrollHeight-innerHeight;
       $('#progress').style.width=(h>0?y/h*100:0)+'%';
