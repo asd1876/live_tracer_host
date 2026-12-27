@@ -1285,7 +1285,7 @@ body.quiz #tlBtn{display:none}
 #v3close{margin-left:auto;flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#162033;color:var(--ink);cursor:pointer;font-size:16px}
 #v3map{position:relative;flex:1;min-height:0;background:#020617}
 .v3-tools{position:absolute;left:12px;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:calc(100% - 24px)}
-.v3-tools button,.v3-tools label{height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(15,23,42,.92);color:var(--ink);font-size:13.5px;font-weight:500;cursor:pointer}
+.v3-tools button,.v3-tools a,.v3-tools label{height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:rgba(15,23,42,.92);color:var(--ink);font-size:13.5px;font-weight:500;cursor:pointer}
 .v3-tools button.on{background:#0f766e;border-color:#2dd4bf}
 .v3-tools input[type=range]{width:96px;accent-color:#2dd4bf}
 .v3-hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:5;padding:6px 12px;border-radius:999px;background:rgba(15,23,42,.88);border:1px solid var(--line);color:#cbd5e1;font-size:12.5px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
@@ -1299,7 +1299,7 @@ body.quiz #tlBtn{display:none}
   .v3-head h3{font-size:18px}
   .v3-hint{white-space:normal;width:max-content;max-width:86%;text-align:center}
   .v3-tools{bottom:52px}
-  .v3-tools button,.v3-tools label{height:34px;padding:0 10px;font-size:12.5px}
+  .v3-tools button,.v3-tools a,.v3-tools label{height:34px;padding:0 10px;font-size:12.5px}
   .v3-tools input[type=range]{width:72px}
 }
 @media (max-width:430px){ #tlBtn > span{display:none} #tlBtn{padding:0 10px} }
@@ -1480,6 +1480,8 @@ body.app-fs.fs-menu #fsMenu{border-color:#0f766e;color:#5eead4}
               <button type="button" data-v3="spin">⟳ ঘুরিয়ে দেখান</button>
               <button type="button" data-v3="lbl">কাছের সংস্থা</button>
               <button type="button" data-v3="sat">স্যাটেলাইট</button>
+              <button type="button" data-v3="shape" title="ভবনগুলো স্বাভাবিক রঙে 3D তে দেখান">3D আকৃতি</button>
+              <a id="v3earth" target="_blank" rel="noopener" title="আসল ভবনের 3D ছবি Google Earth-এ দেখুন">Google Earth-এ আসল 3D ↗</a>
               <button type="button" data-v3="reset">শুরুর ভিউ</button>
             </div>
             <div id="v3msg" hidden></div>
@@ -1852,7 +1854,7 @@ function mvtBuildings(buf, tx, ty, tz){
         while (cnt--){ x += zz(vi(g)); y += zz(vi(g)); if (cmd === 1){ cur_ = []; rg.push(cur_); }
           cur_.push([(tx + x / ext) / N * 360 - 180, Math.atan(Math.sinh(Math.PI * (1 - 2 * (ty + y / ext) / N))) * 180 / Math.PI]); } }
       const ar = r => { let a = 0; for (let i = 0; i < r.length - 1; i++) a += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return a; };
-      let sgn = 0; rg.forEach(r => { const a = ar(r); if (!a) return; if (!sgn) sgn = Math.sign(a); if (Math.sign(a) === sgn) out.push({ r:[r], h:+tags.render_height || 8, area:Math.abs(a) }); else if (out.length) out[out.length - 1].r.push(r); });
+      let sgn = 0; rg.forEach(r => { const a = ar(r); if (!a) return; if (!sgn) sgn = Math.sign(a); if (Math.sign(a) === sgn) out.push({ r:[r], h:+tags.render_height || 8, b:+tags.render_min_height || 0, c:tags.colour || '', hide:tags.hide_3d === true || tags.hide_3d === 1, area:Math.abs(a) }); else if (out.length) out[out.length - 1].r.push(r); });
     });
   });
   return out;
@@ -2553,7 +2555,9 @@ $('#card').addEventListener('click', e => {
 
 /* ================= 3D ভবন (MapLibre, খুললে তবেই লোড হয়) ================= */
 const ML_BASES = ['https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.7.3/', 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.7.3/dist/'];
-const V3 = { el:$('#v3d'), m:null, d:null, lbl:true, sat:true, spin:false, raf:0 };
+const V3 = { el:$('#v3d'), m:null, d:null, lbl:true, sat:true, shape:false, spin:false, raf:0 };
+/* photo mode (default): the plain satellite picture, nothing painted over the building; blocks only on request, or when the photo is off */
+const v3Blocks = () => V3.shape || !V3.sat;
 let mlLoading = null;
 function loadML(){
   if (window.maplibregl) return Promise.resolve();
@@ -2570,13 +2574,141 @@ function webglOK(){ try { const c = document.createElement('canvas'); return !!(
 function v3Cam(){
   const f = V3.f; let zoom = 17.2, center = [V3.d.at[1], V3.d.at[0]];
   if (f){ const xs = f.geometry.coordinates[0].map(p => p[0]), ys = f.geometry.coordinates[0].map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const c = Math.cos(y0 * Math.PI / 180), size = Math.max((x1 - x0) * 111320 * c, (y1 - y0) * 110540, f.properties.h * 1.3, 35), px = Math.min($('#v3map').clientWidth, $('#v3map').clientHeight) * .42;
+    const c = Math.cos(y0 * Math.PI / 180), size = Math.max((x1 - x0) * 111320 * c, (y1 - y0) * 110540, v3Blocks() ? f.properties.h * 1.3 : 0, 35), px = Math.min($('#v3map').clientWidth, $('#v3map').clientHeight) * .42;
     center = [(x0 + x1) / 2, (y0 + y1) / 2]; zoom = Math.max(14.8, Math.min(18.4, Math.log2(78271.5 * c * px / size))); }
-  return { center, zoom, pitch:60, bearing:-28 };
+  return v3Blocks() ? { center, zoom, pitch:60, bearing:-28 } : { center, zoom, pitch:45, bearing:0 };
 }
-/* a hair wider than the grey building underneath, so the two walls never flicker through each other */
-function grow(f){ const r = f.geometry.coordinates[0], xs = r.map(p => p[0]), ys = r.map(p => p[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-  return { ...f, geometry:{ type:'Polygon', coordinates:f.geometry.coordinates.map((g, k) => g.map(([x, y]) => [cx + (x - cx) * (k ? .985 : 1.015), cy + (y - cy) * (k ? .985 : 1.015)])) } }; }
+/* earcut 2 (ISC licence, Mapbox): splits a roof outline into triangles */
+const earcut = (() => { const module = { exports:{} }, exports = module.exports; !function(e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define([],e):("undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:this).earcut=e()}(function(){return function r(x,i,u){function f(n,e){if(!i[n]){if(!x[n]){var t="function"==typeof require&&require;if(!e&&t)return t(n,!0);if(o)return o(n,!0);throw(e=new Error("Cannot find module '"+n+"'")).code="MODULE_NOT_FOUND",e}t=i[n]={exports:{}},x[n][0].call(t.exports,function(e){return f(x[n][1][e]||e)},t,t.exports,r,x,i,u)}return i[n].exports}for(var o="function"==typeof require&&require,e=0;e<u.length;e++)f(u[e]);return f}({1:[function(e,n,t){"use strict";function r(e,n,t){t=t||2;var r,x,i,u,f,o=n&&n.length,v=o?n[0]*t:e.length,p=s(e,0,v,t,!0),y=[];if(p&&p.next!==p.prev){if(o&&(p=function(e,n,t,r){var x,i,u,f,o=[];for(x=0,i=n.length;x<i;x++)f=n[x]*r,u=x<i-1?n[x+1]*r:e.length,(f=s(e,f,u,r,!1))===f.next&&(f.steiner=!0),o.push(function(e){var n=e,t=e;for(;(n.x<t.x||n.x===t.x&&n.y<t.y)&&(t=n),n=n.next,n!==e;);return t}(f));for(o.sort(c),x=0;x<o.length;x++)t=function(e,n){var t=function(e,n){var t,r=n,x=e.x,i=e.y,u=-1/0;do{if(i<=r.y&&i>=r.next.y&&r.next.y!==r.y){var f=r.x+(i-r.y)*(r.next.x-r.x)/(r.next.y-r.y);if(f<=x&&u<f&&(u=f,t=r.x<r.next.x?r:r.next,f===x))return t}}while(r=r.next,r!==n);if(!t)return null;var o,v=t,p=t.x,y=t.y,a=1/0;r=t;for(;x>=r.x&&r.x>=p&&x!==r.x&&D(i<y?x:u,i,p,y,i<y?u:x,i,r.x,r.y)&&(o=Math.abs(i-r.y)/(x-r.x),_(r,e)&&(o<a||o===a&&(r.x>t.x||r.x===t.x&&function(e,n){return E(e.prev,e,n.prev)<0&&E(n.next,e,e.next)<0}(t,r)))&&(t=r,a=o)),r=r.next,r!==v;);return t}(e,n);if(!t)return n;n=j(t,e);return q(n,n.next),q(t,t.next)}(o[x],t);return t}(e,n,p,t)),e.length>80*t){for(var a=r=e[0],l=x=e[1],h=t;h<v;h+=t)(i=e[h])<a&&(a=i),(u=e[h+1])<l&&(l=u),r<i&&(r=i),x<u&&(x=u);f=0!==(f=Math.max(r-a,x-l))?32767/f:0}O(p,y,t,a,l,f,0)}return y}function s(e,n,t,r,x){var i,u;if(x===0<d(e,n,t,r))for(i=n;i<t;i+=r)u=f(i,e[i],e[i+1],u);else for(i=t-r;n<=i;i-=r)u=f(i,e[i],e[i+1],u);return u&&N(u,u.next)&&(C(u),u=u.next),u}function q(e,n){if(!e)return e;n=n||e;var t,r=e;do{if(t=!1,r.steiner||!N(r,r.next)&&0!==E(r.prev,r,r.next))r=r.next;else{if(C(r),(r=n=r.prev)===r.next)break;t=!0}}while(t||r!==n);return n}function O(e,n,t,r,x,i,u){if(e){if(!u&&i){for(var f=e,o=r,v=x,p=i,y=f;0===y.z&&(y.z=k(y.x,y.y,o,v,p)),y.prevZ=y.prev,y.nextZ=y.next,(y=y.next)!==f;);y.prevZ.nextZ=null,y.prevZ=null;var a,l,h,s,c,d,Z,g,w=y,M=1;do{for(l=w,c=w=null,d=0;l;){for(d++,h=l,a=Z=0;a<M&&(Z++,h=h.nextZ);a++);for(g=M;0<Z||0<g&&h;)0!==Z&&(0===g||!h||l.z<=h.z)?(l=(s=l).nextZ,Z--):(h=(s=h).nextZ,g--),c?c.nextZ=s:w=s,s.prevZ=c,c=s;l=h}}while(c.nextZ=null,M*=2,1<d)}for(var b,m,z=e;e.prev!==e.next;)if(b=e.prev,m=e.next,i?function(e,n,t,r){var x=e.prev,i=e,u=e.next;if(0<=E(x,i,u))return;var f=x.x,o=i.x,v=u.x,p=x.y,y=i.y,a=u.y,l=f<o?f<v?f:v:o<v?o:v,h=p<y?p<a?p:a:y<a?y:a,s=o<f?v<f?f:v:v<o?o:v,c=y<p?a<p?p:a:a<y?y:a,d=k(l,h,n,t,r),Z=k(s,c,n,t,r),g=e.prevZ,w=e.nextZ;for(;g&&g.z>=d&&w&&w.z<=Z;){if(g.x>=l&&g.x<=s&&g.y>=h&&g.y<=c&&g!==x&&g!==u&&D(f,p,o,y,v,a,g.x,g.y)&&0<=E(g.prev,g,g.next))return;if(g=g.prevZ,w.x>=l&&w.x<=s&&w.y>=h&&w.y<=c&&w!==x&&w!==u&&D(f,p,o,y,v,a,w.x,w.y)&&0<=E(w.prev,w,w.next))return;w=w.nextZ}for(;g&&g.z>=d;){if(g.x>=l&&g.x<=s&&g.y>=h&&g.y<=c&&g!==x&&g!==u&&D(f,p,o,y,v,a,g.x,g.y)&&0<=E(g.prev,g,g.next))return;g=g.prevZ}for(;w&&w.z<=Z;){if(w.x>=l&&w.x<=s&&w.y>=h&&w.y<=c&&w!==x&&w!==u&&D(f,p,o,y,v,a,w.x,w.y)&&0<=E(w.prev,w,w.next))return;w=w.nextZ}return 1}(e,r,x,i):function(e){var n=e.prev,t=e,e=e.next;if(0<=E(n,t,e))return;var r=n.x,x=t.x,i=e.x,u=n.y,f=t.y,o=e.y,v=r<x?r<i?r:i:x<i?x:i,p=u<f?u<o?u:o:f<o?f:o,y=x<r?i<r?r:i:i<x?x:i,a=f<u?o<u?u:o:o<f?f:o,l=e.next;for(;l!==n;){if(l.x>=v&&l.x<=y&&l.y>=p&&l.y<=a&&D(r,u,x,f,i,o,l.x,l.y)&&0<=E(l.prev,l,l.next))return;l=l.next}return 1}(e))n.push(b.i/t|0),n.push(e.i/t|0),n.push(m.i/t|0),C(e),e=m.next,z=m.next;else if((e=m)===z){u?1===u?O(e=function(e,n,t){var r=e;do{var x=r.prev,i=r.next.next}while(!N(x,i)&&U(x,r,r.next,i)&&_(x,i)&&_(i,x)&&(n.push(x.i/t|0),n.push(r.i/t|0),n.push(i.i/t|0),C(r),C(r.next),r=e=i),r=r.next,r!==e);return q(r)}(q(e),n,t),n,t,r,x,i,2):2===u&&function(e,n,t,r,x,i){var u=e;do{for(var f,o=u.next.next;o!==u.prev;){if(u.i!==o.i&&function(e,n){return e.next.i!==n.i&&e.prev.i!==n.i&&!function(e,n){var t=e;do{if(t.i!==e.i&&t.next.i!==e.i&&t.i!==n.i&&t.next.i!==n.i&&U(t,t.next,e,n))return 1}while(t=t.next,t!==e);return}(e,n)&&(_(e,n)&&_(n,e)&&function(e,n){var t=e,r=!1,x=(e.x+n.x)/2,i=(e.y+n.y)/2;for(;t.y>i!=t.next.y>i&&t.next.y!==t.y&&x<(t.next.x-t.x)*(i-t.y)/(t.next.y-t.y)+t.x&&(r=!r),t=t.next,t!==e;);return r}(e,n)&&(E(e.prev,e,n.prev)||E(e,n.prev,n))||N(e,n)&&0<E(e.prev,e,e.next)&&0<E(n.prev,n,n.next))}(u,o))return f=j(u,o),u=q(u,u.next),f=q(f,f.next),O(u,n,t,r,x,i,0),O(f,n,t,r,x,i,0);o=o.next}}while(u=u.next,u!==e)}(e,n,t,r,x,i):O(q(e),n,t,r,x,i,1);break}}}function c(e,n){return e.x-n.x}function k(e,n,t,r,x){return(e=1431655765&((e=858993459&((e=252645135&((e=16711935&((e=(e-t)*x|0)|e<<8))|e<<4))|e<<2))|e<<1))|(n=1431655765&((n=858993459&((n=252645135&((n=16711935&((n=(n-r)*x|0)|n<<8))|n<<4))|n<<2))|n<<1))<<1}function D(e,n,t,r,x,i,u,f){return(e-u)*(i-f)<=(x-u)*(n-f)&&(t-u)*(n-f)<=(e-u)*(r-f)&&(x-u)*(r-f)<=(t-u)*(i-f)}function E(e,n,t){return(n.y-e.y)*(t.x-n.x)-(n.x-e.x)*(t.y-n.y)}function N(e,n){return e.x===n.x&&e.y===n.y}function U(e,n,t,r){var x=v(E(e,n,t)),i=v(E(e,n,r)),u=v(E(t,r,e)),f=v(E(t,r,n));return x!==i&&u!==f||(0===x&&o(e,t,n)||(0===i&&o(e,r,n)||(0===u&&o(t,e,r)||!(0!==f||!o(t,n,r)))))}function o(e,n,t){return n.x<=Math.max(e.x,t.x)&&n.x>=Math.min(e.x,t.x)&&n.y<=Math.max(e.y,t.y)&&n.y>=Math.min(e.y,t.y)}function v(e){return 0<e?1:e<0?-1:0}function _(e,n){return E(e.prev,e,e.next)<0?0<=E(e,n,e.next)&&0<=E(e,e.prev,n):E(e,n,e.prev)<0||E(e,e.next,n)<0}function j(e,n){var t=new u(e.i,e.x,e.y),r=new u(n.i,n.x,n.y),x=e.next,i=n.prev;return(e.next=n).prev=e,(t.next=x).prev=t,(r.next=t).prev=r,(i.next=r).prev=i,r}function f(e,n,t,r){e=new u(e,n,t);return r?(e.next=r.next,(e.prev=r).next.prev=e,r.next=e):(e.prev=e).next=e,e}function C(e){e.next.prev=e.prev,e.prev.next=e.next,e.prevZ&&(e.prevZ.nextZ=e.nextZ),e.nextZ&&(e.nextZ.prevZ=e.prevZ)}function u(e,n,t){this.i=e,this.x=n,this.y=t,this.prev=null,this.next=null,this.z=0,this.prevZ=null,this.nextZ=null,this.steiner=!1}function d(e,n,t,r){for(var x=0,i=n,u=t-r;i<t;i+=r)x+=(e[u]-e[i])*(e[i+1]+e[u+1]),u=i;return x}n.exports=r,(n.exports.default=r).deviation=function(e,n,t,r){var x=n&&n.length,i=x?n[0]*t:e.length,u=Math.abs(d(e,0,i,t));if(x)for(var f=0,o=n.length;f<o;f++){var v=n[f]*t,p=f<o-1?n[f+1]*t:e.length;u-=Math.abs(d(e,v,p,t))}for(var y=0,f=0;f<r.length;f+=3){var a=r[f]*t,l=r[f+1]*t,h=r[f+2]*t;y+=Math.abs((e[a]-e[h])*(e[1+l]-e[1+a])-(e[a]-e[l])*(e[1+h]-e[1+a]))}return 0===u&&0===y?0:Math.abs((y-u)/u)},r.flatten=function(e){for(var n=e[0][0].length,t={vertices:[],holes:[],dimensions:n},r=0,x=0;x<e.length;x++){for(var i=0;i<e[x].length;i++)for(var u=0;u<n;u++)t.vertices.push(e[x][i][u]);0<x&&(r+=e[x-1].length,t.holes.push(r))}return t}},{}]},{},[1])(1)});
+return module.exports.default || module.exports; })();
+/* ---- natural 3D: real roofs cut from the satellite photo, walls in natural colours (drawn with windows; there is no free photo of the walls) ---- */
+/* facades of well-known headquarters: [colour, 1 = glass curtain wall, 0 = masonry with windows]; every other wall takes its colour from map data or from the roof photo */
+const FACADE = { s3:['#5f8fae',1], s0:['#c3c8c8',0], s77:['#6f9a96',1], s74:['#6b979c',1], s28:['#a5654a',0], s79:['#c4bba8',0], s2:['#d3c8b0',0], s11:['#ddd5c3',0], s14:['#d8cfbb',0], s41:['#e6e2d8',0], s36:['#c9c4b8',0], s34:['#9fb0b8',1], s37:['#8fa6b0',1], s23:['#b9b7b0',0], s24:['#b9b7b0',0], s45:['#a8694f',0], s82:['#dedfdc',0], s81:['#d5cdbd',0], s85:['#d2c6ae',0], s83:['#e6e2d8',0], s66:['#7d98a6',1], s51:['#e9ebea',0], s33:['#a9b8bf',1] };
+const SATURL = (z, x, y) => `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}?blankTile=false`;
+const natMx = ln => (ln + 180) / 360, natMy = la => (1 - Math.asinh(Math.tan(la * Math.PI / 180)) / Math.PI) / 2;
+const satImg = (z, x, y) => new Promise(res => { const i = new Image(), t = setTimeout(() => res(null), 12000); i.crossOrigin = 'anonymous'; i.onload = () => { clearTimeout(t); res(i); }; i.onerror = () => { clearTimeout(t); res(null); }; i.src = SATURL(z, x, y); });
+/* n × n photo tiles around a point; a missing close-up tile is filled from the coarser levels */
+async function satAtlas(z, n, mx, my){
+  const N = 2 ** z, x0 = Math.round(mx * N - n / 2), y0 = Math.round(my * N - n / 2), cv = document.createElement('canvas'); cv.width = cv.height = n * 256;
+  const cx = cv.getContext('2d', { willReadFrequently:true }), jobs = []; let ok = 0;
+  cx.fillStyle = '#b9b5ab'; cx.fillRect(0, 0, cv.width, cv.height);
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) jobs.push((async () => {
+    for (let k = 0; k < 4; k++){ const s = 2 ** k, X = x0 + i, Y = y0 + j, im = await satImg(z - k, Math.floor(X / s), Math.floor(Y / s)); if (!im) continue;
+      const w = 256 / s; cx.drawImage(im, (X % s) * w, (Y % s) * w, w, w, i * 256, j * 256, 256, 256); ok++; return; }
+  })());
+  await Promise.all(jobs);
+  return ok ? { cv, cx, x0:x0 / N, y0:y0 / N, size:n / N } : null;
+}
+const BT_ = {};
+const bldTile = (x, y) => BT_[x + '/' + y] || (BT_[x + '/' + y] = (async () => { const r = await fetch((await ofmTpl()).replace('{z}', 14).replace('{x}', x).replace('{y}', y)); if (!r.ok) throw 0; return mvtBuildings(await r.arrayBuffer(), x, y, 14).filter(b => !b.hide); })().catch(() => { delete BT_[x + '/' + y]; return null; }));
+const natIn = (rg, x, y) => { let q = false; for (let i = 0, j = rg.length - 1; i < rg.length; j = i++){ const [xi, yi] = rg[i], [xj, yj] = rg[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) q = !q; } return q; };
+const natHex = h => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = '#c8c2b6'; c.fillStyle = h; const m = /^#(..)(..)(..)/.exec(c.fillStyle); return m ? m.slice(1).map(v => parseInt(v, 16) / 255) : [.78, .76, .71]; };
+/* everything within 700 m of a point, as one vertex list in metres east / south / up of that point */
+async function natScene(ln, la, d, f){
+  const mx = natMx(ln), my = natMy(la), s = 1 / (40075016.7 * Math.cos(la * Math.PI / 180)), R = 700, N = 2 ** 14, T = [];
+  for (let x = Math.floor((mx - R * s) * N); x <= Math.floor((mx + R * s) * N); x++) for (let y = Math.floor((my - R * s) * N); y <= Math.floor((my + R * s) * N); y++) T.push(bldTile(x, y));
+  const [near, far, ...B] = await Promise.all([satAtlas(19, 8, mx, my), satAtlas(17, 8, mx, my), ...T]);
+  if (B.every(b => !b)) return null;
+  const px = far && far.cx.getImageData(0, 0, far.cv.width, far.cv.height).data, W = far && far.cv.width;
+  const roofCol = rg => { /* typical roof colour, calmed down; tree cover does not count */
+    const cx = rg.reduce((a, p) => a + p[0], 0) / rg.length, cy = rg.reduce((a, p) => a + p[1], 0) / rg.length, S = [];
+    if (px) for (const t of [0, .35, .65]) for (const p of rg){ const u = Math.floor((mx + (cx + (p[0] - cx) * t) * s - far.x0) / far.size * W), v = Math.floor((my + (cy + (p[1] - cy) * t) * s - far.y0) / far.size * W);
+      if (u >= 0 && v >= 0 && u < W && v < W){ const k = (v * W + u) * 4, c = [px[k] / 255, px[k + 1] / 255, px[k + 2] / 255]; if (!(c[1] > c[0] * 1.06 && c[1] > c[2] * 1.06)) S.push(c); } }
+    if (!S.length) return [.78, .76, .71];
+    S.sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]);
+    const c = S[S.length >> 1], l = (c[0] + c[1] + c[2]) / 3 || .01, L = Math.min(.82, Math.max(.6, l * .6 + .34));
+    return c.map((v, i) => Math.min(1, (l + (v - l) * .6) / l * L * [1.015, 1, .975][i]));
+  };
+  const V = [], hq = f && f.geometry.coordinates[0], fac = d.site && FACADE[d.site.k];
+  B.forEach(list => list && list.forEach(b => {
+    const rs = b.r.map(r => { const q = r.map(p => [(natMx(p[0]) - mx) / s, (natMy(p[1]) - my) / s]); q.pop(); return q; }).filter(r => r.length > 2);
+    if (!rs.length || Math.hypot(...rs[0][0]) > R) return;
+    const g = b.r[0], mid = [g.reduce((a, p) => a + p[0], 0) / g.length, g.reduce((a, p) => a + p[1], 0) / g.length];
+    const mine = hq && (natIn(hq, mid[0], mid[1]) || g.some(p => hq.some(q => Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) < 1e-7)) && natIn(g, ...hq[0].map((v, i) => (v + mid[i]) / 2)) || hq.length === g.length && hq.every((p, i) => p[0] === g[i][0] && p[1] === g[i][1]));
+    const c = mine && fac ? natHex(fac[0]) : b.c ? natHex(b.c) : roofCol(rs[0]), gl = mine && fac ? fac[1] : 0, h = Math.max(b.h, b.b + 1), z0 = b.b;
+    const put = (x, y, z, nx, ny, nz, u) => V.push(x, y, z, nx, ny, nz, u, h, c[0], c[1], c[2], gl);
+    const flat = rs.flat(), holes = []; let k = 0; rs.slice(0, -1).forEach(r => holes.push(k += r.length));
+    earcut(flat.flat(), holes).forEach(i => put(flat[i][0], flat[i][1], h, 0, 0, 1, 0));
+    rs.forEach((r, ri) => {
+      let a = 0; r.forEach((p, i) => { const q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; }); const sg = (a > 0 ? 1 : -1) * (ri ? -1 : 1);
+      r.forEach((p, i) => { const q = r[(i + 1) % r.length], dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy); if (len < .05) return;
+        const nx = dy / len * sg, ny = -dx / len * sg, n = len < 1.4 ? 0 : Math.max(1, Math.round(len / 3)), u0 = n ? 0 : gl ? .5 : 0, u1 = n || u0;
+        put(p[0], p[1], z0, nx, ny, 0, u0); put(q[0], q[1], z0, nx, ny, 0, u1); put(q[0], q[1], h, nx, ny, 0, u1);
+        put(p[0], p[1], z0, nx, ny, 0, u0); put(q[0], q[1], h, nx, ny, 0, u1); put(p[0], p[1], h, nx, ny, 0, u0); });
+    });
+  }));
+  const box = a => a ? [(a.x0 - mx) / s, (a.y0 - my) / s, a.size / s] : [0, 0, 0];
+  return { V:new Float32Array(V), n:V.length / 12, mx, my, s, near, far, nb:box(near), fb:box(far) };
+}
+const NAT_VS = `#version 300 es
+precision highp float; uniform mat4 M; layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec2 a; layout(location=3) in vec4 c;
+out vec3 P; out vec3 Nn; out vec2 A; out vec4 C; void main(){ P = p; Nn = n; A = a; C = c; gl_Position = M * vec4(p, 1.); }`;
+const NAT_FS = `#version 300 es
+precision highp float; in vec3 P; in vec3 Nn; in vec2 A; in vec4 C; out vec4 o; uniform sampler2D near_, far_; uniform vec3 nb, fb;
+float band(float x, float a, float b, float w){ return smoothstep(a - w, a + w, x) * (1. - smoothstep(b - w, b + w, x)); }
+void main(){
+  vec2 un = (P.xy - nb.xy) / max(nb.z, 1.), uf = (P.xy - fb.xy) / max(fb.z, 1.); vec3 tn = texture(near_, un).rgb, tf = texture(far_, uf).rgb;
+  float floor_ = P.z / 3.4; vec2 w = vec2(fwidth(A.x), fwidth(floor_));
+  if (Nn.z > .5){ bool inN = nb.z > 0. && all(greaterThan(un, vec2(0.))) && all(lessThan(un, vec2(1.))); o = vec4(inN ? tn : fb.z > 0. ? tf : C.rgb, 1.); return; }
+  float light = .80 + .20 * dot(normalize(Nn.xy), normalize(vec2(.55, .83))), g = P.z / max(A.y, 1.);
+  vec2 q = vec2(fract(A.x), fract(floor_)); vec2 e = clamp(w * .7, .015, .5); float fade = 1. - smoothstep(.35, .9, max(w.x, w.y));
+  vec3 sky = mix(vec3(.24, .29, .33), vec3(.56, .66, .74), .25 + .5 * g); vec3 col;
+  if (C.a > .5){ float glass = band(q.x, .05, .95, e.x) * band(q.y, .10, .96, e.y); vec3 gcol = C.rgb * mix(.72, 1.12, g); col = mix(C.rgb * .72, gcol, mix(.8, glass, fade)); }
+  else { float win = band(q.x, .24, .76, e.x) * band(q.y, .28, .80, e.y) * step(P.z, A.y - .9); col = mix(C.rgb, sky * .85, mix(.27, win, fade) * .82); }
+  col *= light * mix(.80, 1., smoothstep(0., 7., P.z));
+  o = vec4(col, 1.);
+}`;
+const natMul = (a, b) => { const o = new Float64Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; };
+function natLayer(){
+  const L = { id:'nat', type:'custom', renderingMode:'3d', sc:null, dirty:false,
+    set(sc){ L.sc = sc; L.dirty = true; if (L.map) L.map.triggerRepaint(); },
+    onAdd(m, gl){ L.map = m; const sh = (t, src) => { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+      const p = L.p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, NAT_VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, NAT_FS)); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)){ console.warn(gl.getProgramInfoLog(p)); L.bad = true; return; }
+      L.u = {}; ['M', 'near_', 'far_', 'nb', 'fb'].forEach(k => L.u[k] = gl.getUniformLocation(p, k)); L.b = gl.createBuffer(); L.va = gl.createVertexArray(); L.t = [gl.createTexture(), gl.createTexture()]; },
+    up(gl){ const s = L.sc; L.dirty = false;
+      gl.bindVertexArray(L.va); gl.bindBuffer(gl.ARRAY_BUFFER, L.b); gl.bufferData(gl.ARRAY_BUFFER, s.V, gl.STATIC_DRAW);
+      [[0, 3, 0], [1, 3, 12], [2, 2, 24], [3, 4, 32]].forEach(([i, n, of]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 48, of); }); gl.bindVertexArray(null);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      [s.near, s.far].forEach((a, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, L.t[i]);
+        if (a) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, a.cv); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([200, 194, 182, 255]));
+        gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); });
+      s.V = s.near = s.far = null; },
+    render(gl, a){ const s = L.sc; if (!s || L.bad || !v3Blocks()) return; if (L.dirty) L.up(gl);
+      const M = natMul(a.defaultProjectionData.mainMatrix, [s.s, 0, 0, 0, 0, s.s, 0, 0, 0, 0, s.s, 0, s.mx, s.my, 0, 1]);
+      gl.useProgram(L.p); gl.uniformMatrix4fv(L.u.M, false, new Float32Array(M)); gl.uniform1i(L.u.near_, 0); gl.uniform1i(L.u.far_, 1); gl.uniform3fv(L.u.nb, s.nb); gl.uniform3fv(L.u.fb, s.fb);
+      [0, 1].forEach(i => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, L.t[i]); });
+      gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.disable(gl.STENCIL_TEST);
+      gl.bindVertexArray(L.va); gl.drawArrays(gl.TRIANGLES, 0, s.n); gl.bindVertexArray(null); },
+    onRemove(m, gl){ if (L.p){ gl.deleteProgram(L.p); gl.deleteBuffer(L.b); gl.deleteVertexArray(L.va); L.t.forEach(t => gl.deleteTexture(t)); } L.map = null; } };
+  return L;
+}
+const v3Hint = t => { $('#v3hint').textContent = t; $('#v3hint').style.opacity = t ? 1 : 0; };
+/* build the blocks only when they are wanted; again if the person has moved far from the last place */
+async function v3Nat(){
+  const m = V3.m, L = V3.nat, d = V3.d; if (!m || !L || !L.map || !v3Blocks()) return;
+  const c = L.sc ? m.getCenter() : { lng:v3Cam().center[0], lat:v3Cam().center[1] }, q = L.at;
+  if (q && Math.hypot((c.lng - q[0]) * 111320 * Math.cos(c.lat * Math.PI / 180), (c.lat - q[1]) * 110540) < 350) return;
+  L.at = [c.lng, c.lat]; const first = !L.sc; if (first) v3Hint('স্যাটেলাইট ছবি থেকে 3D ভবন তৈরি হচ্ছে…');
+  let sc = null; try { sc = await natScene(c.lng, c.lat, d, V3.f); } catch (e) {}
+  if (V3.m !== m) return;
+  if (sc) L.set(sc); else L.at = null;
+  if (first) v3Hint(!sc ? '3D ভবন আনা যায়নি। ইন্টারনেট দেখে আবার "3D আকৃতি" চাপুন।' : d.site && !V3.f ? 'এই ভবনের আলাদা 3D আকৃতি পাওয়া যায়নি; পিনটি ঠিকানার জায়গায়।' : '');
+}
+function v3Paint(){
+  const m = V3.m, v = on => on ? 'visible' : 'none'; if (!m) return;
+  if (m.getLayer('sat')) m.setLayoutProperty('sat', 'visibility', v(V3.sat));
+  m.triggerRepaint(); v3Nat();
+  v3PinUp(); v3Btns();
+}
+/* keep the name tag above the building's far edge, so it never sits on the photo of the building */
+function v3PinUp(){
+  if (!V3.m || !V3.me) return;
+  let y = 0;
+  if (V3.f){ const m = V3.m, c = m.project(V3.me.getLngLat()).y, la = V3.me.getLngLat().lat, up = v3Blocks() ? V3.f.properties.h * Math.sin(m.getPitch() * Math.PI / 180) * 512 * 2 ** m.getZoom() / (40075016.7 * Math.cos(la * Math.PI / 180)) : 0;
+    y = Math.min(...V3.f.geometry.coordinates[0].map(p => m.project(p).y)) - c - up - 4; y = Math.max(y, -m.getContainer().clientHeight * .4); }
+  V3.me.setOffset([0, Math.round(y)]);
+}
 function v3Msg(html){ const b = $('#v3msg'); b.innerHTML = html; b.hidden = !html; }
 function v3Spin(on){
   V3.spin = on;
@@ -2599,47 +2731,44 @@ async function open3D(d){
   if (V3.el.hidden || V3.d !== d) return;
   v3Msg(''); V3.f = f;
   if (V3.m){ V3.m.remove(); V3.m = null; }
-  const col = d.cat ? colOf(d) : '#2dd4bf', cam = v3Cam();
+  const cam = v3Cam();
   const m = V3.m = new maplibregl.Map({
-    container:'v3map', center:cam.center, zoom:Math.max(cam.zoom - 1.6, 13.5), pitch:20, bearing:0, maxPitch:80, attributionControl:{ compact:true },
+    container:'v3map', center:cam.center, zoom:Math.max(cam.zoom - 1.6, 13.5), pitch:20, bearing:0, maxPitch:80, attributionControl:{ compact:true }, canvasContextAttributes:{ antialias:true },
     style:{ version:8,
       sources:{
-        sat:{ type:'raster', tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize:256, maxzoom:19, attribution:'Imagery © Esri, Maxar, Earthstar Geographics' },
-        ofm:{ type:'vector', url:OFM },
-        hq:{ type:'geojson', data:f ? grow(f) : { type:'FeatureCollection', features:[] } }
+        sat:{ type:'raster', tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?blankTile=false'], tileSize:256, maxzoom:19, attribution:'Imagery © Esri, Maxar, Earthstar Geographics' },
+        ofm:{ type:'vector', url:OFM }
       },
       layers:[
         { id:'bg', type:'background', paint:{ 'background-color':'#dfe5ea' } },
         { id:'water', type:'fill', source:'ofm', 'source-layer':'water', paint:{ 'fill-color':'#9cc3dc' } },
         { id:'green', type:'fill', source:'ofm', 'source-layer':'park', paint:{ 'fill-color':'#bcd6b0' } },
         { id:'road', type:'line', source:'ofm', 'source-layer':'transportation', filter:['==', ['geometry-type'], 'LineString'], layout:{ 'line-cap':'round', 'line-join':'round' }, paint:{ 'line-color':'#fff', 'line-width':['interpolate', ['exponential', 1.6], ['zoom'], 13, 1, 18, 12] } },
-        { id:'sat', type:'raster', source:'sat', layout:{ visibility:V3.sat ? 'visible' : 'none' } },
-        { id:'hq-ground', type:'line', source:'hq', paint:{ 'line-color':'#fff', 'line-width':5 } },
-        { id:'bld', type:'fill-extrusion', source:'ofm', 'source-layer':'building', minzoom:13, filter:['!=', ['get', 'hide_3d'], true],
-          paint:{ 'fill-extrusion-color':'#d5dbe3', 'fill-extrusion-height':['coalesce', ['get', 'render_height'], 8], 'fill-extrusion-base':['coalesce', ['get', 'render_min_height'], 0], 'fill-extrusion-opacity':.88 } },
-        { id:'hq', type:'fill-extrusion', source:'hq', paint:{ 'fill-extrusion-color':col, 'fill-extrusion-height':['+', ['get', 'h'], .6], 'fill-extrusion-opacity':1 } }
+        { id:'sat', type:'raster', source:'sat', layout:{ visibility:V3.sat ? 'visible' : 'none' } }
       ],
       sky:{ 'sky-color':'#7fb8e6', 'horizon-color':'#cfe3f2', 'fog-color':'#dbe8f2', 'sky-horizon-blend':.5, 'horizon-fog-blend':.6, 'fog-ground-blend':.7 } }
   });
   m.addControl(new maplibregl.NavigationControl({ visualizePitch:true }), 'top-right');
   m.addControl(new maplibregl.ScaleControl({ unit:'metric' }), 'top-left');
-  V3.pins = [];
+  V3.pins = []; V3.me = null;
   const b = [d.at[1], d.at[0]], add = (o, me) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'v3pin' + (me ? ' me' : ''); e.style.setProperty('--c', colOf(DATA[o.ids[0]])); e.textContent = me && d.cat ? d.name : o.ids.map(i => DATA[i].name).slice(0, 3).join(', ') + (o.ids.length > 3 ? '…' : '');
     if (!me) e.onclick = () => { const x = DATA[o.ids[0]]; select(o.ids[0]); open3D(x); };
-    V3.pins.push(new maplibregl.Marker({ element:e, anchor:'bottom' }).setLngLat(me && f ? cam.center : [o.at[1], o.at[0]]).addTo(m)); };
+    V3.pins.push(new maplibregl.Marker({ element:e, anchor:'bottom' }).setLngLat(me && f ? cam.center : [o.at[1], o.at[0]]).addTo(m)); if (me) V3.me = V3.pins[V3.pins.length - 1]; };
   if (d.site) add(SITES[d.site.k], true);
   SKEYS.filter(k => SITES[k].b && (!d.site || k !== d.site.k) && hav(SITES[k].at, d.at) < 1.6).forEach(k => add(SITES[k], false));
   V3.el.classList.toggle('nolbl', !V3.lbl);
+  v3PinUp(); m.on('move', v3PinUp);
+  $('#v3earth').href = `https://earth.google.com/web/search/${d.at.join(',')}`;
   v3Btns();
   ['mousedown', 'touchstart', 'wheel'].forEach(ev => m.getCanvasContainer().addEventListener(ev, () => { if (V3.spin) v3Spin(false); $('#v3hint').style.opacity = 0; }, { passive:true }));
   let went = false;
   const go = () => { if (went || V3.m !== m) return; went = true; m.easeTo({ ...cam, duration:2400 }); };
-  m.once('style.load', go); setTimeout(go, 1500);
+  V3.nat = natLayer();
+  m.once('style.load', () => { if (V3.m !== m) return; m.addLayer(V3.nat); v3Nat(); go(); }); m.on('moveend', v3Nat); setTimeout(go, 1500);
   m.on('error', () => {});
-  if (d.site && !f) { $('#v3hint').textContent = 'এই ভবনের আলাদা 3D আকৃতি পাওয়া যায়নি; পিনটি ঠিকানার জায়গায়।'; }
 }
-function v3Btns(){ const q = k => V3.el.querySelector(`[data-v3="${k}"]`); q('lbl').classList.toggle('on', V3.lbl); q('sat').classList.toggle('on', V3.sat); }
-function close3D(){ V3.el.hidden = true; v3Spin(false); if (V3.m){ V3.m.remove(); V3.m = null; } V3.d = null; }
+function v3Btns(){ const q = k => V3.el.querySelector(`[data-v3="${k}"]`); q('lbl').classList.toggle('on', V3.lbl); q('sat').classList.toggle('on', V3.sat); q('shape').classList.toggle('on', v3Blocks()); q('shape').disabled = !V3.sat; }
+function close3D(){ V3.el.hidden = true; v3Spin(false); if (V3.m){ V3.m.remove(); V3.m = null; } V3.me = null; V3.nat = null; V3.d = null; }
 $('#c3d').addEventListener('click', e => { e.stopPropagation(); if (cur >= 0 && DATA[cur].site) open3D(DATA[cur]); });
 $('#m3d').addEventListener('click', () => {
   if (cur >= 0 && DATA[cur].site) return open3D(DATA[cur]);
@@ -2654,7 +2783,8 @@ V3.el.querySelector('.v3-tools').addEventListener('click', e => {
   const a = b.dataset.v3;
   if (a === 'spin') v3Spin(!V3.spin);
   else if (a === 'lbl'){ V3.lbl = !V3.lbl; V3.el.classList.toggle('nolbl', !V3.lbl); v3Btns(); }
-  else if (a === 'sat'){ V3.sat = !V3.sat; if (V3.m.getLayer('sat')) V3.m.setLayoutProperty('sat', 'visibility', V3.sat ? 'visible' : 'none'); v3Btns(); }
+  else if (a === 'sat'){ V3.sat = !V3.sat; v3Paint(); }
+  else if (a === 'shape'){ V3.shape = !V3.shape; v3Paint(); v3Spin(false); V3.m.easeTo({ ...v3Cam(), duration:1200 }); }
   else if (a === 'reset'){ v3Spin(false); V3.m.easeTo({ ...v3Cam(), duration:1500 }); }
 });
 /* ================= CONFIRM DIALOG ================= */
