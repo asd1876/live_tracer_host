@@ -7158,7 +7158,7 @@ function step(dir){
   let k = ORDER.findIndex(([j, c]) => j === cur && c === curCtx);
   if (k < 0) k = ORDER.findIndex(([j]) => j === cur);
   const [j, c] = ORDER[(k + dir + ORDER.length) % ORDER.length];
-  select(j, c);
+  select(j, c, true);
 }
 /* "seen" marks — remembered in this browser only */
 const SEEN_KEY = 'geoSeen.v1';
@@ -7368,7 +7368,7 @@ function closeCard(){
   document.querySelectorAll('.item.active').forEach(l => l.classList.remove('active'));
 }
 
-function select(i, ctx){
+function select(i, ctx, keepMini){
   if (quiz) return;
   cur = (i + DATA.length) % DATA.length;
   const d = DATA[cur], c = colOf(d);
@@ -7394,7 +7394,7 @@ function select(i, ctx){
   openCard();
   if (!seen.has(d.id)){ seen.add(d.id); saveSeen(); paintSeen(); }
   if (isMobile()) setMob(false);
-  $('#card').classList.remove('mini');
+  if (!keepMini){ $('#card').classList.remove('mini'); }
 
   // fly, keeping target clear of the card
   requestAnimationFrame(() => {

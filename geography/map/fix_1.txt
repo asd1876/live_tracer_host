@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""
+Minimise করা কার্ডে Prev/Next চাপলে কার্ড বড় হয়ে যাওয়ার সমস্যা ঠিক করে,
+একটা ফোল্ডার ও তার সব সাবফোল্ডারের .html / .htm ফাইলে।
+
+    python fix_minimize.py                    এই স্ক্রিপ্ট যে ফোল্ডারে আছে সেখানে
+    python fix_minimize.py "D:\\My Maps"       অন্য ফোল্ডারে
+    python fix_minimize.py "D:\\My Maps" --dry-run    শুধু দেখাবে, কিছু বদলাবে না
+
+বদলানোর আগে প্রতিটা ফাইলের কপি পাশেই "নাম.html.bak" হিসেবে থাকে।
+"""
+import argparse
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+STEP = re.compile(r"function\s+step\s*\(\s*\w+\s*\)\s*\{.*?\n\}", re.S)
+CALL = re.compile(r"\bselect\(([^()]*)\)")
+SELECT = re.compile(r"function\s+select\s*\(([^()]*)\)\s*\{.*?\n\}", re.S)
+RESET = re.compile(
+    r"\$\('#card'\)\.classList\.remove\('mini'\);"
+    r"(?:[ \t]*\$\('#cMin'\)\.classList\.remove\('on'\);)?"
+)
+
+
+def one(pattern, text):
+    """ঠিক একটা মিল থাকলে সেটা, নইলে None।"""
+    found = list(pattern.finditer(text))
+    return found[0] if len(found) == 1 else None
+
+
+def patch(text):
+    """(অবস্থা, নতুন লেখা) ফেরত দেয়। অবস্থা: fixed / already / none / unknown"""
+    sel = one(SELECT, text)
+    step = one(STEP, text)
+    if not sel or not step:
+        return ("unknown" if RESET.search(text) else "none"), text
+    if "keepMini" in sel.group(1):
+        return "already", text
+
+    reset = one(RESET, sel.group(0))
+    call = one(CALL, step.group(0))
+    if not reset:
+        return ("unknown" if RESET.search(text) else "none"), text
+    # select() ও তাকে ডাকার জায়গায় আর্গুমেন্ট সংখ্যা সমান না হলে হাত দেওয়া নিরাপদ নয়
+    if not call or call.group(1).count(",") != sel.group(1).count(","):
+        return "unknown", text
+
+    s, c = sel.start(), step.start()
+    edits = [
+        (s + reset.start(), s + reset.end(), "if (!keepMini){ " + reset.group(0) + " }"),
+        (sel.end(1), sel.end(1), ", keepMini"),
+        (c + call.end(1), c + call.end(1), ", true"),
+    ]
+    for start, end, new in sorted(edits, reverse=True):   # শেষ থেকে শুরু, যাতে অবস্থান না সরে
+        text = text[:start] + new + text[end:]
+    return "fixed", text
+
+
+def process(path, dry):
+    # bytes হিসেবে পড়া-লেখা, যাতে লাইন-এন্ডিং ও BOM অক্ষত থাকে
+    state, new = patch(path.read_bytes().decode("utf-8"))
+    if state == "fixed" and not dry:
+        backup = path.with_name(path.name + ".bak")
+        if  backup.exists():          # আগের আসল ব্যাকআপ মুছবে না
+            shutil.copy2(path, backup)
+        tmp = path.with_name(path.name + ".tmp")
+        try:
+            tmp.write_bytes(new.encode("utf-8"))
+            os.replace(tmp, path)
+        finally:
+            if tmp.exists():
+                tmp.unlink()
+    return state
+
+
+def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+    ap = argparse.ArgumentParser(description="Minimise + Prev/Next সমস্যা ঠিক করে")
+    ap.add_argument("folder", nargs="?", default=str(Path(__file__).resolve().parent))
+    ap.add_argument("--dry-run", action="store_true", help="শুধু দেখাবে, কিছু বদলাবে না")
+    args = ap.parse_args()
+
+    root = Path(args.folder)
+    if not root.is_dir():
+        print("ফোল্ডার পাওয়া যায়নি:", root)
+        return 1
+
+    label = {
+        "fixed": "[ঠিক হবে]" if args.dry_run else "[ঠিক হয়েছে]",
+        "already": "[আগেই ঠিক]",
+        "none": "[দরকার নেই]",
+        "unknown": "[হাতে দেখুন]",
+        "error": "[ত্রুটি]",
+    }
+    count = dict.fromkeys(label, 0)
+    files = sorted(p for p in root.rglob("*") if p.suffix.lower() in (".html", ".htm") and p.is_file())
+    print(f"ফোল্ডার: {root}\nHTML ফাইল: {len(files)}টি\n")
+
+    for p in files:
+        note = ""
+        try:
+            state = process(p, args.dry_run)
+        except (OSError, UnicodeDecodeError) as e:
+            state, note = "error", f"  ({e})"
+        count[state] += 1
+        print(label[state], p.relative_to(root), note)
+
+    print("\nসারাংশ:")
+    for k, v in count.items():
+        print(f"  {label[k]} {v}টি")
+    return 1 if count["error"] else 0
+
+
+if __name__ == "__main__":
+    code = main()
+    if len(sys.argv) == 1 and sys.stdin and sys.stdin.isatty():   # ডাবল-ক্লিকে চালালে জানালা খোলা থাকবে
+        input("\nবন্ধ করতে Enter চাপুন...")
+    sys.exit(code)

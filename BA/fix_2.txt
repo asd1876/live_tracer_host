@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""
+"জাতীয় বিষয়াবলি" ধরনের মানচিত্র ফাইলে কার্ড minimise করলেও
+"আগের স্থান / পরের স্থান" বোতাম দেখায়। কার্ড ছোট, বড় বা পুরো স্ক্রিন যেভাবে
+রাখা হয়, Prev/Next চাপলে সেভাবেই থাকে।
+
+    python fix_card_buttons.py                   এই স্ক্রিপ্ট যে ফোল্ডারে আছে, সাবফোল্ডারসহ
+    python fix_card_buttons.py "D:\\My Maps"      অন্য ফোল্ডার, বা একটা ফাইল
+    python fix_card_buttons.py --dry-run         শুধু দেখাবে, কিছু বদলাবে না
+
+অন্য ধরনের HTML ফাইলে হাত দেয় না। বদলানোর আগে আসল ফাইলের কপি
+পাশেই "নাম.html.bak" হিসেবে থাকে।
+"""
+import argparse
+import os
+import re
+import shutil
+import sys
+from pathlib import Path
+
+MARK = 'id="miniNavFix"'
+
+# এই চারটাই থাকলে তবেই ফাইলটা এই ধরনের
+SIGNS = [
+    re.compile(r"#card\.mini \.cf\b"),
+    re.compile(r"function\s+cardApply\s*\("),
+    re.compile(r"const\s+CW\s*=\s*\{\s*mode:"),
+    re.compile(r'class="cf">\s*<button[^>]*id="prevBtn"'),
+]
+
+STYLE = """<style id="miniNavFix">
+/* minimise করা কার্ডেও আগের/পরের স্থান বোতাম */
+#card.mini{max-height:none!important}
+#card.mini .cf{display:flex;gap:6px;padding:0 10px 10px;border-top:0;background:none}
+#card.mini .cf .nbtn{height:40px!important;padding:0 10px;font-size:13px;white-space:nowrap}
+#card.mini .cf .pos{font-size:12px;white-space:nowrap}
+@media(max-width:767px){
+  #card.mini .cf .nbtn{height:44px!important;font-size:14px;flex:1}
+  #card.mini .cf .pos{padding:0 4px}
+  body.v3on:has(#card.mini) #v3Tools{bottom:200px}
+  body.v3on:has(#card.mini) #v3 .maplibregl-ctrl-bottom-left{bottom:136px}
+}
+@media(max-height:520px) and (min-width:560px){
+  #card.mini:not(.hide):not([hidden]){bottom:auto!important}
+}
+</style>
+"""
+
+# কার্ড টেনে একদম নিচে নামালে বোতাম যেন পর্দার বাইরে না যায়
+CLAMP_OLD = "Math.min(M.height - 64, CW.pos[1])"
+CLAMP_NEW = "Math.min(M.height - (CW.mode === 'mini' ? c.offsetHeight + 6 : 64), CW.pos[1])"
+
+
+def patch(text):
+    """(অবস্থা, নতুন লেখা): fixed / already / other / unknown"""
+    if MARK in text:
+        return "already", text
+    hits = sum(bool(s.search(text)) for s in SIGNS)
+    if hits < len(SIGNS):
+        return ("unknown" if SIGNS[0].search(text) else "other"), text
+    end = text.rfind("</body>")
+    if end < 0:
+        return "unknown", text
+    nl = "\r\n" if "\r\n" in text else "\n"
+    text = text[:end] + STYLE.replace("\n", nl) + text[end:]
+    if text.count(CLAMP_OLD) == 1:
+        text = text.replace(CLAMP_OLD, CLAMP_NEW)
+    return "fixed", text
+
+
+def process(path, dry):
+    # bytes হিসেবে পড়া-লেখা, যাতে ফাইলের বাকি সব অক্ষত থাকে
+    state, new = patch(path.read_bytes().decode("utf-8"))
+    if state == "fixed" and not dry:
+        backup = path.with_name(path.name + ".bak")
+        if  backup.exists():
+            shutil.copy2(path, backup)
+        tmp = path.with_name(path.name + ".tmp")
+        try:
+            tmp.write_bytes(new.encode("utf-8"))
+            os.replace(tmp, path)
+        finally:
+            if tmp.exists():
+                tmp.unlink()
+    return state
+
+
+def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
+    ap = argparse.ArgumentParser(description="Minimise করা কার্ডে Prev/Next বোতাম দেখায়")
+    ap.add_argument("path", nargs="?", default=str(Path(__file__).resolve().parent), help="ফোল্ডার বা ফাইল")
+    ap.add_argument("--dry-run", action="store_true", help="শুধু দেখাবে, কিছু বদলাবে না")
+    args = ap.parse_args()
+
+    root = Path(args.path)
+    if root.is_file():
+        files, base = [root], root.parent
+    elif root.is_dir():
+        files = sorted(p for p in root.rglob("*") if p.suffix.lower() in (".html", ".htm") and p.is_file())
+        base = root
+    else:
+        print("ফাইল বা ফোল্ডার পাওয়া যায়নি:", root)
+        return 1
+
+    label = {
+        "fixed": "[ঠিক হবে]" if args.dry_run else "[ঠিক হয়েছে]",
+        "already": "[আগেই ঠিক]",
+        "other": "[অন্য ধরনের]",
+        "unknown": "[হাতে দেখুন]",
+        "error": "[ত্রুটি]",
+    }
+    count = dict.fromkeys(label, 0)
+    print(f"জায়গা: {root}\nHTML ফাইল: {len(files)}টি\n")
+    for p in files:
+        note = ""
+        try:
+            state = process(p, args.dry_run)
+        except (OSError, UnicodeDecodeError) as e:
+            state, note = "error", f"  ({e})"
+        count[state] += 1
+        print(label[state], p.relative_to(base), note)
+
+    print("\nসারাংশ:")
+    for k, v in count.items():
+        print(f"  {label[k]} {v}টি")
+    return 1 if count["error"] else 0
+
+
+if __name__ == "__main__":
+    code = main()
+    if len(sys.argv) == 1 and sys.stdin and sys.stdin.isatty():   # ডাবল-ক্লিকে চালালে জানালা খোলা থাকবে
+        input("\nবন্ধ করতে Enter চাপুন...")
+    sys.exit(code)

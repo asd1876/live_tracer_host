@@ -2295,7 +2295,7 @@ function cardApply() {
   const c = $('#card'), M = c.parentElement.getBoundingClientRect(), mob = window.innerWidth < 768;
   c.classList.toggle('mini', CW.mode === 'mini'); c.classList.toggle('full', CW.mode === 'full'); c.classList.toggle('moved', !!CW.pos && CW.mode !== 'full');
   if (CW.pos && CW.mode !== 'full' && !c.hidden) {
-    const w = c.offsetWidth, x = Math.max(mob ? 0 : 80 - w, Math.min(M.width - (mob ? w : 80), CW.pos[0])), y = Math.max(0, Math.min(M.height - 64, CW.pos[1]));
+    const w = c.offsetWidth, x = Math.max(mob ? 0 : 80 - w, Math.min(M.width - (mob ? w : 80), CW.pos[0])), y = Math.max(0, Math.min(M.height - (CW.mode === 'mini' ? c.offsetHeight + 6 : 64), CW.pos[1]));
     c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.maxHeight = Math.max(64, M.height - y - 6) + 'px';
   } else c.style.left = c.style.top = c.style.maxHeight = '';
   const set = (id, on, t) => { const b = $(id); if (b) { b.setAttribute('aria-pressed', on); b.title = t; b.setAttribute('aria-label', t); } };
@@ -2898,5 +2898,21 @@ button,a,summary,.item{-webkit-tap-highlight-color:transparent;touch-action:mani
   setTimeout(function(){ if(sp.parentNode&&!dead&&document.hidden)run(); },400);
 })();
 </script>
+<style id="miniNavFix">
+/* minimise করা কার্ডেও আগের/পরের স্থান বোতাম */
+#card.mini{max-height:none!important}
+#card.mini .cf{display:flex;gap:6px;padding:0 10px 10px;border-top:0;background:none}
+#card.mini .cf .nbtn{height:40px!important;padding:0 10px;font-size:13px;white-space:nowrap}
+#card.mini .cf .pos{font-size:12px;white-space:nowrap}
+@media(max-width:767px){
+  #card.mini .cf .nbtn{height:44px!important;font-size:14px;flex:1}
+  #card.mini .cf .pos{padding:0 4px}
+  body.v3on:has(#card.mini) #v3Tools{bottom:200px}
+  body.v3on:has(#card.mini) #v3 .maplibregl-ctrl-bottom-left{bottom:136px}
+}
+@media(max-height:520px) and (min-width:560px){
+  #card.mini:not(.hide):not([hidden]){bottom:auto!important}
+}
+</style>
 </body>
 </html>
