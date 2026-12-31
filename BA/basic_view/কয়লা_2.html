@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>কয়লার ৪টি ধাপ (Coal Ranks)</title>
+<style>
+:root{color-scheme:dark;--bg:#121417;--card:#1b1f24;--line:#333a43;--text:#eef1f4;--mute:#aeb7c2;--c:#c9935a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Noto Sans Bengali","Hind Siliguri","Nirmala UI",Vrinda,sans-serif}
+main{max-width:1200px;margin:auto;padding:20px 14px 40px}
+h1{font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.35;margin:0 0 12px}
+h2{font-size:1.3rem;margin:32px 0 12px}
+.note{border:1px solid #d9a441;background:#2a2314;border-radius:8px;padding:12px 16px}
+.order{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--k);border-radius:10px;padding:12px;cursor:pointer;overflow-wrap:anywhere}
+.card.on{border-color:var(--k);background:#252b32}
+.card h3{margin:0 0 8px;font-size:1.1rem;line-height:1.4}
+.card svg{width:100%;height:auto;border-radius:6px;display:block}
+dt{color:var(--mute);font-size:.8rem;margin-top:9px}
+dd{margin:0;font-size:.92rem}
+button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--text);color:var(--bg);font-weight:700}
+:focus-visible{outline:3px solid #6cc4ff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chart{display:grid;gap:10px;background:var(--card);border-radius:10px;padding:14px}
+.bar{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 8.5rem;gap:10px;align-items:center;text-align:left;width:100%}
+.bar[aria-pressed=true]{background:#303842;color:var(--text);border-color:var(--k)}
+.bar svg{width:100%;height:18px}
+.bar rect{transition:width .35s}
+#take{margin-top:12px;border:2px solid var(--k);border-radius:10px;padding:12px 16px}
+.anchors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px}
+.anchors div{border-bottom:5px solid var(--c);background:var(--card);padding:14px;text-align:center;font-weight:700}
+#tip{position:fixed;display:none;max-width:250px;background:#000;border:1px solid #778;border-radius:6px;padding:8px 10px;font-size:.88rem;pointer-events:none;z-index:9}
+small{color:var(--mute);display:block;margin-top:8px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid,.anchors{grid-template-columns:1fr}.bar{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar rect{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>কয়লার ধাপ: পিট থেকে অ্যানথ্রাসাইট (Coal Rank)</h1>
+<div class="note">
+<b>সংশোধনী:</b> খসড়া নোটে প্রায়ই বিটুমিনাস (Bituminous) ও লিগনাইট (Lignite)-এর স্থান অদলবদল হয়ে যায়। সঠিক ক্রমে লিগনাইট আগে, বিটুমিনাস পরে:
+<div class="order"><span>১. পিট</span><span>→ ২. লিগনাইট</span><span>→ ৩. বিটুমিনাস</span><span>→ ৪. অ্যানথ্রাসাইট</span></div>
+</div>
+
+<h2>ক. ভূতাত্ত্বিক গঠন ও সূক্ষ্ম বুনট (Micro-Texture)</h2>
+<div class="grid" id="cards"></div>
+<small>চিত্রগুলো প্রতীকী, প্রকৃত স্কেলে নয়। চাপ, তাপ ও সময় বাড়লে কয়লার মান (Rank) বাড়ে।</small>
+
+<h2>খ. মানের অগ্রগতি (Quality Progression)</h2>
+<div class="row" id="tabs"></div>
+<div class="chart" id="chart"></div>
+<small id="basis"></small>
+<div id="take" aria-live="polite"></div>
+
+<div class="anchors">
+<div style="--c:#e3e9f0">সবচেয়ে উন্নত: অ্যানথ্রাসাইট</div>
+<div style="--c:#6d9eeb">সবচেয়ে বহুল ব্যবহৃত: বিটুমিনাস</div>
+<div style="--c:#8fae5d">প্রাথমিক ধাপ: পিট</div>
+</div>
+<small>মানগুলো আনুমানিক; উৎস ও পরিমাপের ভিত্তিভেদে ভিন্ন হয়। লিগনাইট ও বিটুমিনাসের মাঝে সাব-বিটুমিনাস (Sub-bituminous) নামে আরেকটি ধাপ আছে, যা এই ৪ ধাপের সরল চিত্রে দেখানো হয়নি।</small>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const F=['গঠনগত বৈশিষ্ট্য (Structure)','কার্বনের মাত্রা (Carbon %)','আর্দ্রতা ও উদ্বায়ী পদার্থ (Moisture/Volatiles)','ধোঁয়া ও তাপ উৎপাদন (Smoke/Heat)','প্রধান ব্যবহার (Primary Use)'];
+const R=[
+{n:'পিট (Peat)',k:'#8fae5d',d:['আলগা উদ্ভিদ-তন্তু, ডালপালা, জলভরা বড় ছিদ্র','প্রায় ৫০–৬০%','আর্দ্রতা ৭৫–৯০%; উদ্বায়ী অনেক বেশি','প্রচুর ধোঁয়া, কম তাপ','গৃহস্থালি জ্বালানি, মাটির উর্বরতা বৃদ্ধি'],
+ t:'কয়লা সৃষ্টির প্রাথমিক ধাপ; কঠোর অর্থে এখনো পূর্ণ কয়লা নয়। বাংলাদেশে গোপালগঞ্জ ও খুলনার বিল অঞ্চলে পিট পাওয়া যায়।'},
+{n:'লিগনাইট (Lignite)',k:'#c9935a',d:['বাদামি, কাঠের আঁশযুক্ত স্তর; মাঝারি সংনমন','প্রায় ৬০–৭০%','আর্দ্রতা ৩০–৬০%; উদ্বায়ী বেশি','বেশি ধোঁয়া, কম থেকে মাঝারি তাপ','খনির কাছে তাপবিদ্যুৎ উৎপাদন'],
+ t:'লিগনাইটকে “বাদামি কয়লা” (Brown coal) বলা হয়।'},
+{n:'বিটুমিনাস (Bituminous)',k:'#6d9eeb',d:['ঘন উজ্জ্বল ভিট্রেইন ও অনুজ্জ্বল ডিউরেইন ব্যান্ড, ক্লিট ফাটল','প্রায় ৭৬–৮৬%','আর্দ্রতা ২–১৫%; উদ্বায়ী মাঝারি (১৪–৪৫%)','মাঝারি ধোঁয়া, উচ্চ তাপ','বিদ্যুৎ, কোক ও ইস্পাত শিল্প'],
+ t:'বিশ্বে বহুল ব্যবহৃত শিল্প-কয়লা। দিনাজপুরের বড়পুকুরিয়ার কয়লা বিটুমিনাস শ্রেণির।'},
+{n:'অ্যানথ্রাসাইট (Anthracite)',k:'#e3e9f0',d:['নিবিড়, চকচকে, শঙ্খাকার (Conchoidal) ভাঙন; ছিদ্র খুব কম','প্রায় ৮৬–৯৭%','আর্দ্রতা সাধারণত ২–৮%; উদ্বায়ী ২–১৪%','প্রায় ধোঁয়াহীন, উচ্চ ও স্থায়ী তাপ','ঘর গরম রাখা, ধাতুশিল্প, পানি পরিশোধন'],
+ t:'সর্বোচ্চ মানের ও সর্বাধিক কার্বনযুক্ত কয়লা; রং কালো, জ্বলে নীলাভ ছোট শিখায়।'}];
+const M=[
+['কার্বন (Carbon)',[55,65,81,92],['৫০–৬০%','৬০–৭০%','৭৬–৮৬%','৮৬–৯৭%'],100,'শুষ্ক ও ছাইমুক্ত (dry, ash-free) ভিত্তিতে আনুমানিক; বারে মাঝামাঝি মান।'],
+['তাপমূল্য (Calorific)',[10,15,29,33],['খুব কম','কম','উচ্চ','খুব উচ্চ'],36,'আহরিত অবস্থার আপেক্ষিক তুলনা। কিছু উচ্চমানের বিটুমিনাসের তাপমূল্য অ্যানথ্রাসাইটের সমান বা বেশি হতে পারে।'],
+['আর্দ্রতা (Moisture)',[82,45,8,5],['৭৫–৯০%','৩০–৬০%','২–১৫%','২–৮%'],100,'আহরিত (as-mined) অবস্থায় আনুমানিক।'],
+['ধোঁয়া (Smoke)',[100,75,45,12],['খুব বেশি','বেশি','মাঝারি','খুব কম'],100,'ধোঁয়ার আপেক্ষিক মাত্রা। ছাই (Ash) মূলত খনিজ অপদ্রব্যের ওপর নির্ভর করে, তাই শুধু র‍্যাঙ্ক দিয়ে ক্রম ঠিক হয় না।']];
+
+const P=(d,s,w=2,f='none')=>`<path d="${d}" stroke="${s}" stroke-width="${w}" fill="${f}"/>`;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const art=[
+ ()=>many(55,i=>{const x=i*47%200,y=i*31%130;return P(`M${x} ${y}q${12+i%9} ${i%2?-12:10} ${28+i%14} ${i%7-3}`,i%3?'#8a7142':'#b09555',1+i%3)})
+  +many(9,i=>`<ellipse cx="${15+i*43%180}" cy="${15+i*29%100}" rx="${5+i%4}" ry="${4+i%3}" fill="#315d70"/>`),
+ ()=>many(7,i=>P(`M0 ${i*20}Q50 ${i*20-7} 100 ${i*20}T200 ${i*20}V140H0Z`,'#3b2416',2,i%2?'#80532f':'#65401f'))
+  +many(14,i=>P(`M${i*53%180} ${12+i*29%110}h${14+i%12}`,'#c39461'))+P('M20 75l55-9 8 8-57 10z','#c39461',1,'#9b6c40'),
+ ()=>many(13,i=>`<rect y="${i*10}" width="200" height="${i%3?7:10}" fill="${['#08090b','#34373c','#202227'][i%3]}"/>`)
+  +many(9,i=>P(`M${12+i*22} ${i%3*12}l${i%2?3:-3} ${55+i%4*18}`,'#9ba3ad',1)),
+ ()=>P('M0 0H200V130H0Z','none',0,'#101318')+P('M0 0L90 0 55 70 0 95Z','none',0,'#2b333d')+P('M95 130L130 55 200 30V130Z','none',0,'#252d37')
+  +many(7,i=>P(`M${45+i*9} ${125-i*5}Q${55+i*7} ${35+i*3} ${170+i*4} ${15+i*11}`,i%2?'#5d6b7b':'#c9d6e4',i%3?1:2.5))
+  +P('M25 20L75 10 48 48Z','none',0,'#dce8f580')];
+
+const $=id=>document.getElementById(id);
+let sel=0,met=0;
+$('cards').innerHTML=R.map((r,i)=>`<article class="card" style="--k:${r.k}" tabindex="0" role="button" data-i="${i}"><h3>${i+1}. ${r.n}</h3><svg viewBox="0 0 200 130" role="img" aria-label="${r.n}: ${r.d[0]}"><rect width="200" height="130" fill="#2c2114"/>${art[i]()}</svg><dl>${F.map((f,j)=>`<dt>${f}</dt><dd>${r.d[j]}</dd>`).join('')}</dl></article>`).join('');
+$('tabs').innerHTML=M.map((m,i)=>`<button data-m="${i}">${m[0]}</button>`).join('');
+$('chart').innerHTML=R.map((r,i)=>`<button class="bar" style="--k:${r.k}" data-i="${i}"><span>${r.n}</span><svg aria-hidden="true"><rect width="100%" height="18" rx="4" fill="#0b0d10"/><rect class="v" height="18" rx="4" fill="${r.k}" width="0"/></svg><b></b></button>`).join('');
+
+function draw(){
+ const m=M[met];
+ document.querySelectorAll('[data-i]').forEach(e=>{const on=+e.dataset.i===sel;e.classList.toggle('on',on);e.setAttribute('aria-pressed',on)});
+ document.querySelectorAll('[data-m]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.m===met));
+ document.querySelectorAll('.bar').forEach((b,i)=>{b.querySelector('.v').setAttribute('width',m[1][i]/m[3]*100+'%');b.querySelector('b').textContent=m[2][i]});
+ $('basis').textContent=m[4];
+ $('take').style.setProperty('--k',R[sel].k);
+ $('take').innerHTML=`<b>পরীক্ষা/BCS মনে রাখুন: ${R[sel].n}</b><br>${R[sel].t}`;
+}
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-i],[data-m]');if(!c)return;
+ if(c.dataset.i)sel=+c.dataset.i;else met=+c.dataset.m;
+ draw();
+});
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}}));
+
+const tip=$('tip');
+function show(b,x,y){
+ const i=+b.dataset.i;
+ tip.textContent=`${R[i].n} | ${M[met][0]}: ${M[met][2][i]}`;
+ tip.style.display='block';
+ tip.style.left=Math.max(4,Math.min(x+12,innerWidth-tip.offsetWidth-8))+'px';
+ tip.style.top=Math.max(4,Math.min(y+14,innerHeight-tip.offsetHeight-8))+'px';
+}
+const hide=()=>tip.style.display='none';
+document.querySelectorAll('.bar').forEach(b=>{
+ b.onpointermove=e=>show(b,e.clientX,e.clientY);
+ b.onfocus=()=>{const r=b.getBoundingClientRect();show(b,r.left,r.bottom-8)};
+ b.onpointerleave=b.onblur=hide;
+});
+addEventListener('scroll',hide);
+draw();
+</script>
+</body>
+</html>

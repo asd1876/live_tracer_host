@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ফসলের উপযোগী পরিবেশ</title>
+<meta name="claude:search" content="বাংলাদেশের আটটি ফসলের উপযোগী তাপমাত্রা, বৃষ্টিপাত ও মাটির বাংলা স্টাডি শিট। রেঞ্জ গ্রাফ, প্রতিটি ফসলের ব্যাখ্যা ও মনে রাখার সূত্র আছে।">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Noto+Serif+Bengali:wght@700&display=swap">
+<style>
+/* layout: header, quick tips, two range charts, crop cards */
+:root{--bg:#f3f6f0;--card:#fff;--fg:#1e2a1f;--mute:#5c6b5e;--line:#d8e0d3;--leaf:#2f6b3a;--heat:#c8602b;--rain:#2b6f9e;--soil:#8a5a33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121813;--card:#1b231c;--fg:#e7eee5;--mute:#9fb0a1;--line:#2e3a2f;--leaf:#86c78f;--heat:#e5895a;--rain:#6db2de;--soil:#cf9a6c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121813;--card:#1b231c;--fg:#e7eee5;--mute:#9fb0a1;--line:#2e3a2f;--leaf:#86c78f;--heat:#e5895a;--rain:#6db2de;--soil:#cf9a6c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.7 "Hind Siliguri",sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:860px;margin:auto;padding-block:32px;display:grid;gap:24px}
+h1,h2{font-family:"Noto Serif Bengali",serif;line-height:1.35;margin:0;color:var(--leaf)}
+h1{font-size:clamp(28px,6vw,40px)} h2{font-size:21px} h3{margin:0;font-size:20px}
+p{margin:6px 0}
+.sub{color:var(--mute)}
+section,.crop{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.row{display:grid;grid-template-columns:64px 1fr 96px;gap:10px;align-items:center;margin-top:10px}
+.track{position:relative;height:18px;background:var(--bg);border-radius:4px}
+.bar{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--c)}
+.bar.open{border-radius:4px 0 0 4px;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
+.val{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin:6px 106px 0 74px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.crop{border-top:4px solid var(--leaf)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:10px 0}
+dt{font-weight:700} dd{margin:0}
+.t{color:var(--heat)} .r{color:var(--rain)} .s{color:var(--soil)}
+ul{margin:8px 0 0;padding-left:20px}
+</style>
+<main>
+<header><h1>কোন ফসল কোথায় ভালো হয়</h1><p class="sub">আটটি ফসলের তাপমাত্রা, বৃষ্টিপাত ও মাটি। মানগুলো আপনার দেওয়া টেবিল অনুযায়ী।</p></header>
+<section><h2>মনে রাখার সূত্র</h2><ul>
+<li>সর্বোচ্চ তাপমাত্রা সহনীয়: <b>পাট</b> (৩৫° সে.)</li>
+<li>সবচেয়ে বেশি ন্যূনতম বৃষ্টিপাত: <b>চা</b> (২৫০ সে.মি.)</li>
+<li>সবচেয়ে ঠান্ডা আবহাওয়ার ফসল: <b>পেঁয়াজ</b> (৮.৫–১৪° সে.)</li></ul></section>
+<section><h2>তাপমাত্রা (° সেলসিয়াস)</h2><div id="temp"></div><div class="scale"><span>৫</span><span>১০</span><span>১৫</span><span>২০</span><span>২৫</span><span>৩০</span><span>৩৫</span><span>৪০</span></div></section>
+<section><h2>বৃষ্টিপাত (সে.মি.)</h2><div id="rain"></div><div class="scale"><span>০</span><span>৫০</span><span>১০০</span><span>১৫০</span><span>২০০</span><span>২৫০</span><span>৩০০</span></div><p class="sub">তীর-আকৃতির দণ্ড মানে ওই পরিমাণ বা তার বেশি।</p></section>
+<h2>ফসলভিত্তিক ব্যাখ্যা</h2>
+<div class="cards" id="cards"></div>
+</main>
+<script>
+const C=[
+["ধান",16,30,"১৬–৩০",100,200,"১০০–২০০","নদী অববাহিকার পলিমাটি","উষ্ণ ও আর্দ্র পরিবেশের ফসল। অতিরিক্ত ঠান্ডায় বৃদ্ধি কমে, চরম তাপে পরাগায়ন নষ্ট হতে পারে। বৃদ্ধির শুরুতে প্রচুর পানি লাগে। পলিমাটি পানি ধরে রাখে ও খনিজ জোগায়।"],
+["গম",16,22,"১৬–২২",50,75,"৫০–৭৫","উর্বর দোআঁশ","শীতল ও শুষ্ক আবহাওয়ার ফসল। বেশি গরমে গাছ দ্রুত পাকে ও ফলন কমে। বেশি বৃষ্টিতে জলাবদ্ধতা ও ছত্রাক রোগ বাড়ে। দোআঁশ মাটিতে বায়ু চলাচল ও নিষ্কাশন ভালো।"],
+["পাট",20,35,"২০–৩৫",150,250,"১৫০–২৫০","নদী অববাহিকার পলিযুক্ত দোআঁশ","দ্রুত লম্বা হতে বেশি তাপ ও আর্দ্রতা দরকার। এতে কাণ্ড সোজা ও লম্বা হয়, আঁশের মান ও পরিমাণ ভালো হয়।"],
+["ইক্ষু",19,30,"১৯–৩০",150,null,"কমপক্ষে ১৫০","বেলে দোআঁশ ও কর্দমাময় দোআঁশ","দীর্ঘমেয়াদি ফসল, রস ও চিনি জমতে দীর্ঘ উষ্ণ সময় লাগে। প্রচুর পানি চাই, তবে পাকার সময় জলাবদ্ধতা এড়াতে নিষ্কাশন দরকার।"],
+["চা",16,27,"১৬–২৭",250,null,"কমপক্ষে ২৫০","উর্বর লৌহ ও জৈব পদার্থ","কচি পাতা গজাতে নিয়মিত বৃষ্টি ও আর্দ্রতা লাগে। অম্লীয় ঢালু জমি আদর্শ, কারণ পানি জমে শিকড় পচে না।"],
+["আলু",16,21,"১৬–২১",null,null,"মাঝারি","দোআঁশ ও বেলে দোআঁশ","কন্দ গঠনে শীতল রাত দরকার, বেশি গরমে কন্দ মোটা হয় না। ঝুরঝুরে মাটিতে কন্দ সহজে বাড়ে ও পচন কমে।"],
+["ভুট্টা",12,29,"১২–২৯",null,null,"মাঝারি","বেলে দোআঁশ ও এঁটেল","বিস্তৃত তাপমাত্রা সহ্য করে। মাঝারি বৃষ্টিতে পরাগায়ন ও দানা বাঁধা ভালো হয়। সুনিষ্কাশিত মাটিতে শিকড় গভীরে যায়।"],
+["পেঁয়াজ",8.5,14,"৮.৫–১৪",75,100,"৭৫–১০০","দোআঁশ বা পলিযুক্ত","টেবিলের মান ৮.৫–১৪° সে.; বাস্তবে জাত ও বৃদ্ধির ধাপভেদে তাপমাত্রা ভিন্ন হতে পারে। দোআঁশ বা পলিযুক্ত মাটিতে কন্দ পচা কমে।"]];
+const EX=["ধান মূলত উষ্ণ ও আর্দ্র পরিবেশের ফসল। চারা গজানো, কুশি বের হওয়া এবং শীষ গঠনের জন্য ১৬–৩০° সে. তাপমাত্রা আদর্শ; অতিরিক্ত ঠান্ডায় বৃদ্ধি ব্যাহত হয় এবং চরম তাপে পরাগায়ন নষ্ট হতে পারে। ধানের শিকড় ও বৃদ্ধির প্রাথমিক ধাপে প্রচুর পানির প্রয়োজন হয়, তাই ১০০–২০০ সে.মি. বৃষ্টিপাত উপযোগী। পলিমাটি পানি ধরে রাখতে পারে এবং এতে প্রাকৃতিক খনিজ থাকে, যা ধান চাষের জন্য খুব কার্যকর।", "গম তুলনামূলকভাবে শীতল ও শুষ্ক আবহাওয়ার ফসল। বেশি তাপমাত্রায় দানার পুষ্টি ঠিকমতো জমা হয় না এবং গাছ দ্রুত পরিপক্ব হয়ে ফলন কমে। অতিরিক্ত বৃষ্টিপাত গমের জমিতে জলাবদ্ধতা ও ছত্রাকজনিত রোগ বাড়ায়, তাই মাঝারি-কম বৃষ্টিপাত (৫০–৭৫ সে.মি.) উপযুক্ত। দোআঁশ মাটিতে বায়ু চলাচল ও পানি নিষ্কাশন ভালো হওয়ায় শিকড় সহজে বিস্তার লাভ করে।", "পাট গাছের দ্রুত লম্বা হওয়ার জন্য উচ্চ তাপমাত্রা ও উচ্চ আর্দ্রতা দরকার। বেশি বৃষ্টিপাত ও পলিযুক্ত দোআঁশ মাটি গাছের কাণ্ডকে নরম, সোজা ও লম্বা রাখতে সাহায্য করে—যার ফলে আঁশের মান ও পরিমাণ ভালো হয়।", "ইক্ষু দীর্ঘমেয়াদি ফসল হওয়ায় এর কাণ্ডে রস ও চিনি সঞ্চয়ের জন্য দীর্ঘ উষ্ণ সময় প্রয়োজন। প্রচুর পানি (অন্তত ১৫০ সে.মি.) কাণ্ডের বৃদ্ধি ঠিক রাখে, তবে পাকার সময় অতিরিক্ত জলাবদ্ধতা এড়াতে নিষ্কাশন ব্যবস্থা থাকা জরুরি। বেলে ও কর্দমাময় দোআঁশ মাটি ভারসাম্যপূর্ণ আর্দ্রতা ও শিকড়ের দৃঢ়তা দেয়।", "চায়ের কচি পাতা (যা প্রধানত সংগ্রহ করা হয়) দ্রুত গজাতে নিয়মিত উচ্চ আর্দ্রতা ও ঘন ঘন বৃষ্টিপাত লাগে। লৌহ ও জৈব পদার্থসমৃদ্ধ অম্লীয়-ভাবাপন্ন ঢালু মাটি চায়ের জন্য আদর্শ, কারণ ঢালু জমিতে বৃষ্টির পানি জমে না থেকে দ্রুত সরে যায়—শিকড় পচে যাওয়া ঠেকায়।", "আলু কন্দ (tuber) গঠনের সময় শীতল রাত ও সহনীয় তাপমাত্রা (১৬–২১° সে.) খুব জরুরি; অতিরিক্ত গরমে কন্দ ঠিকমতো মোটা হয় না। হালকা-ঝুরঝুরে বেলে দোআঁশ মাটি কন্দের প্রসারণে বাধা দেয় না এবং অতিরিক্ত পানি জমে পচন ধরার ঝুঁকি কমায়।", "ভুট্টা বিস্তৃত তাপমাত্রা সহ্য করতে পারে এবং তুলনামূলকভাবে খরা-সহনশীল। মাঝারি বৃষ্টিপাতে এর পরাগায়ন ও দানা বাঁধার কাজ ভালো হয়। সুনিষ্কাশিত মাটি হলে শিকড় গভীরে যেতে পারে এবং গাছ হেলে পড়ার প্রবণতা কমে।", "ছবির মান অনুযায়ী পেঁয়াজের তাপমাত্রা <b>৮.৫ থেকে ১৪° সে.</b> দেওয়া আছে (বাস্তবিক কৃষিতে জাতভেদে চারা ও কন্দ গঠনের ধাপে কিছুটা ভিন্ন তাপমাত্রাও দেখা যায়, তবে পরীক্ষার/নোটের হিসেবে এ মানটিই অনুসরণ করা হয়)। মাঝারি বৃষ্টিপাত (৭৫–১০০ সে.মি.) ও দোআঁশ/পলিযুক্ত মাটি কন্দ পচা রোধ করে এবং সংরক্ষণক্ষমতা ভালো রাখে।"];
+const row=(n,a,b,lo,hi,label,color,open)=>`<div class="row"><b>${n}</b><div class="track">${a===null?'':`<div class="bar${open?' open':''}" style="--c:var(${color});left:${(a-lo)/(hi-lo)*100}%;width:${((b??hi)-a)/(hi-lo)*100}%"></div>`}</div><span class="val">${label}</span></div>`;
+temp.innerHTML=C.map(c=>row(c[0],c[1],c[2],5,40,c[3],'--heat')).join('');
+rain.innerHTML=C.map(c=>row(c[0],c[4],c[5],0,300,c[6],'--rain',c[4]!==null&&c[5]===null)).join('');
+cards.innerHTML=C.map((c,i)=>`<article class="crop"><h3>${c[0]}</h3><dl><dt class="t">তাপমাত্রা</dt><dd>${c[3]}° সে.</dd><dt class="r">বৃষ্টিপাত</dt><dd>${c[6]}${c[4]===null?' বৃষ্টিপাত':' সে.মি.'}</dd><dt class="s">মাটি</dt><dd>${c[7]}</dd></dl><p><b>কারণ ও ব্যাখ্যা:</b> ${EX[i]}</p></article>`).join('');
+</script>
+
+</body></html>

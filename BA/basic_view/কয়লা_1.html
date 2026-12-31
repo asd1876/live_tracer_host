@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কয়লার চার ধাপ: পিট থেকে অ্যানথ্রাসাইট</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#111315; --surface:#191c1f; --raised:#22262a; --line:#363c42;
+  --text:#f1efea; --muted:#b9bcbe;
+  --peat:#b4bf6a; --lignite:#e09a5c; --bituminous:#9db2ff; --anthracite:#7fdde3;
+  --accent:var(--peat);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Noto Sans Bengali","Hind Siliguri","Kohinoor Bangla","Bangla Sangam MN","Nirmala UI","Vrinda",system-ui,sans-serif;
+  font-size:16px; line-height:1.65; overflow-wrap:break-word;
+}
+[data-rank="peat"],[data-accent="peat"]{--accent:var(--peat)}
+[data-rank="lignite"],[data-accent="lignite"]{--accent:var(--lignite)}
+[data-rank="bituminous"],[data-accent="bituminous"]{--accent:var(--bituminous)}
+[data-rank="anthracite"],[data-accent="anthracite"]{--accent:var(--anthracite)}
+.wrap{max-width:1320px; margin:0 auto; padding:32px 24px 48px}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(1.65rem,4vw,2.5rem); line-height:1.4; text-wrap:balance}
+h2{font-size:clamp(1.25rem,2.6vw,1.6rem); line-height:1.45}
+.lead{color:var(--muted); max-width:70ch; margin-top:8px}
+.en{font-weight:400; color:var(--muted)}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid #fff; outline-offset:2px}
+section{margin-top:44px}
+.sec-note{color:var(--muted); margin:4px 0 18px; max-width:80ch}
+
+/* Correction note */
+.fix{
+  margin-top:20px; padding:14px 18px; background:#2b2413;
+  border:1px solid #7d6529; border-radius:10px; max-width:96ch;
+}
+.fix strong{color:#ffd878}
+
+/* Rank selector */
+.selector{
+  margin-top:24px; padding:12px; background:var(--surface);
+  border:1px solid var(--line); border-radius:14px; z-index:10;
+}
+.steps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.step{
+  display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 12px;
+  text-align:left; background:var(--raised); border:2px solid var(--line); border-radius:10px;
+  transition:border-color .2s, background .2s;
+}
+.step:hover{border-color:var(--accent)}
+.step .num{
+  flex:none; width:32px; height:32px; display:grid; place-items:center; border-radius:50%;
+  border:2px solid var(--accent); color:var(--accent); font-weight:700; line-height:1;
+}
+.step b{display:block; line-height:1.4}
+.step small{display:block; color:var(--muted); font-size:.82rem; line-height:1.35}
+.step[aria-pressed="true"]{border-color:var(--accent); background:#2b3035}
+.step[aria-pressed="true"] .num{background:var(--accent); color:#111315}
+.order{display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:.86rem; padding:8px 4px 0}
+.quick{padding:4px 4px 0; font-size:.96rem}
+.quick b{color:var(--accent)}
+@media (min-width:1000px) and (min-height:720px){
+  .selector{position:sticky; top:8px; box-shadow:0 10px 28px rgba(0,0,0,.55)}
+  .card,.chart-area{scroll-margin-top:190px}
+}
+
+/* Structure cards */
+.cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+.card{
+  display:grid; grid-template-rows:subgrid; grid-row:span 8; row-gap:0; align-content:start;
+  background:var(--surface); border:2px solid var(--line); border-radius:14px;
+  overflow:hidden; cursor:pointer; transition:border-color .2s, box-shadow .2s;
+}
+.card:hover{border-color:#6b737a}
+.card.on{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent)}
+.card svg{display:block; width:100%; height:auto}
+.card-head{padding:14px 16px 6px}
+.card-head button{background:none; border:0; padding:0; text-align:left; font-size:1.16rem; font-weight:700; line-height:1.45}
+.card-head p{color:var(--accent); font-size:.92rem}
+.keys{list-style:none; margin:0; padding:2px 16px 12px; font-size:.9rem; color:var(--muted)}
+.keys li{display:flex; gap:8px; margin-top:4px}
+.keys span{
+  flex:none; width:21px; height:21px; margin-top:2px; display:grid; place-items:center;
+  border-radius:50%; background:#fff; color:#111; font-size:.78rem; font-weight:700; line-height:1;
+}
+.call{padding:10px 16px; border-top:1px solid var(--line)}
+.call h4{font-size:.86rem; color:var(--accent); font-weight:600}
+.call p{font-size:.95rem; line-height:1.6}
+
+/* Metrics */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.tab{min-height:44px; padding:6px 16px; background:var(--surface); border:1px solid var(--line); border-radius:10px}
+.tab:hover{border-color:#8a9299}
+.tab[aria-pressed="true"]{background:var(--text); color:#111315; border-color:var(--text); font-weight:700}
+.metrics{display:grid; grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr); gap:20px; align-items:start}
+.charts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.charts.single{grid-template-columns:minmax(0,1fr)}
+.chart{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 12px 12px}
+.chart h3{font-size:1.04rem; padding:0 6px}
+.chart>p{font-size:.86rem; color:var(--muted); padding:0 6px 6px; line-height:1.5}
+.row{
+  display:block; width:100%; padding:6px; text-align:left; background:none;
+  border:1px solid transparent; border-radius:8px;
+}
+.row:hover{background:var(--raised)}
+.row.on{background:var(--raised); border-color:var(--accent)}
+.row-top{display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 10px; font-size:.92rem}
+.row-top b{font-weight:600}
+.row.on .row-top b{color:var(--accent)}
+.row svg{display:block; width:100%; height:14px; margin-top:3px; border-radius:4px; background:#30363b}
+.single .row svg{height:24px}
+.single .row{padding:10px}
+.row rect{fill:var(--accent)}
+.row .range{opacity:.45}
+.legend{display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:12px; color:var(--muted); font-size:.86rem}
+.legend i{display:inline-block; width:22px; height:11px; margin-right:7px; border-radius:2px; background:#d5d7d8}
+.legend i.light{opacity:.45}
+
+/* Detail panel */
+.detail{background:var(--surface); border:2px solid var(--accent); border-radius:14px; padding:18px}
+.detail h3{font-size:1.25rem; line-height:1.45}
+.detail .sub{color:var(--accent)}
+.detail dl{margin:12px 0 0}
+.detail dl div{display:flex; justify-content:space-between; gap:14px; padding:8px 0; border-top:1px solid var(--line)}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0; font-weight:600; text-align:right}
+.detail h4{margin-top:12px; color:var(--accent); font-size:1rem}
+.detail ul{margin:6px 0 0; padding-left:20px}
+.detail li{margin-top:5px}
+
+/* Summary */
+.anchors{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px}
+.anchor{
+  padding:16px 18px; text-align:left; background:var(--surface);
+  border:2px solid var(--line); border-radius:12px;
+}
+.anchor:hover,.anchor.on{border-color:var(--accent)}
+.anchor b{display:block; color:var(--accent); font-size:1.12rem; line-height:1.5}
+.anchor span{color:var(--muted); font-size:.93rem}
+.foot{margin-top:26px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; max-width:100ch}
+.foot p+p{margin-top:6px}
+
+/* Tooltip */
+#tip{
+  position:fixed; left:0; top:0; z-index:50; max-width:min(290px,calc(100vw - 24px));
+  padding:10px 13px; background:#f6f3ec; color:#17191b; border-radius:8px;
+  font-size:.9rem; line-height:1.55; pointer-events:none; visibility:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);
+}
+#tip.show{visibility:visible}
+
+@media (max-width:1080px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .wrap{padding:22px 16px 36px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .charts,.anchors{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .step{padding:8px; gap:8px}
+  .step b{font-size:.92rem}
+  .step .num{width:27px; height:27px; font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>কয়লার চার ধাপ: পিট থেকে অ্যানথ্রাসাইট</h1>
+    <p class="lead">চাপ, তাপ ও সময় যত বাড়ে, আর্দ্রতা তত কমে এবং কার্বনের অনুপাত বাড়ে। যেকোনো ধাপে ক্লিক করলে তার গঠন, সূচক ও পরীক্ষার তথ্য একসঙ্গে চিহ্নিত হবে।</p>
+    <div class="fix">
+      <strong>সংশোধনী:</strong>
+      খসড়া নোটে প্রায়ই বিটুমিনাস (Bituminous) ও লিগনাইট (Lignite)-এর স্থান অদলবদল হয়ে যায়। সঠিক ক্রম:
+      <strong>পিট → লিগনাইট → বিটুমিনাস → অ্যানথ্রাসাইট</strong>। এই চিত্রের সব অংশে এই ক্রমই মানা হয়েছে।
+    </div>
+  </header>
+
+  <nav class="selector" id="selector" aria-label="কয়লার ধাপ নির্বাচন">
+    <div class="steps" id="steps"></div>
+    <div class="order"><span>← নিম্নমান, প্রাথমিক ধাপ</span><span>উন্নতমান, শেষ ধাপ →</span></div>
+    <p class="quick" id="quick" aria-live="polite"></p>
+  </nav>
+
+  <section aria-labelledby="hA">
+    <h2 id="hA">ক. ভূতাত্ত্বিক গঠন ও সূক্ষ্ম বুনন <span class="en">(Structure &amp; Micro-Texture)</span></h2>
+    <p class="sec-note">প্রস্থচ্ছেদের শৈলীকৃত চিত্র, প্রকৃত স্কেলে নয়। চিত্রের সংখ্যাগুলোর অর্থ ঠিক নিচেই দেওয়া আছে।</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section aria-labelledby="hB">
+    <h2 id="hB">খ. গুণমানের অগ্রগতি ও সূচক <span class="en">(Quality Metrics)</span></h2>
+    <p class="sec-note">সূচক বেছে নিন। বারের ওপর মাউস রাখলে বা ট্যাপ করলে ব্যাখ্যা দেখা যাবে।</p>
+    <div class="tabs" id="tabs" role="group" aria-label="সূচক নির্বাচন"></div>
+    <div class="metrics">
+      <div class="chart-area">
+        <div class="charts" id="charts"></div>
+        <div class="legend">
+          <span><i></i>পরিসরের সর্বনিম্ন পর্যন্ত</span>
+          <span><i class="light"></i>সর্বনিম্ন থেকে সর্বোচ্চ</span>
+        </div>
+      </div>
+      <aside class="detail" id="detail" aria-label="নির্বাচিত ধাপের তথ্য"></aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="hC">
+    <h2 id="hC">গ. মনে রাখার তিন সূত্র <span class="en">(Quick Recall)</span></h2>
+    <div class="anchors">
+      <button type="button" class="anchor" data-rank="anthracite"><b>সবচেয়ে উন্নত: অ্যানথ্রাসাইট</b><span>কার্বন সর্বোচ্চ, ধোঁয়া সবচেয়ে কম</span></button>
+      <button type="button" class="anchor" data-rank="bituminous"><b>সবচেয়ে বহুল ব্যবহৃত: বিটুমিনাস</b><span>বিদ্যুৎ, ইস্পাত ও শিল্পকারখানা</span></button>
+      <button type="button" class="anchor" data-rank="peat"><b>প্রাথমিক ধাপ: পিট</b><span>আংশিক পচা উদ্ভিদ, আর্দ্রতা সর্বোচ্চ</span></button>
+    </div>
+    <div class="foot">
+      <p><strong>তথ্যের ভিত্তি:</strong> মানগুলো আনুমানিক সাধারণ পরিসর; খনি, পরিমাপ-পদ্ধতি ও বইভেদে আলাদা হতে পারে। কার্বন শুষ্ক ও ছাইমুক্ত ভিত্তিতে, আর্দ্রতা উত্তোলনকালীন অবস্থায় এবং পিটের তাপমান বাতাসে শুকানো অবস্থায় ধরা হয়েছে।</p>
+      <p><strong>ছাই (Ash):</strong> ছাইয়ের পরিমাণ মূলত খনিজ অপদ্রব্যের ওপর নির্ভর করে, কয়লার ধাপের ওপর নয়। তাই এখানে শুধু ধোঁয়ার আপেক্ষিক মাত্রা দেখানো হয়েছে।</p>
+      <p><strong>শ্রেণিবিন্যাস:</strong> কঠোর অর্থে পিট কয়লার পূর্বসূরি। বিস্তারিত শ্রেণিবিন্যাসে লিগনাইট ও বিটুমিনাসের মাঝে সাব-বিটুমিনাস (Sub-bituminous) ধাপও থাকে।</p>
+    </div>
+  </section>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+"use strict";
+
+var RANKS=[
+ {id:"peat",bn:"পিট",en:"Peat",tag:"নিম্নমানের / প্রাথমিক ধাপ",
+  keys:["আলগা উদ্ভিজ্জ আঁশ","ডালপালার অবশেষ","পানিভরা বড় রন্ধ্র"],
+  structure:"আলগা, আঁশযুক্ত ও স্পঞ্জের মতো; উদ্ভিদের অংশ খালি চোখেই চেনা যায়।",
+  carbon:"প্রায় ৫০–৬০%",
+  moisture:"আর্দ্রতা প্রায় ৭৫–৯০%; উদ্বায়ী পদার্থ খুব বেশি।",
+  heat:"ধোঁয়া বেশি, তাপ কম। পোড়ানোর আগে শুকাতে হয়।",
+  use:"স্থানীয় জ্বালানি, উদ্যানপালন ও মাটির গুণ উন্নয়ন।",
+  quick:"কয়লা গঠনের প্রথম ধাপ; আর্দ্রতা সবচেয়ে বেশি, কার্বন সবচেয়ে কম।",
+  exam:["কয়লা গঠনের প্রাথমিক ধাপ পিট।","জলাভূমিতে অক্সিজেনের অভাবে উদ্ভিদ আংশিক পচে এটি তৈরি হয়।","বাংলাদেশে গোপালগঞ্জ ও খুলনা অঞ্চলে পিটের মজুদ আছে।"]},
+ {id:"lignite",bn:"লিগনাইট",en:"Lignite",tag:"বাদামি কয়লা (Brown Coal)",
+  keys:["বাদামি স্তরবিন্যাস","কাঠের গঠনের ছাপ","শুকিয়ে হওয়া ফাটল"],
+  structure:"বাদামি, স্তরিত ও মাঝারি সংহত; কাঠের আঁশের ছাপ থাকতে পারে।",
+  carbon:"প্রায় ৬০–৭৫%",
+  moisture:"আর্দ্রতা প্রায় ৩০–৬০%; উদ্বায়ী পদার্থ বেশি।",
+  heat:"ধোঁয়া বেশি, তাপ তুলনামূলক কম। সহজে ভেঙে যায়।",
+  use:"খনির কাছাকাছি তাপবিদ্যুৎ কেন্দ্র।",
+  quick:"“বাদামি কয়লা” নামে পরিচিত; পিটের পরে, বিটুমিনাসের আগে।",
+  exam:["লিগনাইটের অপর নাম বাদামি কয়লা (Brown Coal)।","ক্রমে দ্বিতীয়: পিটের পরে, বিটুমিনাসের আগে।","আর্দ্রতা বেশি বলে দূরে পরিবহন সাধারণত লাভজনক নয়।"]},
+ {id:"bituminous",bn:"বিটুমিনাস",en:"Bituminous",tag:"বহুল ব্যবহৃত শিল্প ও বিদ্যুৎ কয়লা",
+  keys:["উজ্জ্বল ভিট্রেইন (Vitrain) স্তর","অনুজ্জ্বল ডুরেইন (Durain) স্তর","ক্লিট (Cleat) ফাটল"],
+  structure:"ঘন ও কালো; উজ্জ্বল ও অনুজ্জ্বল স্তর পালাক্রমে সাজানো।",
+  carbon:"প্রায় ৭৫–৯০%",
+  moisture:"আর্দ্রতা প্রায় ২–১৫%; উদ্বায়ী পদার্থ মাঝারি থেকে বেশি।",
+  heat:"তাপ উচ্চ; উদ্বায়ী পদার্থের কারণে ধোঁয়াও যথেষ্ট।",
+  use:"বিদ্যুৎ উৎপাদন, ইস্পাতের কোক (Coke), সিমেন্ট ও শিল্প।",
+  quick:"সবচেয়ে বহুল ব্যবহৃত কয়লা; বিদ্যুৎ ও ইস্পাত শিল্পের প্রধান ভরসা।",
+  exam:["সবচেয়ে বহুল ব্যবহৃত কয়লা বিটুমিনাস।","ইস্পাত শিল্পের কোক তৈরি হয় উপযুক্ত মানের বিটুমিনাস থেকে।","বাংলাদেশের বড়পুকুরিয়া (দিনাজপুর) খনির কয়লা বিটুমিনাস।"]},
+ {id:"anthracite",bn:"অ্যানথ্রাসাইট",en:"Anthracite",tag:"সবচেয়ে উন্নতমানের কয়লা",
+  keys:["শঙ্খাকৃতি (Conchoidal) ভাঙন","ধাতব উজ্জ্বলতা","অতি সামান্য রন্ধ্র"],
+  structure:"অত্যন্ত শক্ত, সংহত ও চকচকে; ভাঙলে বাঁকা মসৃণ তল দেখা যায়।",
+  carbon:"প্রায় ৯০–৯৮%",
+  moisture:"আর্দ্রতা সাধারণত ৫%-এর কম; উদ্বায়ী পদার্থ খুব কম।",
+  heat:"ধোঁয়া খুব কম, তাপ খুব উচ্চ। ধরতে দেরি হয়, জ্বলে দীর্ঘক্ষণ।",
+  use:"ঘর গরম করা, ধাতুশিল্প ও পানি পরিশোধনের ফিল্টার।",
+  quick:"সবচেয়ে উন্নত ও শক্ত কয়লা; কার্বন সর্বোচ্চ, ধোঁয়া সবচেয়ে কম।",
+  exam:["সবচেয়ে উন্নতমানের কয়লা অ্যানথ্রাসাইট।","কার্বনের পরিমাণ সর্বোচ্চ, সাধারণত ৯০%-এর বেশি।","শক্ত কয়লা (Hard Coal) নামেও পরিচিত; প্রায় ধোঁয়াহীনভাবে জ্বলে।"]}
+];
+
+/* Each value: [min, max, label, explanation] */
+var METRICS=[
+ {id:"carbon",name:"কার্বন",title:"কার্বনের মাত্রা (Carbon %)",note:"শুষ্ক ও ছাইমুক্ত ভিত্তি; স্কেল ০–১০০%",max:100,v:{
+  peat:[50,60,"৫০–৬০%","উদ্ভিজ্জ পদার্থ এখনও পুরোপুরি রূপান্তরিত হয়নি।"],
+  lignite:[60,75,"৬০–৭৫%","চাপা পড়ে পানি ও অক্সিজেন কমায় কার্বনের অনুপাত বেড়েছে।"],
+  bituminous:[75,90,"৭৫–৯০%","অধিক তাপ ও চাপে কার্বন আরও ঘনীভূত হয়েছে।"],
+  anthracite:[90,98,"৯০–৯৮%","চার ধাপের মধ্যে সর্বোচ্চ কার্বন।"]}},
+ {id:"heat",name:"তাপমান",title:"তাপমান (Calorific Value)",note:"একক MJ/kg; স্কেল ০–৪০",max:40,v:{
+  peat:[12,17,"১২–১৭ MJ/kg","তাপক্রম: সর্বনিম্ন। মানটি বাতাসে শুকানো পিটের।"],
+  lignite:[14,19,"১৪–১৯ MJ/kg","তাপক্রম: নিচ থেকে দ্বিতীয়। আর্দ্রতা তাপের একাংশ শোষণ করে।"],
+  bituminous:[24,35,"২৪–৩৫ MJ/kg","তাপক্রম: উচ্চ। সেরা মানের বিটুমিনাস অ্যানথ্রাসাইটের সমান তাপ দিতে পারে।"],
+  anthracite:[30,35,"৩০–৩৫ MJ/kg","তাপক্রম: ধারাবাহিকভাবে খুব উচ্চ।"]}},
+ {id:"moisture",name:"আর্দ্রতা",title:"আর্দ্রতা (Moisture %)",note:"উত্তোলনকালীন অবস্থা; স্কেল ০–১০০%",max:100,v:{
+  peat:[75,90,"৭৫–৯০%","স্পঞ্জের মতো রন্ধ্রে প্রচুর পানি আটকে থাকে।"],
+  lignite:[30,60,"৩০–৬০%","চাপে পানি কমেছে, তবু যথেষ্ট রয়ে গেছে।"],
+  bituminous:[2,15,"২–১৫%","ঘন গঠনের কারণে পানি ধরে রাখার জায়গা কম।"],
+  anthracite:[1,5,"১–৫%","অতি সংহত গঠন, তাই আর্দ্রতা সামান্য।"]}},
+ {id:"smoke",name:"ধোঁয়া",title:"ধোঁয়ার মাত্রা (Smoke Level)",note:"আপেক্ষিক ধারণামূলক স্কোর, পরিমাপ নয়; স্কেল ০–৫",max:5,v:{
+  peat:[5,5,"খুব বেশি (৫/৫)","ভেজা ও আঁশযুক্ত হওয়ায় অসম্পূর্ণ দহন বেশি হয়।"],
+  lignite:[4,4,"বেশি (৪/৫)","আর্দ্রতা ও উদ্বায়ী পদার্থ দুটোই বেশি।"],
+  bituminous:[4,4,"বেশি (৪/৫)","উদ্বায়ী পদার্থ থেকে ধোঁয়া হয়; আধুনিক চুল্লিতে তা কমানো যায়।"],
+  anthracite:[1,1,"খুব কম (১/৫)","উদ্বায়ী পদার্থ সামান্য, তাই প্রায় ধোঁয়াহীন নীলচে শিখা।"]}}
+];
+
+var $=function(id){return document.getElementById(id)};
+var bn=function(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})};
+var byId=function(id){return RANKS.filter(function(r){return r.id===id})[0]};
+
+/* Seeded random keeps the drawings identical on every load */
+function rng(seed){
+  return function(a,b){
+    seed=(seed*16807)%2147483647;
+    return a+(b-a)*(seed-1)/2147483646;
+  };
+}
+function f(n){return n.toFixed(1)}
+function marks(points){
+  return points.map(function(p,i){
+    return '<g><circle cx="'+p[0]+'" cy="'+p[1]+'" r="11" fill="#fff" stroke="#111" stroke-width="2"/>'+
+      '<text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#111">'+bn(i+1)+'</text></g>';
+  }).join("");
+}
+
+var TEXTURE={
+ peat:function(){
+  var r=rng(41),s='<rect width="320" height="200" fill="#2d2114"/>',i,x,y,c;
+  var cols=["#8a6a3c","#a5834c","#6d5230","#7e8443","#b99a62","#594226"];
+  for(i=0;i<150;i++){
+    x=r(-20,310);y=r(-5,205);c=cols[Math.floor(r(0,5.99))];
+    s+='<path d="M'+f(x)+' '+f(y)+' q'+f(r(8,28))+' '+f(r(-24,24))+' '+f(r(32,68))+' '+f(r(-18,18))+'" fill="none" stroke="'+c+'" stroke-width="'+f(r(.8,2.8))+'" stroke-linecap="round" opacity=".85"/>';
+  }
+  [[62,54,25,14],[150,112,30,17],[258,64,26,16],[84,158,29,14],[236,154,32,17],[168,34,17,10],[18,108,15,10],[304,116,14,11]].forEach(function(p){
+    s+='<ellipse cx="'+p[0]+'" cy="'+p[1]+'" rx="'+p[2]+'" ry="'+p[3]+'" fill="#120d08" stroke="#5b4527" stroke-width="2"/>'+
+       '<path d="M'+(p[0]-p[2]*.82)+' '+(p[1]+p[3]*.15)+' h'+(p[2]*1.64)+' a'+(p[2]*.84)+' '+(p[3]*.8)+' 0 0 1 '+(-p[2]*1.64)+' 0z" fill="#3f83a3" opacity=".9"/>';
+  });
+  s+='<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+
+     '<path d="M96 82 L148 72 L212 92 M148 72 L170 54 M182 82 L204 114" stroke="#23160b" stroke-width="10"/>'+
+     '<path d="M96 82 L148 72 L212 92 M148 72 L170 54 M182 82 L204 114" stroke="#c49a61" stroke-width="5"/>'+
+     '<path d="M108 188 L156 164 L194 180 M156 164 L164 144" stroke="#23160b" stroke-width="9"/>'+
+     '<path d="M108 188 L156 164 L194 180 M156 164 L164 144" stroke="#a97b47" stroke-width="4.5"/></g>';
+  return s+marks([[28,24],[148,74],[258,64]]);
+ },
+ lignite:function(){
+  var r=rng(77),s='<rect width="320" height="200" fill="#4a2f1b"/>',y=-8,i=0,h,j,yy;
+  var cols=["#6d4527","#50321d","#805331","#422919","#75502f","#5b3a21"];
+  while(y<205){
+    h=r(13,25);
+    s+='<path d="M0 '+f(y)+' C70 '+f(y-7)+' 110 '+f(y+8)+' 170 '+f(y+2)+' S270 '+f(y-6)+' 320 '+f(y+3)+' V'+f(y+h+10)+' H0z" fill="'+cols[i%6]+'"/>';
+    for(j=0;j<3;j++){
+      yy=y+r(3,h);
+      s+='<path d="M'+f(r(0,90))+' '+f(yy)+' q'+f(r(40,70))+' '+f(r(-5,5))+' '+f(r(100,210))+' '+f(r(-3,3))+'" fill="none" stroke="'+(j%2?"#a8764a":"#2e1b0f")+'" stroke-width="1.1" opacity=".7"/>';
+    }
+    y+=h;i++;
+  }
+  s+='<path d="M92 108 C120 76 206 74 242 106 C208 136 124 138 92 108z" fill="#9c6a3e" stroke="#2f1c10" stroke-width="2"/>'+
+     '<g fill="none" stroke="#5a371e" stroke-width="1.8"><path d="M106 108 C130 86 198 84 228 106 C198 126 132 128 106 108z"/><path d="M122 107 C142 94 188 93 212 106 C186 117 144 119 122 107z"/><path d="M142 106 C156 100 178 100 194 106 C176 111 156 112 142 106z"/></g>'+
+     '<g fill="none" stroke="#1b0f07" stroke-width="2.2" stroke-linejoin="round"><path d="M268 18 l-6 18 5 14 -7 19"/><path d="M48 128 l6 17 -5 14 7 20"/><path d="M276 140 l-5 16 6 20"/></g>';
+  return s+marks([[36,36],[167,106],[284,46]]);
+ },
+ bituminous:function(){
+  var r=rng(1234),s='<defs><linearGradient id="vit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b95a8"/><stop offset=".22" stop-color="#2a2f39"/><stop offset=".6" stop-color="#0b0d11"/><stop offset="1" stop-color="#3a414e"/></linearGradient></defs><rect width="320" height="200" fill="#25272b"/>';
+  var bands=[[0,14,0],[14,24,1],[38,20,0],[58,9,1],[67,22,0],[89,32,1],[121,15,0],[136,12,1],[148,24,0],[172,20,1],[192,8,0]];
+  bands.forEach(function(b){
+    var k,x,yy;
+    if(b[2]){
+      s+='<rect x="0" y="'+b[0]+'" width="320" height="'+b[1]+'" fill="url(#vit)"/>';
+      for(x=r(8,24);x<320;x+=r(17,36)){
+        s+='<path d="M'+f(x)+' '+b[0]+' l'+f(r(-2,2))+' '+b[1]+'" stroke="#c5cede" stroke-width="1.1" opacity=".7"/>';
+      }
+    }else{
+      s+='<rect x="0" y="'+b[0]+'" width="320" height="'+b[1]+'" fill="#43464c"/>';
+      for(k=0;k<b[1]*3;k++){
+        x=r(0,312);yy=r(b[0]+1,b[0]+b[1]-2);
+        s+='<path d="M'+f(x)+' '+f(yy)+' h'+f(r(2,8))+'" stroke="'+(k%2?"#6d7178":"#24262a")+'" stroke-width="1.2"/>';
+      }
+    }
+  });
+  s+='<g fill="none" stroke="#020303" stroke-width="3"><path d="M222 0 l3 58 -4 50 3 92"/><path d="M96 38 l-2 51 3 59"/></g>'+
+     '<g fill="none" stroke="#a5afc1" stroke-width=".8"><path d="M224 0 l3 58 -4 50 3 92"/><path d="M98 38 l-2 51 3 59"/></g>';
+  return s+marks([[42,105],[158,78],[223,150]]);
+ },
+ anthracite:function(){
+  var i,s='<defs>'+
+   '<linearGradient id="an1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#95a5ae"/><stop offset=".25" stop-color="#36424a"/><stop offset=".65" stop-color="#0d1114"/><stop offset="1" stop-color="#46545c"/></linearGradient>'+
+   '<linearGradient id="an2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3e0e5"/><stop offset=".2" stop-color="#56656e"/><stop offset=".6" stop-color="#12171a"/><stop offset="1" stop-color="#2b353b"/></linearGradient>'+
+   '<radialGradient id="an3" cx=".18" cy=".2" r="1"><stop offset="0" stop-color="#b6c7ce"/><stop offset=".3" stop-color="#46545c"/><stop offset=".75" stop-color="#12171a"/><stop offset="1" stop-color="#05080a"/></radialGradient>'+
+   '<clipPath id="shell"><path d="M0 62 L116 26 L204 92 L166 200 L0 200z"/></clipPath></defs>'+
+   '<rect width="320" height="200" fill="#0c1013"/>'+
+   '<path d="M0 0 H146 L116 26 L0 62z" fill="url(#an2)"/>'+
+   '<path d="M146 0 H320 V54 L204 92 L116 26z" fill="url(#an1)"/>'+
+   '<path d="M320 54 V152 L250 200 H166 L204 92z" fill="url(#an2)"/>'+
+   '<path d="M320 152 V200 H250z" fill="#3b4850"/>'+
+   '<path d="M0 62 L116 26 L204 92 L166 200 H0z" fill="url(#an3)"/><g clip-path="url(#shell)" fill="none">';
+  for(i=1;i<11;i++){
+    s+='<ellipse cx="18" cy="68" rx="'+(i*20)+'" ry="'+(i*15)+'" stroke="'+(i%2?"#a9bcc5":"#030506")+'" stroke-width="'+(i%2?1.3:2.4)+'" opacity="'+(i%2?.65:.8)+'"/>';
+  }
+  s+='</g><g fill="none" stroke="#dce9ee" stroke-width="1.3" opacity=".75"><path d="M0 62 L116 26 L204 92 L166 200"/><path d="M116 26 L146 0 M204 92 L320 54 M250 200 L320 152"/></g>'+
+     '<path d="M226 18 L300 4 L282 24 L216 42z" fill="#f4fbfd" opacity=".55"/><path d="M226 106 L300 80 L288 98 L222 126z" fill="#f4fbfd" opacity=".35"/>'+
+     '<path d="M24 14 L96 8 L78 22 L20 34z" fill="#fff" opacity=".38"/>'+
+     '<g fill="#010202" stroke="#83949c" stroke-width=".8"><circle cx="236" cy="164" r="2.6"/><circle cx="210" cy="150" r="1.8"/><circle cx="270" cy="142" r="2"/></g>';
+  return s+marks([[92,118],[256,24],[236,182]]);
+ }
+};
+
+/* Build selector and cards */
+$("steps").innerHTML=RANKS.map(function(r,i){
+  return '<button type="button" class="step" data-rank="'+r.id+'"><span class="num">'+bn(i+1)+'</span><span><b>'+r.bn+'</b><small>('+r.en+')</small></span></button>';
+}).join("");
+
+$("cards").innerHTML=RANKS.map(function(r,i){
+  var calls=[["গঠনগত বৈশিষ্ট্য (Structure)",r.structure],["কার্বনের মাত্রা (Carbon %)",r.carbon],
+    ["আর্দ্রতা ও উদ্বায়ী পদার্থ (Moisture/Volatiles)",r.moisture],["ধোঁয়া ও তাপ উৎপাদন (Smoke/Heat)",r.heat],
+    ["প্রধান ব্যবহার (Primary Use)",r.use]];
+  return '<article class="card" data-rank="'+r.id+'">'+
+    '<svg viewBox="0 0 320 200" role="img" aria-label="'+r.bn+' ('+r.en+'): '+r.keys.join(", ")+'">'+TEXTURE[r.id]()+'</svg>'+
+    '<div class="card-head"><h3><button type="button">'+bn(i+1)+'. '+r.bn+' <span class="en">('+r.en+')</span></button></h3><p>'+r.tag+'</p></div>'+
+    '<ol class="keys">'+r.keys.map(function(k,j){return '<li><span>'+bn(j+1)+'</span>'+k+'</li>'}).join("")+'</ol>'+
+    calls.map(function(c){return '<div class="call"><h4>'+c[0]+'</h4><p>'+c[1]+'</p></div>'}).join("")+
+  '</article>';
+}).join("");
+
+$("tabs").innerHTML='<button type="button" class="tab" data-metric="all">সব সূচক</button>'+
+  METRICS.map(function(m){return '<button type="button" class="tab" data-metric="'+m.id+'">'+m.name+'</button>'}).join("");
+
+var current="peat";
+
+function drawCharts(which){
+  hideTip();
+  var list=METRICS.filter(function(m){return which==="all"||m.id===which});
+  $("charts").className="charts"+(list.length===1?" single":"");
+  $("charts").innerHTML=list.map(function(m){
+    return '<div class="chart"><h3>'+m.title+'</h3><p>'+m.note+'</p>'+RANKS.map(function(r){
+      var v=m.v[r.id],lo=v[0]/m.max*100,hi=v[1]/m.max*100;
+      return '<button type="button" class="row" data-rank="'+r.id+'" data-tip="'+r.bn+' ('+r.en+'): '+v[2]+'। '+v[3]+'">'+
+        '<span class="row-top"><b>'+r.bn+' <span class="en">('+r.en+')</span></b><span>'+v[2]+'</span></span>'+
+        '<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="'+lo+'" height="10"/><rect class="range" x="'+lo+'" y="0" width="'+(hi-lo)+'" height="10"/></svg></button>';
+    }).join("")+'</div>';
+  }).join("");
+  document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-pressed",String(t.dataset.metric===which))});
+  mark();
+}
+
+function mark(){
+  document.querySelectorAll(".card,.row,.anchor").forEach(function(e){e.classList.toggle("on",e.dataset.rank===current)});
+  document.querySelectorAll(".step,.row,.anchor").forEach(function(e){e.setAttribute("aria-pressed",String(e.dataset.rank===current))});
+  document.querySelectorAll(".card").forEach(function(e){e.querySelector("button").setAttribute("aria-pressed",String(e.dataset.rank===current))});
+}
+
+function select(id){
+  current=id;
+  var r=byId(id),pos=RANKS.indexOf(r)+1;
+  $("selector").dataset.accent=id;
+  $("detail").dataset.accent=id;
+  $("quick").innerHTML='<b>'+r.bn+' ('+r.en+'):</b> '+r.quick;
+  $("detail").innerHTML='<h3>'+r.bn+' <span class="en">('+r.en+')</span></h3><p class="sub">'+r.tag+'</p>'+
+    '<dl><div><dt>ক্রম</dt><dd>'+bn(pos)+' / ৪</dd></div>'+
+    METRICS.map(function(m){return '<div><dt>'+m.name+'</dt><dd>'+m.v[id][2]+'</dd></div>'}).join("")+'</dl>'+
+    '<h4>পরীক্ষা / বিসিএস (BCS) টেকঅ্যাওয়ে</h4><ul>'+r.exam.map(function(e){return '<li>'+e+'</li>'}).join("")+'</ul>';
+  mark();
+}
+
+/* Tooltip */
+var tip=$("tip");
+function placeTip(x,y){
+  var w=tip.offsetWidth,h=tip.offsetHeight,top=y+18;
+  if(top+h>window.innerHeight-10){top=y-h-14}
+  tip.style.left=Math.max(12,Math.min(x+14,window.innerWidth-w-12))+"px";
+  tip.style.top=Math.max(10,top)+"px";
+}
+function showTip(el,x,y){tip.textContent=el.dataset.tip;tip.classList.add("show");placeTip(x,y)}
+function hideTip(){tip.classList.remove("show")}
+function tipTarget(e){return e.target.closest?e.target.closest("[data-tip]"):null}
+
+document.addEventListener("pointermove",function(e){
+  if(e.pointerType==="touch"){return}
+  var t=tipTarget(e);
+  if(t){showTip(t,e.clientX,e.clientY)}else{hideTip()}
+});
+document.addEventListener("focusin",function(e){
+  var t=tipTarget(e);
+  if(t&&t.matches(":focus-visible")){var b=t.getBoundingClientRect();showTip(t,b.left,b.bottom-10)}else{hideTip()}
+});
+document.addEventListener("focusout",hideTip);
+window.addEventListener("scroll",hideTip,{passive:true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){hideTip()}});
+
+/* One click handler for tabs and every rank element */
+document.addEventListener("click",function(e){
+  var tab=e.target.closest("[data-metric]");
+  if(tab){drawCharts(tab.dataset.metric);return}
+  var el=e.target.closest("[data-rank]");
+  if(!el){hideTip();return}
+  select(el.dataset.rank);
+  if(el.dataset.tip){
+    var b=el.getBoundingClientRect();
+    showTip(el,e.clientX||b.left,e.clientY||b.bottom-10);
+  }
+});
+
+drawCharts("all");
+select("peat");
+})();
+</script>
+</body>
+</html>
